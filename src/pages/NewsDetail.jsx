@@ -1,115 +1,156 @@
 import React from 'react'
-import { useParams, Link } from 'react-router-dom'
-import { ArrowLeft, Calendar, User, Tag } from 'lucide-react'
+import { Link, useParams } from 'react-router-dom'
+import { ArrowLeft, ArrowUpRight, Calendar, User } from 'lucide-react'
+import MediaFrame from '../components/ui/MediaFrame'
 import newsData from '../data/news.json'
+
+const formatDate = (dateString) =>
+  new Date(dateString).toLocaleDateString('id-ID', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  })
 
 function NewsDetail() {
   const { slug } = useParams()
-  const news = newsData.find(n => n.slug === slug)
+  const news = newsData.find((n) => n.slug === slug)
 
   if (!news) {
     return (
-      <div className="section-spacing">
-        <div className="container-narrow text-center">
-          <h1 className="text-4xl font-heading font-bold mb-4">Berita Tidak Ditemukan</h1>
-          <p className="text-gray-600 dark:text-gray-400 mb-8">
-            Maaf, berita yang Anda cari tidak tersedia.
+      <section className="surface-cream section">
+        <div className="container-wide text-center">
+          <p className="font-display text-7xl text-osis/40">404</p>
+          <h1 className="mt-4 font-display text-3xl sm:text-4xl">Berita tidak ditemukan.</h1>
+          <p className="mt-3 font-sans text-ink/65">
+            Maaf, berita yang kamu cari tidak tersedia.
           </p>
-          <Link to="/berita" className="btn-primary inline-flex items-center">
-            <ArrowLeft className="w-5 h-5 mr-2" />
+          <Link to="/berita" className="btn-sticker btn-ink mt-8">
+            <ArrowLeft className="h-4 w-4" />
             Kembali ke Berita
           </Link>
         </div>
-      </div>
+      </section>
     )
   }
 
-  const formatDate = (dateString) => {
-    return new Date(dateString).toLocaleDateString('id-ID', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric'
-    })
-  }
-
   const relatedNews = newsData
-    .filter(n => n.id !== news.id && n.category === news.category)
+    .filter((n) => n.id !== news.id && n.category === news.category)
     .slice(0, 2)
 
   return (
-    <div className="section-spacing">
-      <div className="container-narrow">
-        {/* Back Link */}
-        <Link
-          to="/berita"
-          className="inline-flex items-center text-gray-600 dark:text-gray-400 hover:text-gold-600 mb-8 transition-colors"
-        >
-          <ArrowLeft className="w-5 h-5 mr-2" />
-          Kembali ke Berita
-        </Link>
+    <>
+      <section className="surface-aqua border-b-2 border-ink">
+        <div className="container-wide py-12 sm:py-16">
+          <Link
+            to="/berita"
+            className="inline-flex items-center gap-2 font-grotesk text-[11px] font-bold uppercase tracking-[0.14em] hover:text-osis"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            Kembali ke Berita
+          </Link>
 
-        {/* Article */}
-        <article className="max-w-4xl mx-auto">
-          {/* Header */}
-          <header className="mb-8">
-            <span className="badge-outline inline-flex items-center mb-4">
-              <Tag className="w-3 h-3 mr-1" />
-              {news.category}
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <span className="pill bg-osis">{news.category}</span>
+            <span className="inline-flex items-center gap-1.5 font-grotesk text-[10px] font-bold uppercase tracking-[0.14em] text-ink/55">
+              <Calendar className="h-3.5 w-3.5" />
+              {formatDate(news.date)}
             </span>
-            <h1 className="text-4xl md:text-5xl font-heading font-bold mb-6">
-              {news.title}
-            </h1>
-            <div className="flex flex-wrap items-center gap-6 text-gray-600 dark:text-gray-400">
-              <span className="flex items-center">
-                <Calendar className="w-5 h-5 mr-2" />
-                {formatDate(news.date)}
-              </span>
-              <span className="flex items-center">
-                <User className="w-5 h-5 mr-2" />
+            {news.author ? (
+              <span className="inline-flex items-center gap-1.5 font-grotesk text-[10px] font-bold uppercase tracking-[0.14em] text-ink/55">
+                <User className="h-3.5 w-3.5" />
                 {news.author}
               </span>
-            </div>
-          </header>
-
-          {/* Excerpt */}
-          <div className="text-xl text-gray-700 dark:text-gray-300 font-medium mb-8 pb-8 border-b border-gray-200 dark:border-navy-700">
-            {news.excerpt}
+            ) : null}
           </div>
 
-          {/* Content */}
-          <div className="prose prose-lg max-w-none dark:prose-invert">
-            {news.content.split('\n\n').map((paragraph, index) => (
-              <p key={index} className="text-gray-700 dark:text-gray-300 mb-6 leading-relaxed">
-                {paragraph.replace(/\*\*/g, '')}
-              </p>
-            ))}
-          </div>
-        </article>
+          <h1
+            className="mt-5 max-w-5xl font-display text-[clamp(2rem,5.5vw,4.75rem)] leading-[0.95] tracking-[-0.025em]"
+            data-reveal
+          >
+            {news.title}
+          </h1>
+        </div>
+      </section>
 
-        {/* Related News */}
-        {relatedNews.length > 0 && (
-          <div className="mt-16 max-w-4xl mx-auto">
-            <h2 className="text-2xl font-heading font-bold mb-6">Berita Terkait</h2>
-            <div className="grid md:grid-cols-2 gap-6">
-              {relatedNews.map(related => (
-                <Link
-                  key={related.id}
-                  to={`/berita/${related.slug}`}
-                  className="card-base p-6 group"
+      <section className="surface-cream section">
+        <div className="container-wide">
+          <div className="mx-auto max-w-4xl">
+            <MediaFrame
+              src={news.image}
+              alt={news.title}
+              label={news.category}
+              tone={2}
+              eager
+              className="aspect-[16/9] w-full rounded-[28px] border-2 border-ink shadow-hard"
+            />
+
+            <p className="mt-6 border-b-2 border-ink/15 pb-6 font-sans text-lg font-medium leading-relaxed text-ink/80 sm:text-xl">
+              {news.excerpt}
+            </p>
+
+            <article className="mt-8 space-y-5">
+              {news.content.split('\n\n').map((paragraph, index) => (
+                <p
+                  key={index}
+                  className="font-sans text-base leading-[1.8] text-ink/78 sm:text-[17px]"
                 >
-                  <h3 className="text-lg font-bold mb-2 group-hover:text-gold-600 transition-colors">
-                    {related.title}
-                  </h3>
-                  <p className="text-gray-600 dark:text-gray-400 text-sm line-clamp-2">
-                    {related.excerpt}
-                  </p>
-                </Link>
+                  {paragraph.replace(/\*\*/g, '')}
+                </p>
               ))}
+            </article>
+
+            <div className="mt-12 rounded-3xl border-2 border-ink bg-butter p-6 shadow-hard">
+              <p className="font-grotesk text-[10px] font-bold uppercase tracking-[0.2em] text-ink/55">
+                Bagikan atau cek kegiatan lain
+              </p>
+              <div className="mt-4 flex flex-wrap gap-3">
+                <Link to="/galeri" className="btn-sticker btn-ink">
+                  Lihat Galeri
+                </Link>
+                <Link to="/berita" className="btn-sticker btn-cream">
+                  Berita Lainnya
+                </Link>
+              </div>
             </div>
           </div>
-        )}
-      </div>
-    </div>
+
+          {relatedNews.length > 0 && (
+            <div className="mx-auto mt-16 max-w-4xl border-t-2 border-ink/15 pt-10">
+              <h2 className="font-display text-2xl sm:text-3xl">Berita Terkait</h2>
+              <div className="mt-6 grid gap-5 sm:grid-cols-2">
+                {relatedNews.map((related, i) => (
+                  <Link
+                    key={related.id}
+                    to={`/berita/${related.slug}`}
+                    className={`card-sticker group overflow-hidden ${i === 0 ? 'bg-blush' : 'bg-aqua'}`}
+                  >
+                    <MediaFrame
+                      src={related.image}
+                      alt={related.title}
+                      label={related.category}
+                      tone={i + 1}
+                      className="aspect-[16/9] w-full border-b-2 border-ink"
+                      imgClassName="transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="p-5">
+                      <p className="font-grotesk text-[10px] font-bold uppercase tracking-[0.14em] text-ink/55">
+                        {related.category} · {formatDate(related.date)}
+                      </p>
+                      <h3 className="mt-2 font-display text-lg leading-tight transition-colors group-hover:text-osis">
+                        {related.title}
+                      </h3>
+                      <span className="mt-3 inline-flex items-center gap-1.5 font-grotesk text-[10px] font-bold uppercase tracking-[0.12em]">
+                        Baca <ArrowUpRight className="h-3.5 w-3.5" />
+                      </span>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+    </>
   )
 }
 

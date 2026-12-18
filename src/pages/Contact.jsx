@@ -1,258 +1,305 @@
 import React, { useState } from 'react'
-import { Mail, MapPin, Phone, Send, MessageSquare, Globe } from 'lucide-react'
+import { Mail, MapPin, Phone, Send, Instagram, Facebook, Globe, MessageSquare } from 'lucide-react'
 import contactData from '../data/contact.json'
 
-function Contact() {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: ''
-  })
-  const [status, setStatus] = useState('')
+const { school, osis } = contactData
+const isPlaceholder = (value) => typeof value === 'string' && value.trim().startsWith('[')
 
-  const handleSubmit = (e) => {
-    e.preventDefault()
-    // Using mailto fallback since no backend
-    const mailtoLink = `mailto:${contactData.osis.email}?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(
-      `Nama: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
-    )}`
-    window.location.href = mailtoLink
-    setStatus('success')
-    setFormData({ name: '', email: '', subject: '', message: '' })
-  }
+function Contact() {
+  const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' })
+  const [status, setStatus] = useState('')
+  const targetEmail = !isPlaceholder(osis.email) ? osis.email : !isPlaceholder(school.email) ? school.email : ''
 
   const handleChange = (e) => {
     const { name, value } = e.target
-    setFormData(prev => ({ ...prev, [name]: value }))
+    setForm((prev) => ({ ...prev, [name]: value }))
+  }
+
+  const handleSubmit = (e) => {
+    e.preventDefault()
+    if (!targetEmail) {
+      setStatus('unavailable')
+      return
+    }
+    const mailto = `mailto:${targetEmail}?subject=${encodeURIComponent(
+      form.subject
+    )}&body=${encodeURIComponent(
+      `Nama: ${form.name}\nEmail: ${form.email}\n\n${form.message}`
+    )}`
+    window.location.href = mailto
+    setStatus('success')
+    setForm({ name: '', email: '', subject: '', message: '' })
   }
 
   return (
-    <div className="section-spacing">
-      <div className="container-narrow">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <h1 className="text-5xl md:text-6xl font-heading font-bold mb-6">
-            Hubungi <span className="text-gold-500">Kami</span>
+    <>
+      <section className="surface-aqua border-b-2 border-ink">
+        <div className="container-wide py-14 sm:py-20">
+          <p className="eyebrow" data-reveal>
+            Kontak
+          </p>
+          <h1
+            className="mt-5 max-w-4xl font-display text-[clamp(2.4rem,7vw,5.75rem)] leading-[0.9] tracking-[-0.03em]"
+            data-reveal
+            data-delay="1"
+          >
+            Let&apos;s make something{' '}
+            <span className="font-serif italic text-osis">happen.</span>
           </h1>
-          <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto leading-relaxed">
-            Kami siap mendengarkan masukan, pertanyaan, dan saran Anda.
+          <p
+            className="mt-6 max-w-2xl font-sans text-base leading-relaxed text-ink/75"
+            data-reveal
+            data-delay="2"
+          >
+            Hubungi OSIS atau sekolah lewat informasi resmi di bawah ini. Semua data kontak
+            bersumber dari satu file yang sama.
           </p>
         </div>
+      </section>
 
-        <div className="grid lg:grid-cols-2 gap-16">
-          {/* Info Side */}
-          <div className="space-y-8">
-            <div className="bg-gradient-hero text-white rounded-3xl p-8">
-              <h2 className="text-2xl font-heading font-bold mb-6">Informasi Kontak</h2>
-              <div className="space-y-6">
-                <div className="flex items-start space-x-4">
-                  <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0">
-                    <Mail className="w-6 h-6" />
-                  </div>
+      <section className="surface-cream section">
+        <div className="container-wide grid gap-8 lg:grid-cols-12">
+          {/* Info */}
+          <div className="lg:col-span-5">
+            <div className="card-sticker bg-aqua p-6 sm:p-8" data-reveal>
+              <h2 className="font-display text-2xl">Informasi resmi</h2>
+              <ul className="mt-6 space-y-5 font-sans text-sm">
+                <li className="flex gap-3">
+                  <MapPin className="mt-0.5 h-5 w-5 shrink-0" />
                   <div>
-                    <h3 className="font-semibold">Email OSIS</h3>
-                    <a
-                      href={`mailto:${contactData.osis.email}`}
-                      className="text-white/80 hover:text-gold-400 transition-colors"
-                    >
-                      {contactData.osis.email}
-                    </a>
-                  </div>
-                </div>
-                <div className="flex items-start space-x-4">
-                  <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0">
-                    <MapPin className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold">Alamat Sekolah</h3>
-                    <address className="text-white/80 not-italic">
-                      {contactData.school.address}
+                    <p className="font-grotesk text-[9px] font-bold uppercase tracking-[0.18em] text-ink/55">
+                      Alamat sekolah
+                    </p>
+                    <address className="mt-1 not-italic leading-relaxed text-ink/80">
+                      {school.address}
                     </address>
                   </div>
-                </div>
-                <div className="flex items-start space-x-4">
-                  <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0">
-                    <Phone className="w-6 h-6" />
-                  </div>
+                </li>
+                <li className="flex gap-3">
+                  <Phone className="mt-0.5 h-5 w-5 shrink-0" />
                   <div>
-                    <h3 className="font-semibold">Telepon Sekolah</h3>
-                    <a
-                      href={`tel:${contactData.school.phone}`}
-                      className="text-white/80 hover:text-gold-400 transition-colors"
-                    >
-                      {contactData.school.phone}
-                    </a>
+                    <p className="font-grotesk text-[9px] font-bold uppercase tracking-[0.18em] text-ink/55">
+                      Telepon
+                    </p>
+                    {isPlaceholder(school.phone) ? (
+                      <p className="mt-1 text-ink/80">{school.phone}</p>
+                    ) : (
+                      <a
+                        href={`tel:${school.phone}`}
+                        className="mt-1 block text-ink/80 underline decoration-2 underline-offset-2"
+                      >
+                        {school.phone}
+                      </a>
+                    )}
                   </div>
-                </div>
-                <div className="flex items-start space-x-4">
-                  <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0">
-                    <Globe className="w-6 h-6" />
+                </li>
+                <li className="flex gap-3">
+                  <Mail className="mt-0.5 h-5 w-5 shrink-0" />
+                  <div className="min-w-0">
+                    <p className="font-grotesk text-[9px] font-bold uppercase tracking-[0.18em] text-ink/55">
+                      Email sekolah
+                    </p>
+                    {isPlaceholder(school.email) ? (
+                      <p className="mt-1 break-all text-ink/80">{school.email}</p>
+                    ) : (
+                      <a
+                        href={`mailto:${school.email}`}
+                        className="mt-1 block break-all text-ink/80 underline decoration-2 underline-offset-2"
+                      >
+                        {school.email}
+                      </a>
+                    )}
                   </div>
-                  <div>
-                    <h3 className="font-semibold">Website Sekolah</h3>
-                    <a
-                      href={contactData.school.website}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-white/80 hover:text-gold-400 transition-colors"
-                    >
-                      {contactData.school.website}
-                    </a>
+                </li>
+                <li className="flex gap-3">
+                  <Globe className="mt-0.5 h-5 w-5 shrink-0" />
+                  <div className="min-w-0">
+                    <p className="font-grotesk text-[9px] font-bold uppercase tracking-[0.18em] text-ink/55">
+                      Website sekolah
+                    </p>
+                    {isPlaceholder(school.website) ? (
+                      <p className="mt-1 break-all text-ink/80">{school.website}</p>
+                    ) : (
+                      <a
+                        href={school.website}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-1 block break-all text-ink/80 underline decoration-2 underline-offset-2"
+                      >
+                        {school.website}
+                      </a>
+                    )}
                   </div>
-                </div>
-              </div>
+                </li>
+              </ul>
             </div>
 
-            {/* Social Media */}
-            <div className="card-base p-8">
-              <h2 className="text-2xl font-heading font-bold mb-6">Media Sosial</h2>
-              <div className="grid sm:grid-cols-2 gap-4">
-                <a
-                  href={`https://instagram.com/${contactData.osis.instagram.replace('@', '')}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center space-x-3 p-4 rounded-xl bg-gray-50 dark:bg-navy-800 hover:bg-gray-100 dark:hover:bg-navy-700 transition-colors"
-                >
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-purple-500 via-pink-500 to-orange-500 flex items-center justify-center">
-                    <MessageSquare className="w-5 h-5 text-white" />
-                  </div>
-                  <div>
-                    <div className="font-medium text-navy-900 dark:text-white">Instagram</div>
-                    <div className="text-sm text-gray-600 dark:text-gray-400">
-                      {contactData.osis.instagram}
-                    </div>
-                  </div>
-                </a>
-                <a
-                  href={`https://facebook.com/${contactData.osis.facebook}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center space-x-3 p-4 rounded-xl bg-gray-50 dark:bg-navy-800 hover:bg-gray-100 dark:hover:bg-navy-700 transition-colors"
-                >
-                  <div className="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center">
-                    <Globe className="w-5 h-5 text-white" />
-                  </div>
-                  <div>
-                    <div className="font-medium text-navy-900 dark:text-white">Facebook</div>
-                    <div className="text-sm text-gray-600 dark:text-gray-400">
-                      {contactData.osis.facebook}
-                    </div>
-                  </div>
-                </a>
+            <div className="card-sticker mt-5 bg-blush p-6 sm:p-8" data-reveal data-delay="1">
+              <h2 className="font-display text-2xl">Media sosial</h2>
+              <div className="mt-5 space-y-3">
+                {!isPlaceholder(osis.instagram) && (
+                  <a
+                    href={`https://instagram.com/${String(osis.instagram).replace('@', '')}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3 rounded-2xl border-2 border-ink bg-cream px-4 py-3 transition hover:bg-butter"
+                  >
+                    <MessageSquare className="h-4 w-4" />
+                    <span className="font-sans text-sm">
+                      Instagram · <span className="font-bold">{osis.instagram}</span>
+                    </span>
+                  </a>
+                )}
+                {!isPlaceholder(osis.facebook) && (
+                  <a
+                    href={`https://facebook.com/${osis.facebook}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3 rounded-2xl border-2 border-ink bg-cream px-4 py-3 transition hover:bg-butter"
+                  >
+                    <Facebook className="h-4 w-4" />
+                    <span className="font-sans text-sm">
+                      Facebook · <span className="font-bold">{osis.facebook}</span>
+                    </span>
+                  </a>
+                )}
+                {!isPlaceholder(osis.email) && (
+                  <a
+                    href={`mailto:${osis.email}`}
+                    className="flex items-center gap-3 rounded-2xl border-2 border-ink bg-cream px-4 py-3 transition hover:bg-butter"
+                  >
+                    <Instagram className="hidden h-4 w-4" />
+                    <Mail className="h-4 w-4" />
+                    <span className="break-all font-sans text-sm">
+                      Email · <span className="font-bold">{osis.email}</span>
+                    </span>
+                  </a>
+                )}
               </div>
             </div>
           </div>
 
-          {/* Form Side */}
-          <div className="card-base p-8">
-            <h2 className="text-2xl font-heading font-bold mb-6">Kirim Pesan</h2>
-            <p className="text-gray-600 dark:text-gray-400 mb-8">
-              Isi formulir di bawah ini untuk menghubungi kami. Pesan akan dikirim melalui email.
-            </p>
+          {/* Form */}
+          <div className="lg:col-span-7">
+            <div className="card-sticker bg-butter p-6 sm:p-8" data-reveal data-delay="1">
+              <h2 className="font-display text-2xl sm:text-3xl">Kirim pesan</h2>
+              <p className="mt-2 font-sans text-sm leading-relaxed text-ink/70">
+                Formulir ini membuka aplikasi email kamu. Tidak ada data yang disimpan di server.
+              </p>
 
-            {status === 'success' && (
-              <div className="mb-6 p-4 rounded-xl bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800">
-                <div className="flex items-center space-x-3">
-                  <div className="w-6 h-6 text-green-600">✓</div>
-                  <span className="text-green-800 dark:text-green-200">
-                    Formulir siap dikirim. Email client akan terbuka.
-                  </span>
+              {status === 'success' && (
+                <div className="mt-5 rounded-2xl border-2 border-ink bg-cream px-4 py-3 font-sans text-sm">
+                  Formulir siap dikirim — aplikasi email akan terbuka.
                 </div>
-              </div>
-            )}
+              )}
+              {status === 'unavailable' && (
+                <div className="mt-5 rounded-2xl border-2 border-ink bg-blush px-4 py-3 font-sans text-sm">
+                  Email resmi belum tersedia. Silakan gunakan nomor telepon sekolah.
+                </div>
+              )}
 
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div>
-                <label htmlFor="name" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                  Nama Lengkap <span className="text-red-500">*</span>
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  required
-                  value={formData.name}
-                  onChange={handleChange}
-                  className="input-base"
-                  placeholder="Nama Anda"
-                />
-              </div>
+              <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="name"
+                      className="mb-1.5 block font-grotesk text-[10px] font-bold uppercase tracking-[0.16em]"
+                    >
+                      Nama lengkap *
+                    </label>
+                    <input
+                      id="name"
+                      name="name"
+                      required
+                      value={form.name}
+                      onChange={handleChange}
+                      className="input-sticker"
+                      placeholder="Nama kamu"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="email"
+                      className="mb-1.5 block font-grotesk text-[10px] font-bold uppercase tracking-[0.16em]"
+                    >
+                      Email *
+                    </label>
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      required
+                      value={form.email}
+                      onChange={handleChange}
+                      className="input-sticker"
+                      placeholder="email@contoh.com"
+                    />
+                  </div>
+                </div>
 
-              <div>
-                <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                  Email <span className="text-red-500">*</span>
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  required
-                  value={formData.email}
-                  onChange={handleChange}
-                  className="input-base"
-                  placeholder="email@contoh.com"
-                />
-              </div>
+                <div>
+                  <label
+                    htmlFor="subject"
+                    className="mb-1.5 block font-grotesk text-[10px] font-bold uppercase tracking-[0.16em]"
+                  >
+                    Subjek *
+                  </label>
+                  <input
+                    id="subject"
+                    name="subject"
+                    required
+                    value={form.subject}
+                    onChange={handleChange}
+                    className="input-sticker"
+                    placeholder="Ada apa?"
+                  />
+                </div>
 
-              <div>
-                <label htmlFor="subject" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                  Subjek <span className="text-red-500">*</span>
-                </label>
-                <input
-                  type="text"
-                  id="subject"
-                  name="subject"
-                  required
-                  value={formData.subject}
-                  onChange={handleChange}
-                  className="input-base"
-                  placeholder="Subjek pesan"
-                />
-              </div>
+                <div>
+                  <label
+                    htmlFor="message"
+                    className="mb-1.5 block font-grotesk text-[10px] font-bold uppercase tracking-[0.16em]"
+                  >
+                    Pesan *
+                  </label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    required
+                    rows={5}
+                    value={form.message}
+                    onChange={handleChange}
+                    className="input-sticker resize-none"
+                    placeholder="Tulis pesanmu di sini..."
+                  />
+                </div>
 
-              <div>
-                <label htmlFor="message" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                  Pesan <span className="text-red-500">*</span>
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  required
-                  rows={5}
-                  value={formData.message}
-                  onChange={handleChange}
-                  className="input-base resize-none"
-                  placeholder="Tulis pesan Anda di sini..."
-                />
-              </div>
-
-              <button type="submit" className="btn-primary w-full">
-                <Send className="w-5 h-5 mr-2" />
-                Kirim Pesan
-              </button>
-            </form>
+                <button type="submit" className="btn-sticker btn-ink w-full">
+                  <Send className="h-4 w-4" />
+                  Kirim Pesan
+                </button>
+              </form>
+            </div>
           </div>
         </div>
 
         {/* Map */}
-        <div className="mt-16">
-          <h2 className="text-2xl font-heading font-bold mb-6 text-center">Lokasi Sekolah</h2>
-          <div className="rounded-3xl overflow-hidden border border-gray-200 dark:border-navy-700">
+        <div className="container-wide mt-10">
+          <div className="overflow-hidden rounded-[28px] border-2 border-ink shadow-hard" data-reveal>
             <iframe
               src={contactData.mapsEmbed}
               width="100%"
-              height="400"
+              height="380"
               style={{ border: 0 }}
-              allowFullScreen=""
+              allowFullScreen
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              title="Peta Lokasi SMA Angkasa 1 Jakarta"
+              title={`Peta lokasi ${school.name}`}
             />
           </div>
         </div>
-      </div>
-    </div>
+      </section>
+    </>
   )
 }
 

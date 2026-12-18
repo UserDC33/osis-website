@@ -1,183 +1,125 @@
 import React from 'react'
-import { Users, Award, Mail, MapPin, Phone } from 'lucide-react'
+import MediaFrame from '../components/ui/MediaFrame'
 import officersData from '../data/officers.json'
+import contactData from '../data/contact.json'
+
+const period = '2024/2025'
+const CORE = ['ketua', 'wakil', 'sekretaris', 'bendahara']
+const TONES = [0, 2, 1, 3, 4]
+
+function PersonCard({ person, tone, large = false }) {
+  return (
+    <article
+      className={`card-sticker overflow-hidden ${large ? 'bg-aqua' : 'bg-cream'}`}
+      data-reveal
+    >
+      <MediaFrame
+        src={person.photo}
+        alt={`Foto ${person.name}`}
+        label={person.position}
+        tone={tone}
+        className={`${large ? 'aspect-[4/5]' : 'aspect-square'} w-full border-b-2 border-ink`}
+      />
+      <div className="p-4">
+        <p className="font-grotesk text-[9px] font-bold uppercase tracking-[0.18em] text-ink/55">
+          {person.position}
+        </p>
+        <h3 className={`mt-1.5 font-display leading-tight ${large ? 'text-xl' : 'text-base'}`}>
+          {person.name}
+        </h3>
+        {person.bio ? (
+          <p className="mt-2 line-clamp-2 font-sans text-[12px] leading-snug text-ink/60">
+            {person.bio}
+          </p>
+        ) : null}
+      </div>
+    </article>
+  )
+}
 
 function Structure() {
-  const leadership = [
-    { ...officersData.ketua, level: 'Ketua OSIS' },
-    { ...officersData.wakil, level: 'Wakil Ketua' },
-    { ...officersData.sekretaris, level: 'Sekretaris' },
-    { ...officersData.bendahara, level: 'Bendahara' },
-  ]
+  const schoolName = contactData.school.name
 
   return (
-    <div className="section-spacing">
-      <div className="container-narrow">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <h1 className="text-5xl md:text-6xl font-heading font-bold mb-6">
-            Struktur <span className="text-gold-500">Organisasi</span>
+    <>
+      <section className="surface-aqua border-b-2 border-ink">
+        <div className="container-wide py-14 sm:py-20">
+          <p className="eyebrow" data-reveal>
+            Struktur Organisasi
+          </p>
+          <h1
+            className="mt-5 max-w-4xl font-display text-[clamp(2.4rem,7vw,5.75rem)] leading-[0.9] tracking-[-0.03em]"
+            data-reveal
+            data-delay="1"
+          >
+            Orang-orang di{' '}
+            <span className="font-serif italic text-osis">balik layar.</span>
           </h1>
-          <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto leading-relaxed">
-            Kepengurusan OSIS SMA Angkasa 1 Jakarta periode 2024/2025.
+          <p
+            className="mt-6 max-w-2xl font-sans text-base leading-relaxed text-ink/75"
+            data-reveal
+            data-delay="2"
+          >
+            Kepengurusan OSIS {schoolName} periode {period}. Nama dan foto pengurus akan
+            diperbarui setelah data resmi tersedia.
           </p>
         </div>
+      </section>
 
-        {/* Leadership Team */}
-        <div className="mb-16">
-          <div className="text-center mb-12">
-            <div className="inline-flex items-center px-4 py-2 rounded-full bg-gold-100 text-gold-800 font-medium mb-4">
-              <Award className="w-5 h-5 mr-2" />
-              Tim Kepemimpinan
-            </div>
-            <h2 className="text-3xl font-heading font-bold">Struktur Kepemimpinan</h2>
+      <section className="surface-cream section border-b-2 border-ink">
+        <div className="container-wide">
+          <h2 className="font-display text-section" data-reveal>
+            Pengurus inti
+          </h2>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {CORE.map((key, i) =>
+              officersData[key] ? (
+                <PersonCard
+                  key={key}
+                  person={officersData[key]}
+                  tone={TONES[i]}
+                  large
+                />
+              ) : null
+            )}
           </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {leadership.map((leader) => (
-              <div key={leader.level} className="card-base p-6 text-center">
-                <div className="w-24 h-24 rounded-full bg-gradient-sky mx-auto mb-6 flex items-center justify-center overflow-hidden">
-                  {leader.photo === '/placeholder.svg' ? (
-                    <Users className="w-12 h-12 text-white" />
-                  ) : (
-                    <img
-                      src={leader.photo}
-                      alt={leader.name}
-                      className="w-full h-full object-cover"
-                    />
-                  )}
+        </div>
+      </section>
+
+      <section className="surface-cream pb-16 sm:pb-24">
+        <div className="container-wide space-y-14">
+          {(officersData.bidang || []).map((bidang, index) => (
+            <div key={bidang.name} data-reveal>
+              <div className="flex flex-wrap items-end justify-between gap-3 border-b-2 border-ink pb-3">
+                <div>
+                  <p className="font-grotesk text-[10px] font-bold uppercase tracking-[0.2em] text-ink/45">
+                    Bidang 0{index + 1}
+                  </p>
+                  <h3 className="mt-1 font-display text-2xl sm:text-3xl">{bidang.name}</h3>
                 </div>
-                <div className="mb-2">
-                  <div className="text-lg font-bold text-navy-900 dark:text-white">
-                    {leader.name}
-                  </div>
-                  <div className="text-sm text-gray-500">{leader.period}</div>
-                </div>
-                <div className="badge-primary mx-auto mb-4">
-                  {leader.level}
-                </div>
-                <p className="text-gray-600 dark:text-gray-400 text-sm">
-                  {leader.bio}
+                <p className="font-grotesk text-[10px] font-bold uppercase tracking-[0.16em] text-ink/45">
+                  {(bidang.anggota?.length || 0) + 1} orang
                 </p>
               </div>
-            ))}
-          </div>
-        </div>
 
-        {/* Divisions */}
-        <div>
-          <div className="text-center mb-12">
-            <div className="inline-flex items-center px-4 py-2 rounded-full bg-sky-100 text-sky-800 font-medium mb-4">
-              <Users className="w-5 h-5 mr-2" />
-              Bidang Kerja
-            </div>
-            <h2 className="text-3xl font-heading font-bold">Bidang & Koordinator</h2>
-          </div>
-          <div className="space-y-12">
-            {officersData.bidang.map((division, index) => (
-              <div key={index} className="card-base p-8">
-                <div className="flex items-center justify-between mb-8">
-                  <div>
-                    <h3 className="text-2xl font-heading font-bold text-navy-900 dark:text-white">
-                      {division.name}
-                    </h3>
-                    <p className="text-gray-600 dark:text-gray-400 mt-2">
-                      Bertanggung jawab atas kegiatan terkait bidang {division.name.toLowerCase()}.
-                    </p>
-                  </div>
-                  <div className="badge-secondary">{division.anggota.length} Anggota</div>
-                </div>
-
-                {/* Coordinator */}
-                <div className="mb-8">
-                  <h4 className="text-lg font-bold mb-4 flex items-center">
-                    <Award className="w-5 h-5 text-gold-500 mr-2" />
-                    Koordinator Bidang
-                  </h4>
-                  <div className="flex items-start space-x-4">
-                    <div className="w-16 h-16 rounded-full bg-gradient-gold flex items-center justify-center overflow-hidden flex-shrink-0">
-                      {division.koordinator.photo === '/placeholder.svg' ? (
-                        <Users className="w-8 h-8 text-white" />
-                      ) : (
-                        <img
-                          src={division.koordinator.photo}
-                          alt={division.koordinator.name}
-                          className="w-full h-full object-cover"
-                        />
-                      )}
-                    </div>
-                    <div>
-                      <div className="font-bold text-lg text-navy-900 dark:text-white">
-                        {division.koordinator.name}
-                      </div>
-                      <div className="text-sm text-gray-500 mb-2">
-                        {division.koordinator.position}
-                      </div>
-                      <p className="text-gray-600 dark:text-gray-400">
-                        {division.koordinator.bio}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Members */}
-                <div>
-                  <h4 className="text-lg font-bold mb-4">Anggota Bidang</h4>
-                  <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
-                    {division.anggota.map((member, memberIndex) => (
-                      <div key={memberIndex} className="flex items-center space-x-3 p-3 rounded-lg bg-gray-50 dark:bg-navy-800">
-                        <div className="w-10 h-10 rounded-full bg-gradient-sky flex items-center justify-center overflow-hidden">
-                          {member.photo === '/placeholder.svg' ? (
-                            <Users className="w-5 h-5 text-white" />
-                          ) : (
-                            <img
-                              src={member.photo}
-                              alt={member.name}
-                              className="w-full h-full object-cover"
-                            />
-                          )}
-                        </div>
-                        <div>
-                          <div className="font-medium text-navy-900 dark:text-white">
-                            {member.name}
-                          </div>
-                          <div className="text-sm text-gray-500">Anggota</div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Contact Footer */}
-        <div className="mt-16 p-8 rounded-3xl bg-gradient-hero text-white">
-          <div className="max-w-2xl mx-auto text-center">
-            <h3 className="text-2xl font-heading font-bold mb-6">
-              Ingin Bergabung atau Memberi Saran?
-            </h3>
-            <p className="text-gray-300 mb-8">
-              Hubungi pengurus OSIS untuk informasi lebih lanjut tentang kegiatan atau jika ingin menjadi bagian dari organisasi.
-            </p>
-            <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
-              <div className="flex items-center justify-center space-x-3">
-                <Mail className="w-5 h-5" />
-                <span>osis@angkasa1.sch.id</span>
-              </div>
-              <div className="flex items-center justify-center space-x-3">
-                <MapPin className="w-5 h-5" />
-                <span>SMA Angkasa 1 Jakarta</span>
-              </div>
-              <div className="flex items-center justify-center space-x-3">
-                <Phone className="w-5 h-5" />
-                <span>[Nomor Kontak OSIS]</span>
+              <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <PersonCard person={bidang.koordinator} tone={index + 1} />
+                {(bidang.anggota || []).map((anggota, i) => (
+                  <PersonCard
+                    key={`${bidang.name}-${i}`}
+                    person={{
+                      ...anggota,
+                      position: anggota.position || `Anggota ${bidang.name}`,
+                    }}
+                    tone={index + i + 2}
+                  />
+                ))}
               </div>
             </div>
-          </div>
+          ))}
         </div>
-      </div>
-    </div>
+      </section>
+    </>
   )
 }
 

@@ -1,40 +1,38 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { Home, RotateCcw, Search } from 'lucide-react'
+import { Home, ArrowLeft } from 'lucide-react'
 
 function NotFound() {
   return (
-    <div className="min-h-[70vh] flex items-center justify-center px-4">
-      <div className="text-center max-w-md">
-        <div className="text-9xl font-heading font-bold text-gold-500/20 mb-4">404</div>
-        <h1 className="text-4xl md:text-5xl font-heading font-bold mb-6">
-          Halaman <span className="text-gold-500">Tidak Ditemukan</span>
-        </h1>
-        <p className="text-lg text-gray-600 dark:text-gray-400 mb-10 leading-relaxed">
-          Maaf, halaman yang Anda cari tidak ada atau telah dipindahkan.
+    <section className="surface-osis flex min-h-[70vh] items-center">
+      <div className="container-wide text-center">
+        <p className="font-display text-[clamp(5rem,20vw,14rem)] leading-[0.8] tracking-[-0.05em] text-ink/20">
+          404
         </p>
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Link to="/" className="btn-primary inline-flex items-center justify-center">
-            <Home className="w-5 h-5 mr-2" />
-            Kembali ke Beranda
+        <h1 className="mt-2 font-display text-3xl leading-tight sm:text-5xl">
+          Halaman ini belum{' '}
+          <span className="font-serif italic">ada.</span>
+        </h1>
+        <p className="mx-auto mt-4 max-w-md font-sans text-base text-ink/70">
+          Mungkin tautannya salah, atau halaman sudah dipindahkan. Kembali ke beranda dan mulai
+          dari sana.
+        </p>
+        <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+          <Link to="/" className="btn-sticker btn-ink">
+            <Home className="h-4 w-4" />
+            Ke Beranda
           </Link>
-          <Link to="/berita" className="btn-outline inline-flex items-center justify-center">
-            <Search className="w-5 h-5 mr-2" />
-            Cari Berita
-          </Link>
-        </div>
-        <div className="mt-12 text-gray-500 text-sm">
-          <p>Atau coba periksa URL dan coba lagi.</p>
           <button
+            type="button"
             onClick={() => window.history.back()}
-            className="inline-flex items-center mt-2 text-gold-600 hover:text-gold-700 font-medium"
+            className="btn-sticker btn-cream"
           >
-            <RotateCcw className="w-4 h-4 mr-1" />
-            Kembali ke halaman sebelumnya
+            <ArrowLeft className="h-4 w-4" />
+            Kembali
           </button>
         </div>
       </div>
-    </div>
+    </section>
   )
 }
 
