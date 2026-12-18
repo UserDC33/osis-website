@@ -3,7 +3,10 @@ import { X, ChevronLeft, ChevronRight } from 'lucide-react'
 import MediaFrame from './MediaFrame'
 
 function Lightbox({ items, index, onClose, onPrev, onNext }) {
+  const open = index !== null && Boolean(items[index])
+
   useEffect(() => {
+    if (!open) return undefined
     const onKey = (e) => {
       if (e.key === 'Escape') onClose()
       if (e.key === 'ArrowLeft') onPrev()
@@ -16,9 +19,9 @@ function Lightbox({ items, index, onClose, onPrev, onNext }) {
       window.removeEventListener('keydown', onKey)
       document.body.style.overflow = prevOverflow
     }
-  }, [onClose, onPrev, onNext])
+  }, [open, onClose, onPrev, onNext])
 
-  if (index === null || !items[index]) return null
+  if (!open) return null
   const item = items[index]
 
   return (

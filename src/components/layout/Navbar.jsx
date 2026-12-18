@@ -20,6 +20,17 @@ function Navbar() {
   })
   const { pathname } = useLocation()
 
+  const handleNavClick = (to) => (event) => {
+    setOpen(false)
+    if (to !== pathname) return
+    // Already on this page: no route change, so scroll back to the top smoothly.
+    event.preventDefault()
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+    if (window.location.hash !== `#${to}`) {
+      window.history.replaceState(window.history.state, '', `${window.location.pathname}${window.location.search}#${to}`)
+    }
+  }
+
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark)
     localStorage.setItem('theme', dark ? 'dark' : 'light')
@@ -50,6 +61,7 @@ function Navbar() {
               key={item.to}
               to={item.to}
               end={item.to === '/'}
+              onClick={handleNavClick(item.to)}
               className={({ isActive }) =>
                 `rounded-full border-2 px-3 py-1.5 font-grotesk text-[11px] font-bold uppercase tracking-[0.08em] transition-all duration-200 ${
                   isActive
@@ -98,6 +110,7 @@ function Navbar() {
                 key={item.to}
                 to={item.to}
                 end={item.to === '/'}
+                onClick={handleNavClick(item.to)}
                 className={({ isActive }) =>
                   `flex items-baseline justify-between gap-4 border-b-2 border-ink/10 py-3 font-display text-2xl transition-colors dark:border-cream/15 ${
                     isActive ? 'text-osis' : 'text-ink dark:text-cream'

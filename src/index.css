@@ -14,7 +14,12 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 96px;
     -webkit-text-size-adjust: 100%;
+  }
+
+  #main {
+    scroll-margin-top: 90px;
   }
 
   body {
@@ -186,6 +191,16 @@
   .marquee-mask {
     -webkit-mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
     mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
+  }
+
+  .skip-link {
+    @apply fixed left-3 top-3 z-[100] rounded-full border-2 border-ink bg-osis px-4 py-2 font-grotesk text-[11px] font-bold uppercase tracking-[0.12em] shadow-hard-sm;
+    transform: translateY(-180%);
+    transition: transform 0.2s ease;
+  }
+
+  .skip-link:focus-visible {
+    transform: translateY(0);
   }
 }
 

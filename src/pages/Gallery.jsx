@@ -1,15 +1,16 @@
 import React, { useMemo, useState } from 'react'
 import MediaFrame from '../components/ui/MediaFrame'
 import Lightbox from '../components/ui/Lightbox'
+import HorizontalRail from '../components/ui/HorizontalRail'
 import galleryData from '../data/gallery.json'
 
-const SPANS = [
-  'aspect-[4/5]',
-  'aspect-square',
-  'aspect-[3/4]',
-  'aspect-square',
-  'aspect-[4/5]',
-  'aspect-[3/4]',
+// Varying card widths keep the editorial collage rhythm while scrolling horizontally.
+const WIDTHS = [
+  'w-[74vw] sm:w-[260px] lg:w-[300px]',
+  'w-[74vw] sm:w-[320px] lg:w-[400px]',
+  'w-[74vw] sm:w-[280px] lg:w-[340px]',
+  'w-[74vw] sm:w-[240px] lg:w-[280px]',
+  'w-[74vw] sm:w-[340px] lg:w-[420px]',
 ]
 
 function Gallery() {
@@ -47,8 +48,8 @@ function Gallery() {
             data-reveal
             data-delay="2"
           >
-            Kumpulan dokumentasi kegiatan OSIS SMA Angkasa 1 Jakarta. Klik foto untuk melihat versi
-            besar.
+            Kumpulan dokumentasi kegiatan OSIS SMA Angkasa 1 Jakarta. Geser ke samping untuk
+            menjelajah, klik foto untuk melihat versi besar.
           </p>
         </div>
       </section>
@@ -74,38 +75,50 @@ function Gallery() {
             ))}
           </div>
 
-          <div className="mt-10 columns-2 gap-3 sm:gap-4 lg:columns-3 xl:columns-4">
-            {items.map((item, i) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setIndex(i)}
-                className="group mb-3 block w-full break-inside-avoid overflow-hidden rounded-2xl border-2 border-ink text-left transition-transform duration-300 hover:-translate-y-1 sm:mb-4 sm:rounded-3xl"
-                aria-label={`Lihat foto: ${item.title}`}
-              >
-                <MediaFrame
-                  src={item.thumbnail || item.image}
-                  alt={item.title}
-                  label={item.title}
-                  tone={i}
-                  className={`w-full ${SPANS[i % SPANS.length]}`}
-                  imgClassName="transition-transform duration-700 group-hover:scale-105"
-                />
-                <span className="block bg-cream px-3 py-2">
-                  <span className="block font-grotesk text-[9px] font-bold uppercase tracking-[0.16em] text-osis">
-                    {item.category}
+          <div className="mt-8" data-reveal data-delay="1">
+            <HorizontalRail
+              key={category}
+              ariaLabel="Galeri dokumentasi OSIS"
+              hint="Geser / scroll ke samping"
+            >
+              {items.map((item, i) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  data-rail-item
+                  onClick={() => setIndex(i)}
+                  aria-label={`Lihat foto: ${item.title}`}
+                  className={`group relative h-[300px] shrink-0 snap-start overflow-hidden rounded-3xl border-2 border-ink text-left transition-transform duration-300 hover:-translate-y-1 sm:h-[340px] lg:h-[400px] ${WIDTHS[i % WIDTHS.length]}`}
+                >
+                  <MediaFrame
+                    src={item.thumbnail || item.image}
+                    alt={item.title}
+                    label={item.title}
+                    tone={i}
+                    className="h-full w-full"
+                    imgClassName="transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/15 to-transparent opacity-80 transition-opacity group-hover:opacity-95" />
+                  <span className="pointer-events-none absolute inset-x-0 bottom-0 p-4">
+                    <span className="block font-grotesk text-[9px] font-bold uppercase tracking-[0.18em] text-osis">
+                      {item.category}
+                    </span>
+                    <span className="mt-1 block font-display text-base leading-tight text-cream sm:text-lg">
+                      {item.title}
+                    </span>
                   </span>
-                  <span className="mt-0.5 block font-display text-sm leading-tight">
-                    {item.title}
-                  </span>
-                </span>
-              </button>
-            ))}
+                </button>
+              ))}
+            </HorizontalRail>
           </div>
 
           {items.length === 0 && (
             <p className="mt-10 font-sans text-ink/60">Belum ada dokumentasi di kategori ini.</p>
           )}
+
+          <p className="mt-6 font-grotesk text-[10px] font-bold uppercase tracking-[0.2em] text-ink/45">
+            Klik foto untuk memperbesar · {items.length} dokumentasi
+          </p>
         </div>
       </section>
 

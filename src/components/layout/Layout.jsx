@@ -3,23 +3,42 @@ import { Outlet, useLocation } from 'react-router-dom'
 import Navbar from './Navbar'
 import Footer from './Footer'
 import useReveal from '../../hooks/useReveal'
+import { scrollToAnchor } from '../../lib/hashAnchors'
 
 function Layout() {
   const { pathname, hash } = useLocation()
   useReveal(pathname)
 
+  // Scroll to top on page change; honour a pending anchor from an `#main` style URL.
   useEffect(() => {
-    if (hash) return
+    const pending = window.__initialAnchor
+    window.__initialAnchor = null
+
+    if (pending) {
+      const frame = window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => scrollToAnchor(pending))
+      })
+      return () => window.cancelAnimationFrame(frame)
+    }
+
+    if (hash) return undefined
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+    return undefined
   }, [pathname, hash])
+
+  const skipToContent = () => {
+    const main = document.getElementById('main')
+    if (main) main.focus({ preventScroll: true })
+    scrollToAnchor('main')
+  }
 
   return (
     <div className="flex min-h-screen flex-col">
-      <a href="#main" className="skip-link">
+      <button type="button" className="skip-link" onClick={skipToContent}>
         Lewati ke konten utama
-      </a>
+      </button>
       <Navbar />
-      <main id="main" key={pathname} className="flex-1 animate-page-in">
+      <main id="main" tabIndex={-1} key={pathname} className="flex-1 animate-page-in outline-none">
         <Outlet />
       </main>
       <Footer />

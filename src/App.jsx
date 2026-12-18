@@ -1,4 +1,5 @@
-import { HashRouter as Router, Routes, Route } from 'react-router-dom'
+import React, { useEffect } from 'react'
+import { HashRouter as Router, Routes, Route, useLocation, useNavigate } from 'react-router-dom'
 import Layout from './components/layout/Layout'
 import Home from './pages/Home'
 import About from './pages/About'
@@ -9,6 +10,34 @@ import NewsDetail from './pages/NewsDetail'
 import Gallery from './pages/Gallery'
 import Contact from './pages/Contact'
 import NotFound from './pages/NotFound'
+import { readAnchorKey, routeForAnchor, scrollToAnchor } from './lib/hashAnchors'
+
+/**
+ * Catch-all for hashes that are anchors rather than routes (`#main`, `#galeri`).
+ * The initial load is normalised in main.jsx; this handles runtime hash edits
+ * (typing in the address bar, old bookmarks, back/forward to an anchor).
+ */
+function RouteFallback() {
+  const { pathname } = useLocation()
+  const navigate = useNavigate()
+  const key = readAnchorKey(`#${pathname.replace(/^\//, '')}`)
+  const target = routeForAnchor(key)
+
+  useEffect(() => {
+    if (!target) return undefined
+    navigate(target, { replace: true })
+    if (document.getElementById(key)) {
+      const frame = window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => scrollToAnchor(key))
+      })
+      return () => window.cancelAnimationFrame(frame)
+    }
+    return undefined
+  }, [navigate, target, key])
+
+  if (target) return null
+  return <NotFound />
+}
 
 function App() {
   return (
@@ -23,7 +52,7 @@ function App() {
           <Route path="berita/:slug" element={<NewsDetail />} />
           <Route path="galeri" element={<Gallery />} />
           <Route path="kontak" element={<Contact />} />
-          <Route path="*" element={<NotFound />} />
+          <Route path="*" element={<RouteFallback />} />
         </Route>
       </Routes>
     </Router>
