@@ -2,28 +2,36 @@
 @import 'tailwindcss/components';
 @import 'tailwindcss/utilities';
 
+/* ---------------------------------------------------------------------------
+   Editorial system for OSIS SMA Angkasa 1 Jakarta.
+   Rules: paper canvas, hairline structure, colour as accent, type as image.
+--------------------------------------------------------------------------- */
+
 @layer base {
   :root {
+    --paper: #fbf7ef;
     --cream: #fffdf5;
-    --aqua: #c9eef0;
-    --osis: #f4a51c;
-    --blush: #f6c8d4;
-    --butter: #f5e7a2;
-    --ink: #242424;
+    --aqua: #cfeaec;
+    --osis: #e98a22;
+    --blush: #efc9d2;
+    --butter: #f0dda6;
+    --ink: #1f1e1b;
+    --hair: rgba(31, 30, 27, 0.14);
+    --hair-soft: rgba(31, 30, 27, 0.08);
   }
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 96px;
+    scroll-padding-top: 84px;
     -webkit-text-size-adjust: 100%;
   }
 
   #main {
-    scroll-margin-top: 90px;
+    scroll-margin-top: 76px;
   }
 
   body {
-    @apply bg-aqua font-sans text-ink antialiased;
+    @apply bg-paper font-sans text-ink antialiased;
     overflow-x: hidden;
   }
 
@@ -36,7 +44,7 @@
   h2,
   h3,
   h4 {
-    @apply font-display;
+    @apply font-display font-bold;
     text-wrap: balance;
   }
 
@@ -46,54 +54,75 @@
   }
 
   *:focus-visible {
-    @apply outline-none ring-2 ring-osis ring-offset-2 ring-offset-cream;
+    @apply outline-none ring-1 ring-ink ring-offset-2 ring-offset-paper;
   }
 
-  /* Dark mode: keep pastel cards, darken the canvas surfaces */
+  address {
+    font-style: normal;
+  }
+
+  /* Dark mode: same structure, inverted paper */
   .dark body {
-    background: #141414;
-    color: var(--cream);
+    background: #14130f;
+    color: #f4efff;
   }
-  .dark .surface-aqua {
-    background: #17201f;
-    color: var(--cream);
+  .dark .surface-paper,
+  .dark .surface-cream,
+  .dark .surface-aqua,
+  .dark .surface-ink,
+  .dark .surface-osis,
+  .dark .surface-blush,
+  .dark .surface-butter {
+    background: #14130f;
+    color: #f4efff;
   }
-  .dark .surface-cream {
-    background: #1c1c1c;
-    color: var(--cream);
+  .dark .nav-shell {
+    background: rgba(20, 19, 15, 0.92);
+    border-color: rgba(255, 253, 245, 0.16);
   }
-  .dark .surface-ink {
-    background: #0b0b0b;
-    color: var(--cream);
+  .dark .hairline,
+  .dark .rule,
+  .dark .frame,
+  .dark .field {
+    border-color: rgba(255, 253, 245, 0.18);
   }
-  .dark .surface-osis {
-    background: #d98f0d;
-    color: #1a1a1a;
+  .dark .ink-invert {
+    background: #0d0c0a;
+    color: #f4efff;
   }
 }
 
 @layer components {
   .container-wide {
-    @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-12;
+    @apply mx-auto w-full max-w-[1180px] px-5 sm:px-8 lg:px-10;
+  }
+
+  .container-narrow {
+    @apply mx-auto w-full max-w-[720px] px-5 sm:px-8;
   }
 
   .section {
-    padding-top: clamp(3.75rem, 7vw, 7.5rem);
-    padding-bottom: clamp(3.75rem, 7vw, 7.5rem);
+    padding-top: clamp(3.5rem, 7vw, 7rem);
+    padding-bottom: clamp(3.5rem, 7vw, 7rem);
   }
 
-  /* Section surfaces (dark-mode aware) */
-  .surface-aqua {
-    background: var(--aqua);
+  .section-tight {
+    padding-top: clamp(2.5rem, 4.5vw, 4rem);
+    padding-bottom: clamp(2.5rem, 4.5vw, 4rem);
+  }
+
+  /* Surfaces — paper is the norm, colour is the exception */
+  .surface-paper {
+    background: var(--paper);
     color: var(--ink);
   }
   .surface-cream {
     background: var(--cream);
     color: var(--ink);
   }
-  .surface-ink {
-    background: var(--ink);
-    color: var(--cream);
+  .surface-aqua {
+    background: var(--aqua);
+    color: var(--ink);
   }
   .surface-osis {
     background: var(--osis);
@@ -107,122 +136,241 @@
     background: var(--butter);
     color: var(--ink);
   }
+  .surface-ink {
+    background: var(--ink);
+    color: var(--cream);
+  }
 
+  .rule {
+    @apply h-px w-full;
+    background: var(--hair);
+  }
+  .rule-strong {
+    @apply h-px w-full;
+    background: rgba(31, 30, 27, 0.45);
+  }
+  .rule-cream {
+    @apply h-px w-full;
+    background: rgba(255, 253, 245, 0.22);
+  }
+
+  /* Eyebrow: a rule, then a label. No dots, no pills. */
   .eyebrow {
-    @apply inline-flex items-center gap-2 font-grotesk text-[11px] font-bold uppercase;
-    letter-spacing: 0.22em;
+    @apply inline-flex items-center gap-3 font-sans text-[10px] font-medium uppercase text-ink/55;
+    letter-spacing: 0.24em;
   }
   .eyebrow::before {
     content: '';
     display: inline-block;
-    width: 9px;
-    height: 9px;
-    border-radius: 999px;
-    background: var(--osis);
+    width: 26px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.55;
   }
-  .surface-osis .eyebrow::before,
-  .surface-blush .eyebrow::before {
-    background: var(--ink);
+  .on-ink .eyebrow {
+    @apply text-cream/60;
   }
 
-  .btn-sticker {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-ink px-6 py-3 font-grotesk text-[13px] font-bold uppercase transition-all duration-200;
-    letter-spacing: 0.08em;
-    box-shadow: 4px 4px 0 0 var(--ink);
+  /* Meta line: numbers and labels separated by hairlines */
+  .meta {
+    @apply flex flex-wrap items-center gap-x-4 gap-y-2 font-sans text-[10px] font-medium uppercase text-ink/50;
+    letter-spacing: 0.18em;
   }
-  .btn-sticker:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0 0 var(--ink);
-  }
-  .btn-sticker:active {
-    transform: translate(2px, 2px);
-    box-shadow: 2px 2px 0 0 var(--ink);
-  }
-  .btn-osis {
-    background: var(--osis);
+
+  /* Buttons — sharp, quiet, no drop shadows */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 border px-5 py-3 font-sans text-[11px] font-medium uppercase transition-colors duration-200;
+    border-radius: 2px;
+    border-color: var(--ink);
+    background: transparent;
     color: var(--ink);
+    letter-spacing: 0.16em;
   }
-  .btn-cream {
-    background: var(--cream);
-    color: var(--ink);
+  .btn:hover {
+    background: var(--ink);
+    color: var(--paper);
   }
   .btn-ink {
     background: var(--ink);
-    color: var(--cream);
-    box-shadow: 4px 4px 0 0 var(--osis);
+    color: var(--paper);
+    border-color: var(--ink);
   }
   .btn-ink:hover {
-    box-shadow: 6px 6px 0 0 var(--osis);
+    background: var(--osis);
+    border-color: var(--osis);
+    color: var(--ink);
+  }
+  .btn-osis {
+    background: var(--osis);
+    border-color: var(--osis);
+    color: var(--ink);
+  }
+  .btn-osis:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+  .btn-cream {
+    background: var(--cream);
+    border-color: var(--cream);
+    color: var(--ink);
+  }
+  .btn-cream:hover {
+    background: transparent;
+    color: var(--cream);
   }
   .btn-ghost {
-    @apply border-ink bg-transparent text-ink;
-    box-shadow: none;
+    border-color: rgba(31, 30, 27, 0.3);
   }
   .btn-ghost:hover {
-    background: rgba(36, 36, 36, 0.06);
-    box-shadow: none;
-    transform: none;
+    background: transparent;
+    border-color: var(--ink);
+    color: var(--ink);
   }
-  .dark .btn-ghost {
-    @apply border-cream text-cream;
+  .on-ink .btn-ghost {
+    border-color: rgba(255, 253, 245, 0.35);
+    color: var(--cream);
   }
-  .dark .btn-ghost:hover {
-    background: rgba(255, 253, 245, 0.1);
-  }
-
-  .card-sticker {
-    @apply rounded-3xl border-2 border-ink;
-    box-shadow: 6px 6px 0 0 var(--ink);
+  .on-ink .btn-ghost:hover {
+    background: var(--cream);
+    color: var(--ink);
   }
 
-  .pill {
-    @apply inline-flex items-center gap-1.5 rounded-full border-2 border-ink px-3 py-1 font-grotesk text-[11px] font-bold uppercase;
-    letter-spacing: 0.08em;
+  /* Text link with a rule that grows on hover */
+  .link-line {
+    @apply relative inline-flex items-center gap-2 font-sans text-[11px] font-medium uppercase;
+    letter-spacing: 0.16em;
+  }
+  .link-line::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    height: 1px;
+    width: 100%;
+    background: currentColor;
+    transform: scaleX(0.35);
+    transform-origin: left;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .link-line:hover::after {
+    transform: scaleX(1);
   }
 
-  .input-sticker {
-    @apply w-full rounded-2xl border-2 border-ink bg-cream px-4 py-3 text-ink placeholder:text-ink/40 focus:outline-none;
+  /* Tag — plain typographic label, replaces pills */
+  .tag {
+    @apply inline-flex items-center font-sans text-[10px] font-medium uppercase text-ink/55;
+    letter-spacing: 0.18em;
   }
-  .input-sticker:focus {
-    box-shadow: 3px 3px 0 0 var(--osis);
+  .tag::before {
+    content: '/';
+    margin-right: 0.45em;
+    color: var(--osis);
+  }
+  .on-ink .tag {
+    @apply text-cream/55;
+  }
+
+  /* Card — hairline structure, no shadow, no pastel fill */
+  .card {
+    @apply relative border bg-transparent;
+    border-color: var(--hair);
+    border-radius: 2px;
+  }
+  .card-hover {
+    transition: border-color 0.25s ease, background-color 0.25s ease;
+  }
+  .card-hover:hover {
+    border-color: rgba(31, 30, 27, 0.4);
+    background: var(--cream);
+  }
+
+  .frame {
+    @apply relative overflow-hidden border;
+    border-color: var(--hair);
+    border-radius: 2px;
+    background: var(--cream);
+  }
+
+  .field {
+    @apply w-full bg-transparent px-4 py-3 font-sans text-sm text-ink placeholder:text-ink/35 focus:outline-none;
+    border: 1px solid rgba(31, 30, 27, 0.22);
+    border-radius: 2px;
+    transition: border-color 0.2s ease;
+  }
+  .field:focus {
     border-color: var(--ink);
   }
 
+  /* Big plate number used on media fallbacks and list items */
+  .plate {
+    @apply font-display text-[11px] font-bold uppercase;
+    letter-spacing: 0.2em;
+  }
+
   .marquee-mask {
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
-    mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
   }
 
   .skip-link {
-    @apply fixed left-3 top-3 z-[100] rounded-full border-2 border-ink bg-osis px-4 py-2 font-grotesk text-[11px] font-bold uppercase tracking-[0.12em] shadow-hard-sm;
-    transform: translateY(-180%);
+    @apply fixed left-3 top-3 z-[100] border bg-osis px-4 py-2 font-sans text-[10px] font-medium uppercase;
+    border-color: var(--ink);
+    border-radius: 2px;
+    color: var(--ink);
+    letter-spacing: 0.16em;
+    transform: translateY(-200%);
     transition: transform 0.2s ease;
   }
-
   .skip-link:focus-visible {
     transform: translateY(0);
+  }
+
+  .nav-shell {
+    background: rgba(251, 247, 239, 0.94);
+    -webkit-backdrop-filter: saturate(1.4) blur(10px);
+    backdrop-filter: saturate(1.4) blur(10px);
+    border-color: var(--hair);
+  }
+
+  .nav-link {
+    @apply relative inline-flex items-center py-2 font-sans text-[11px] font-medium uppercase text-ink/60 transition-colors duration-200;
+    letter-spacing: 0.14em;
+  }
+  .nav-link:hover {
+    color: var(--ink);
+  }
+  .nav-link[data-active='true'] {
+    color: var(--ink);
+  }
+  .nav-link[data-active='true']::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--osis);
+  }
+
+  .mobile-nav-link {
+    @apply flex items-baseline justify-between gap-4 border-b py-4 font-display text-[1.6rem] font-bold leading-none text-ink transition-colors;
+    border-color: var(--hair);
+    letter-spacing: -0.02em;
+  }
+  .mobile-nav-link[data-active='true'] {
+    color: var(--osis);
   }
 }
 
 @layer utilities {
   .text-outline {
-    -webkit-text-stroke: 2px var(--ink);
+    -webkit-text-stroke: 1px rgba(31, 30, 27, 0.35);
     color: transparent;
   }
   .text-outline-cream {
-    -webkit-text-stroke: 2px var(--cream);
+    -webkit-text-stroke: 1px rgba(255, 253, 245, 0.4);
     color: transparent;
-  }
-  .text-outline-osis {
-    -webkit-text-stroke: 2px var(--osis);
-    color: transparent;
-  }
-  @media (min-width: 768px) {
-    .text-outline,
-    .text-outline-cream,
-    .text-outline-osis {
-      -webkit-text-stroke-width: 3px;
-    }
   }
 
   .no-scrollbar {
@@ -233,29 +381,29 @@
     display: none;
   }
 
-  .paper-dots {
-    background-image: radial-gradient(rgba(36, 36, 36, 0.14) 1px, transparent 1px);
-    background-size: 18px 18px;
+  .paper-grain {
+    background-image: radial-gradient(rgba(31, 30, 27, 0.16) 0.6px, transparent 0.6px);
+    background-size: 4px 4px;
   }
 
-  /* Scroll reveal */
+  /* Scroll reveal — restrained */
   [data-reveal] {
     opacity: 0;
-    transform: translateY(26px);
-    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translateY(14px);
+    transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
   }
   [data-reveal].is-visible {
     opacity: 1;
     transform: none;
   }
   [data-reveal][data-delay='1'] {
-    transition-delay: 0.09s;
+    transition-delay: 0.08s;
   }
   [data-reveal][data-delay='2'] {
-    transition-delay: 0.18s;
+    transition-delay: 0.16s;
   }
   [data-reveal][data-delay='3'] {
-    transition-delay: 0.27s;
+    transition-delay: 0.24s;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -268,10 +416,6 @@
       transition: none !important;
     }
     .animate-marquee,
-    .animate-float,
-    .animate-float-slow,
-    .animate-wiggle,
-    .animate-spin-slow,
     .animate-page-in {
       animation: none !important;
     }

@@ -1,127 +1,161 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, Target, Compass, Heart } from 'lucide-react'
+import profile from '../data/profile.json'
+import officers from '../data/officers.json'
 import MediaFrame from '../components/ui/MediaFrame'
-import profileData from '../data/profile.json'
-
-const { about, tagline, organizationName, schoolName } = profileData
 
 function About() {
   return (
     <>
-      <section className="surface-aqua border-b-2 border-ink">
-        <div className="container-wide py-14 sm:py-20">
-          <p className="eyebrow" data-reveal>
-            Tentang Kami
-          </p>
-          <h1
-            className="mt-5 max-w-4xl font-display text-[clamp(2.4rem,7vw,6rem)] leading-[0.9] tracking-[-0.03em]"
-            data-reveal
-            data-delay="1"
-          >
-            Lebih dari sekadar{' '}
-            <span className="font-serif italic text-osis">organisasi.</span>
-          </h1>
-          <p
-            className="mt-6 max-w-2xl font-sans text-base leading-relaxed text-ink/75 sm:text-lg"
-            data-reveal
-            data-delay="2"
-          >
-            {organizationName} adalah rumah bagi siswa {schoolName} untuk berkarya, bersuara, dan
-            tumbuh bersama.
-          </p>
+      <section className="section surface-paper" aria-labelledby="about-title">
+        <div className="container-wide py-10 lg:py-16">
+          <div className="grid gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <p className="eyebrow">TENTANG OSIS</p>
+              <h1
+                id="about-title"
+                className="mt-4 font-display text-hero font-bold uppercase leading-[0.92]"
+              >
+                Lebih dari sekadar
+                <br />
+                <span className="font-serif font-medium italic text-osis">organisasi.</span>
+              </h1>
+              <p className="mt-6 max-w-[540px] font-sans text-lead text-ink/65">
+                {profile.about.history}
+              </p>
+            </div>
+            <div className="lg:col-span-5">
+              <MediaFrame
+                plate="01 / TENTANG"
+                caption="Foto: Dokumentasi OSIS · Periodik 2024"
+                className="aspect-[4/5] w-full"
+              />
+              <p className="mt-3 font-sans text-[9px] uppercase tracking-[0.18em] text-ink/40">
+                Sekretariat OSIS — SMA Angkasa 1 Jakarta
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="surface-cream section border-b-2 border-ink">
-        <div className="container-wide grid gap-12 lg:grid-cols-12 lg:gap-14">
-          <div className="relative lg:col-span-5" data-reveal>
-            <MediaFrame
-              label="Dokumentasi OSIS"
-              alt="Dokumentasi kegiatan OSIS"
-              tone={3}
-              className="aspect-[4/5] w-full -rotate-1 rounded-[28px] border-2 border-ink shadow-hard"
-            />
-            <div className="absolute -right-2 -top-5 rotate-6 rounded-2xl border-2 border-ink bg-osis px-4 py-3 shadow-hard-sm">
-              <p className="font-grotesk text-[9px] font-bold uppercase tracking-[0.16em] text-ink/70">
-                Tagline
-              </p>
-              <p className="mt-0.5 max-w-[150px] font-display text-sm leading-tight">{tagline}</p>
-            </div>
-          </div>
-
-          <div className="lg:col-span-7">
-            <h2 className="font-display text-section" data-reveal>
-              Sejarah singkat
-            </h2>
-            <p
-              className="mt-5 font-sans text-base leading-relaxed text-ink/75 sm:text-lg"
-              data-reveal
-              data-delay="1"
-            >
-              {about.history}
-            </p>
-
-            <div className="mt-10 grid gap-5 sm:grid-cols-2">
-              <div className="card-sticker bg-blush p-6" data-reveal data-delay="1">
-                <Target className="h-6 w-6" />
-                <h3 className="mt-3 font-display text-xl">Visi</h3>
-                <p className="mt-2 font-sans text-sm leading-relaxed text-ink/75">{about.vision}</p>
-              </div>
-              <div className="card-sticker bg-butter p-6" data-reveal data-delay="2">
-                <Compass className="h-6 w-6" />
-                <h3 className="mt-3 font-display text-xl">Misi</h3>
-                <ul className="mt-2 space-y-2">
-                  {about.mission.map((item) => (
-                    <li
-                      key={item}
-                      className="flex gap-2 font-sans text-sm leading-snug text-ink/75"
-                    >
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-osis" />
-                      {item}
+      <section className="section surface-cream" aria-labelledby="about-history-title">
+        <div className="container-wide">
+          <div className="grid gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <h2
+                id="about-history-title"
+                className="font-display text-section font-bold uppercase leading-[1.0]"
+              >
+                Tujuan
+                <br />
+                <span className="font-serif font-medium italic text-osis">bersama.</span>
+              </h2>
+              <div className="mt-8 space-y-6 font-sans text-sm leading-relaxed">
+                <ul className="space-y-3 border-t border-ink/10 pt-6">
+                  {profile.about.goals.map((g) => (
+                    <li key={g} className="flex gap-3 text-ink/65">
+                      <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-osis" aria-hidden="true" />
+                      {g}
                     </li>
                   ))}
                 </ul>
               </div>
             </div>
-
-            <div className="mt-8 flex flex-wrap items-center gap-4" data-reveal>
-              <Link to="/struktur" className="btn-sticker btn-ink">
-                Lihat Pengurus
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-              <Link to="/program" className="btn-sticker btn-ghost">
-                Program Kerja
-              </Link>
+            <div className="lg:col-span-5">
+              <div className="border-l border-ink/20 pl-8" data-reveal>
+                <p className="font-serif text-2xl italic leading-snug text-ink/80">
+                  &ldquo;{profile.tagline}&rdquo;
+                </p>
+                <p className="mt-4 font-sans text-[10px] uppercase tracking-[0.18em] text-ink/45">
+                  Tagline OSIS {profile.schoolName}
+                </p>
+              </div>
+              <div className="mt-10 grid gap-4 border-t border-ink/10 pt-6 sm:grid-cols-3" data-reveal>
+                <dl className="space-y-1">
+                  <dt className="font-sans text-[10px] uppercase tracking-[0.18em] text-ink/45">Periode</dt>
+                  <dd className="font-display text-card font-bold text-ink">2024/2025</dd>
+                </dl>
+                <dl className="space-y-1">
+                  <dt className="font-sans text-[10px] uppercase tracking-[0.18em] text-ink/45">Bidang</dt>
+                  <dd className="font-display text-card font-bold text-ink">{officers.bidang.length}</dd>
+                </dl>
+                <dl className="space-y-1">
+                  <dt className="font-sans text-[10px] uppercase tracking-[0.18em] text-ink/45">Nilai Inti</dt>
+                  <dd className="font-display text-card font-bold text-ink">{profile.about.values.length}</dd>
+                </dl>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="surface-osis section">
+      <section className="section surface-paper" aria-labelledby="about-vision-title">
         <div className="container-wide">
-          <p className="eyebrow" data-reveal>
-            Nilai Kami
-          </p>
-          <h2 className="mt-3 max-w-3xl font-display text-section" data-reveal data-delay="1">
-            Tiga hal yang kami pegang.
+          <p className="eyebrow">VISI &amp; MISI</p>
+          <h2
+            id="about-vision-title"
+            className="mt-4 font-display text-section font-bold uppercase leading-[1.0]"
+          >
+            Arah
+            <br />
+            <span className="font-serif font-medium italic text-osis">kita.</span>
           </h2>
-          <div className="mt-10 grid gap-5 sm:grid-cols-3">
-            {tagline.split(',').map((word, i) => (
-              <div
-                key={word}
-                className="rounded-3xl border-2 border-ink bg-cream p-6 shadow-hard"
-                data-reveal
-                data-delay={String(Math.min(i + 1, 3))}
-              >
-                <Heart className="h-5 w-5 text-osis" />
-                <p className="mt-4 font-display text-2xl leading-none">{word.trim()}</p>
-                <p className="mt-2 font-sans text-sm leading-relaxed text-ink/65">
-                  Prinsip yang kami bawa di setiap program dan kegiatan.
-                </p>
-              </div>
-            ))}
+
+          <div className="mt-10 grid gap-8 lg:grid-cols-2" data-reveal>
+            <div>
+              <h3 className="font-display text-card font-bold leading-tight text-ink">Visi</h3>
+              <p className="mt-4 font-sans text-lead text-ink/65">{profile.about.vision}</p>
+            </div>
+            <div>
+              <h3 className="font-display text-card font-bold leading-tight text-ink">Misi</h3>
+              <ol className="mt-4 space-y-4 font-sans text-sm leading-relaxed">
+                {profile.about.mission.map((m, i) => (
+                  <li key={i} className="flex gap-4">
+                    <span className="shrink-0 plate text-ink/30">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="text-ink/65">{m}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
+        </div>
+      </section>
+
+      <section className="section surface-ink on-ink" aria-labelledby="about-values-title">
+        <div className="container-wide">
+          <p className="eyebrow text-cream/55">NILAI INTI</p>
+          <h2
+            id="about-values-title"
+            className="mt-4 font-display text-section font-bold uppercase leading-[1.0] text-cream"
+          >
+            Prinsip
+            <br />
+            <span className="font-serif font-medium italic text-butter">kami.</span>
+          </h2>
+          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-reveal>
+            {profile.about.values.map((v, i) => (
+              <li key={v} className="relative group">
+                <span className="plate text-cream/25">{String(i + 1).padStart(2, '0')}</span>
+                <p className="mt-2 font-display text-card font-bold leading-tight text-cream group-hover:text-butter transition-colors">
+                  {v}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section surface-paper">
+        <div className="container-wide text-center">
+          <p className="eyebrow">BERGABUNG</p>
+          <h2 className="mt-4 font-display text-section font-bold uppercase leading-[1.0]">
+            Siap
+            <br />
+            <span className="font-serif font-medium italic text-osis">berkontribusi?</span>
+          </h2>
+          <Link to="/kontak" className="btn btn-ink mt-8 inline-flex">
+            Hubungi Kami
+          </Link>
         </div>
       </section>
     </>

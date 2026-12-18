@@ -1,74 +1,100 @@
 import React, { useEffect, useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { Menu, X, Moon, Sun } from 'lucide-react'
 
 const NAV_ITEMS = [
-  { to: '/', label: 'Beranda' },
-  { to: '/tentang', label: 'Tentang Kami' },
-  { to: '/struktur', label: 'Struktur' },
-  { to: '/program', label: 'Program Kerja' },
-  { to: '/berita', label: 'Berita' },
-  { to: '/galeri', label: 'Galeri' },
-  { to: '/kontak', label: 'Kontak' },
+  { label: 'Beranda', to: '/' },
+  { label: 'Tentang', to: '/tentang' },
+  { label: 'Struktur', to: '/struktur' },
+  { label: 'Program', to: '/program' },
+  { label: 'Berita', to: '/berita' },
+  { label: 'Galeri', to: '/galeri' },
+  { label: 'Kontak', to: '/kontak' },
 ]
 
 function Navbar() {
   const [open, setOpen] = useState(false)
-  const [dark, setDark] = useState(() => {
-    if (typeof window === 'undefined') return false
-    return localStorage.getItem('theme') === 'dark'
-  })
-  const { pathname } = useLocation()
+  const [scrolled, setScrolled] = useState(false)
+  const [dark, setDark] = useState(false)
+  const location = useLocation()
+  const navigate = useNavigate()
 
-  const handleNavClick = (to) => (event) => {
+  useEffect(() => {
+    const saved = localStorage.getItem('osis-theme')
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+    const isDark = saved ? saved === 'dark' : prefersDark
+    setDark(isDark)
+    document.documentElement.classList.toggle('dark', isDark)
+  }, [])
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
     setOpen(false)
-    if (to !== pathname) return
-    // Already on this page: no route change, so scroll back to the top smoothly.
+  }, [location.pathname])
+
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : ''
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [open])
+
+  const toggleTheme = () => {
+    const next = !dark
+    setDark(next)
+    document.documentElement.classList.toggle('dark', next)
+    localStorage.setItem('osis-theme', next ? 'dark' : 'light')
+  }
+
+  const handleNavClick = (event, to) => {
+    const onSamePage = location.pathname === to
+    setOpen(false)
+    if (!onSamePage) return
     event.preventDefault()
     window.scrollTo({ top: 0, behavior: 'smooth' })
     if (window.location.hash !== `#${to}`) {
-      window.history.replaceState(window.history.state, '', `${window.location.pathname}${window.location.search}#${to}`)
+      window.history.replaceState(null, '', `#${to}`)
     }
+    navigate(to)
   }
 
-  useEffect(() => {
-    document.documentElement.classList.toggle('dark', dark)
-    localStorage.setItem('theme', dark ? 'dark' : 'light')
-  }, [dark])
-
-  useEffect(() => {
-    setOpen(false)
-  }, [pathname])
-
   return (
-    <header className="sticky top-0 z-50 border-b-2 border-ink bg-aqua/95 backdrop-blur dark:bg-[#17201f]">
-      <div className="container-wide flex h-[70px] items-center justify-between gap-4 sm:h-[78px]">
-        <Link to="/" className="group flex items-center gap-3" aria-label="OSIS SMA Angkasa 1 Jakarta — Beranda">
-          <span className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-full border-2 border-ink bg-cream shadow-hard-sm transition-transform duration-200 group-hover:-rotate-6 sm:h-11 sm:w-11">
-            <img src="/osis-website/logo.svg" alt="" className="h-7 w-7 object-contain" />
+    <header
+      className={`sticky top-0 z-50 border-b transition-colors duration-300 nav-shell ${
+        scrolled ? 'shadow-[0_1px_0_rgba(31,30,27,0.06)]' : ''
+      }`}
+    >
+      <div className="container-wide flex h-16 items-center justify-between gap-6">
+        <Link
+          to="/"
+          onClick={(e) => handleNavClick(e, '/')}
+          className="group flex shrink-0 items-baseline gap-3"
+          aria-label="OSIS SMA Angkasa 1 Jakarta — beranda"
+        >
+          <span className="font-display text-[15px] font-bold uppercase leading-none tracking-[-0.02em] text-ink">
+            OSIS
           </span>
-          <span className="leading-none">
-            <span className="block font-display text-[17px] tracking-tight sm:text-lg">OSIS</span>
-            <span className="mt-1 block font-grotesk text-[9px] font-bold uppercase tracking-[0.2em] text-ink/60 dark:text-cream/60">
-              SMA Angkasa 1 Jakarta
-            </span>
+          <span className="hidden h-3 w-px bg-ink/25 sm:block" aria-hidden="true" />
+          <span className="hidden font-sans text-[9px] font-medium uppercase leading-none tracking-[0.2em] text-ink/50 transition-colors group-hover:text-ink sm:block">
+            SMA Angkasa 1 Jakarta
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Navigasi utama">
+        <nav className="hidden items-center gap-7 lg:flex" aria-label="Navigasi utama">
           {NAV_ITEMS.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               end={item.to === '/'}
-              onClick={handleNavClick(item.to)}
-              className={({ isActive }) =>
-                `rounded-full border-2 px-3 py-1.5 font-grotesk text-[11px] font-bold uppercase tracking-[0.08em] transition-all duration-200 ${
-                  isActive
-                    ? 'border-ink bg-osis text-ink shadow-hard-sm'
-                    : 'border-transparent text-ink/75 hover:-translate-y-0.5 hover:border-ink hover:bg-cream hover:text-ink dark:text-cream/75 dark:hover:bg-cream dark:hover:text-ink'
-                }`
-              }
+              onClick={(e) => handleNavClick(e, item.to)}
+              className="nav-link"
+              data-active={location.pathname === item.to ? 'true' : 'false'}
             >
               {item.label}
             </NavLink>
@@ -78,10 +104,9 @@ function Navbar() {
         <div className="flex items-center gap-2">
           <button
             type="button"
-            onClick={() => setDark((v) => !v)}
-            className="grid h-10 w-10 place-items-center rounded-full border-2 border-ink bg-cream text-ink transition-transform duration-200 hover:-rotate-12 hover:bg-butter dark:border-cream dark:bg-transparent dark:text-cream"
+            onClick={toggleTheme}
+            className="grid h-9 w-9 place-items-center border border-ink/20 text-ink/60 transition-colors hover:border-ink hover:text-ink"
             aria-label={dark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'}
-            aria-pressed={dark}
           >
             {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
@@ -89,44 +114,45 @@ function Navbar() {
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="grid h-10 w-10 place-items-center rounded-full border-2 border-ink bg-osis text-ink lg:hidden"
+            className="grid h-9 w-9 place-items-center border border-ink/20 text-ink/70 transition-colors hover:border-ink hover:text-ink lg:hidden"
             aria-label={open ? 'Tutup menu' : 'Buka menu'}
             aria-expanded={open}
-            aria-controls="mobile-nav"
+            aria-controls="mobile-menu"
           >
-            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </div>
       </div>
 
       {open ? (
         <div
-          id="mobile-nav"
-          className="absolute inset-x-0 top-full max-h-[calc(100vh-70px)] overflow-y-auto border-b-2 border-ink bg-cream px-5 pb-8 pt-4 lg:hidden dark:bg-[#1c1c1c]"
+          id="mobile-menu"
+          className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-ink/10 bg-paper lg:hidden"
         >
-          <nav aria-label="Navigasi mobile" className="flex flex-col">
+          <nav className="container-wide py-2" aria-label="Navigasi seluler">
             {NAV_ITEMS.map((item, i) => (
-              <NavLink
+              <Link
                 key={item.to}
                 to={item.to}
-                end={item.to === '/'}
-                onClick={handleNavClick(item.to)}
-                className={({ isActive }) =>
-                  `flex items-baseline justify-between gap-4 border-b-2 border-ink/10 py-3 font-display text-2xl transition-colors dark:border-cream/15 ${
-                    isActive ? 'text-osis' : 'text-ink dark:text-cream'
-                  }`
-                }
+                onClick={(e) => handleNavClick(e, item.to)}
+                className="mobile-nav-link last:border-b-0"
+                data-active={location.pathname === item.to ? 'true' : 'false'}
               >
                 <span>{item.label}</span>
-                <span className="font-grotesk text-[10px] font-bold tracking-[0.2em] text-ink/40 dark:text-cream/40">
-                  0{i + 1}
+                <span className="font-sans text-[9px] font-medium uppercase tracking-[0.2em] text-ink/35">
+                  {String(i + 1).padStart(2, '0')}
                 </span>
-              </NavLink>
+              </Link>
             ))}
           </nav>
-          <p className="mt-6 font-grotesk text-[10px] font-bold uppercase tracking-[0.24em] text-ink/50 dark:text-cream/50">
-            Berbakti · Berprestasi · Berkarakter
-          </p>
+          <div className="container-wide flex items-center justify-between border-t border-ink/10 py-4">
+            <span className="font-sans text-[9px] uppercase tracking-[0.2em] text-ink/40">
+              SMA Angkasa 1 Jakarta
+            </span>
+            <span className="font-sans text-[9px] uppercase tracking-[0.2em] text-ink/40">
+              OSIS
+            </span>
+          </div>
         </div>
       ) : null}
     </header>

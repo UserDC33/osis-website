@@ -1,128 +1,146 @@
-import React, { useMemo, useState } from 'react'
-import MediaFrame from '../components/ui/MediaFrame'
-import Lightbox from '../components/ui/Lightbox'
+import React, { useState, useMemo } from 'react'
+import gallery from '../data/gallery.json'
 import HorizontalRail from '../components/ui/HorizontalRail'
-import galleryData from '../data/gallery.json'
+import Lightbox from '../components/ui/Lightbox'
+import MediaFrame from '../components/ui/MediaFrame'
 
-// Varying card widths keep the editorial collage rhythm while scrolling horizontally.
-const WIDTHS = [
-  'w-[74vw] sm:w-[260px] lg:w-[300px]',
-  'w-[74vw] sm:w-[320px] lg:w-[400px]',
-  'w-[74vw] sm:w-[280px] lg:w-[340px]',
-  'w-[74vw] sm:w-[240px] lg:w-[280px]',
-  'w-[74vw] sm:w-[340px] lg:w-[420px]',
-]
+const categories = ['Semua', ...new Set(gallery.map((g) => g.category))]
 
 function Gallery() {
-  const [category, setCategory] = useState('Semua')
-  const [index, setIndex] = useState(null)
+  const [active, setActive] = useState('Semua')
+  const [lbOpen, setLbOpen] = useState(null)
 
-  const categories = ['Semua', ...new Set(galleryData.map((g) => g.category))]
-
-  const items = useMemo(
-    () => (category === 'Semua' ? galleryData : galleryData.filter((g) => g.category === category)),
-    [category]
+  const filtered = useMemo(
+    () => (active === 'Semua' ? gallery : gallery.filter((g) => g.category === active)),
+    [active]
   )
 
-  const close = () => setIndex(null)
-  const prev = () => setIndex((i) => (i === null ? i : i === 0 ? items.length - 1 : i - 1))
-  const next = () => setIndex((i) => (i === null ? i : i === items.length - 1 ? 0 : i + 1))
+  const open = (i) => setLbOpen(i)
+  const close = () => setLbOpen(null)
+  const prev = () =>
+    setLbOpen((i) => (i === 0 ? filtered.length - 1 : i - 1))
+  const next = () =>
+    setLbOpen((i) => (i === filtered.length - 1 ? 0 : i + 1))
 
   return (
     <>
-      <section className="surface-aqua border-b-2 border-ink">
-        <div className="container-wide py-14 sm:py-20">
-          <p className="eyebrow" data-reveal>
-            Galeri
-          </p>
+      <section className="section surface-paper" aria-labelledby="gallery-title">
+        <div className="container-wide py-10 lg:py-16">
+          <p className="eyebrow">GALERI DOKUMENTASI</p>
           <h1
-            className="mt-5 max-w-4xl font-display text-[clamp(2.4rem,7vw,5.75rem)] leading-[0.9] tracking-[-0.03em]"
-            data-reveal
-            data-delay="1"
+            id="gallery-title"
+            className="mt-4 font-display text-hero font-bold uppercase leading-[0.92]"
           >
-            Every moment,{' '}
-            <span className="font-serif italic text-osis">documented.</span>
+            Kegiatan
+            <br />
+            <span className="font-serif font-medium italic text-osis">kami.</span>
           </h1>
-          <p
-            className="mt-6 max-w-2xl font-sans text-base leading-relaxed text-ink/75"
-            data-reveal
-            data-delay="2"
-          >
-            Kumpulan dokumentasi kegiatan OSIS SMA Angkasa 1 Jakarta. Geser ke samping untuk
-            menjelajah, klik foto untuk melihat versi besar.
+          <p className="mt-6 max-w-[540px] font-sans text-lead text-ink/65">
+            Dokumentasi visual kegiatan OSIS SMA Angkasa 1 Jakarta. Setiap foto menyimpan
+            jejak kolaborasi, kreativitas, dan semangat siswa.
           </p>
         </div>
       </section>
 
-      <section className="surface-cream section">
+      <section className="section surface-cream" aria-labelledby="gallery-filter-title">
         <div className="container-wide">
-          <div className="flex flex-wrap gap-2" data-reveal>
+          <div
+            role="tablist"
+            className="flex flex-wrap items-center gap-4 mb-10"
+            aria-label="Filter kategori galeri"
+          >
             {categories.map((cat) => (
               <button
                 key={cat}
-                type="button"
+                role="tab"
+                aria-selected={active === cat}
                 onClick={() => {
-                  setCategory(cat)
-                  setIndex(null)
+                  setActive(cat)
+                  close()
                 }}
-                className={`rounded-full border-2 border-ink px-4 py-2 font-grotesk text-[11px] font-bold uppercase tracking-[0.08em] transition-all ${
-                  category === cat ? 'bg-osis shadow-hard-sm' : 'hover:bg-butter'
+                className={`relative font-sans text-[10px] font-medium uppercase px-2 py-2 transition-colors ${
+                  active === cat ? 'text-ink' : 'text-ink/45 hover:text-ink/70'
                 }`}
-                aria-pressed={category === cat}
+                style={{ letterSpacing: '0.18em' }}
               >
                 {cat}
+                {active === cat && (
+                  <span
+                    className="absolute bottom-0 left-0 right-0 h-px bg-ink"
+                    aria-hidden="true"
+                  />
+                )}
               </button>
             ))}
           </div>
 
-          <div className="mt-8" data-reveal data-delay="1">
-            <HorizontalRail
-              key={category}
-              ariaLabel="Galeri dokumentasi OSIS"
-              hint="Geser / scroll ke samping"
-            >
-              {items.map((item, i) => (
+          <HorizontalRail
+            tone="light"
+            hint={filtered.length ? 'Gunakan scroll mouse / geser untuk mengeksplor' : ''}
+            ariaLabel="Galeri dokumentasi OSIS"
+            trackClassName="pb-4"
+          >
+            {filtered.map((img, i) => (
+              <figure
+                key={img.id}
+                className="snap-start shrink-0"
+                style={{ width: 'clamp(260px, 30vw, 340px)' }}
+                data-reveal
+                data-delay={String((i % 4) + 1)}
+                data-rail-item
+              >
                 <button
-                  key={item.id}
                   type="button"
-                  data-rail-item
-                  onClick={() => setIndex(i)}
-                  aria-label={`Lihat foto: ${item.title}`}
-                  className={`group relative h-[300px] shrink-0 snap-start overflow-hidden rounded-3xl border-2 border-ink text-left transition-transform duration-300 hover:-translate-y-1 sm:h-[340px] lg:h-[400px] ${WIDTHS[i % WIDTHS.length]}`}
+                  onClick={() => open(i)}
+                  className="frame w-full aspect-[4/3]"
+                  aria-label={`Buka ${img.title} di lightbox`}
                 >
                   <MediaFrame
-                    src={item.thumbnail || item.image}
-                    alt={item.title}
-                    label={item.title}
-                    tone={i}
+                    src={img.thumbnail || img.image}
+                    alt={img.title}
+                    plate={String(i + 1).padStart(2, '0')}
                     className="h-full w-full"
-                    imgClassName="transition-transform duration-700 group-hover:scale-105"
                   />
-                  <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/15 to-transparent opacity-80 transition-opacity group-hover:opacity-95" />
-                  <span className="pointer-events-none absolute inset-x-0 bottom-0 p-4">
-                    <span className="block font-grotesk text-[9px] font-bold uppercase tracking-[0.18em] text-osis">
-                      {item.category}
-                    </span>
-                    <span className="mt-1 block font-display text-base leading-tight text-cream sm:text-lg">
-                      {item.title}
-                    </span>
-                  </span>
                 </button>
-              ))}
-            </HorizontalRail>
-          </div>
+                <figcaption className="mt-3 font-sans text-[10px] leading-snug text-ink/60">
+                  <p className="font-medium uppercase tracking-[0.18em]">{img.category}</p>
+                  <p className="font-display text-card font-bold text-ink">{img.title}</p>
+                </figcaption>
+              </figure>
+            ))}
+            {filtered.length === 0 && (
+              <div
+                className="snap-start shrink-0 flex items-center justify-center min-w-[280px] py-16 text-center"
+                data-rail-item
+              >
+                <p className="font-sans text-ink/45">Tidak ada foto di kategori ini.</p>
+              </div>
+            )}
+          </HorizontalRail>
 
-          {items.length === 0 && (
-            <p className="mt-10 font-sans text-ink/60">Belum ada dokumentasi di kategori ini.</p>
-          )}
-
-          <p className="mt-6 font-grotesk text-[10px] font-bold uppercase tracking-[0.2em] text-ink/45">
-            Klik foto untuk memperbesar · {items.length} dokumentasi
-          </p>
+          <Lightbox
+            items={filtered}
+            index={lbOpen}
+            onClose={close}
+            onPrev={prev}
+            onNext={next}
+          />
         </div>
       </section>
 
-      <Lightbox items={items} index={index} onClose={close} onPrev={prev} onNext={next} />
+      <section className="section surface-ink on-ink">
+        <div className="container-wide text-center">
+          <p className="eyebrow text-cream/55">INGIN MENYAMBUNG?</p>
+          <h2 className="mt-4 font-display text-section font-bold uppercase leading-[1.0] text-cream">
+            Bagikan
+            <br />
+            <span className="font-serif font-medium italic text-butter">momenmu.</span>
+          </h2>
+          <a href="/kontak" className="btn btn-cream mt-8 inline-flex">
+            Kirim Dokumentasi
+          </a>
+        </div>
+      </section>
     </>
   )
 }

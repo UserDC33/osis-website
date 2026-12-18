@@ -5,23 +5,25 @@ export default {
   theme: {
     extend: {
       colors: {
+        paper: '#FBF7EF',
         cream: '#FFFDF5',
-        aqua: '#C9EEF0',
-        osis: '#F4A51C',
-        blush: '#F6C8D4',
-        butter: '#F5E7A2',
-        ink: '#242424',
+        aqua: '#CFEAEC',
+        osis: '#E98A22',
+        blush: '#EFC9D2',
+        butter: '#F0DDA6',
+        ink: '#1F1E1B',
       },
       fontFamily: {
         sans: ['DM Sans', 'system-ui', 'sans-serif'],
-        display: ['Archivo Black', 'DM Sans', 'sans-serif'],
+        display: ['Space Grotesk', 'DM Sans', 'sans-serif'],
         grotesk: ['Space Grotesk', 'DM Sans', 'sans-serif'],
         serif: ['Playfair Display', 'Georgia', 'serif'],
       },
       fontSize: {
-        hero: ['clamp(2.9rem, 8.6vw, 8.25rem)', { lineHeight: '0.88', letterSpacing: '-0.035em' }],
-        section: ['clamp(2rem, 5vw, 4.4rem)', { lineHeight: '0.94', letterSpacing: '-0.025em' }],
-        card: ['clamp(1.15rem, 1.6vw, 1.6rem)', { lineHeight: '1.12', letterSpacing: '-0.01em' }],
+        hero: ['clamp(2.6rem, 7.4vw, 6.5rem)', { lineHeight: '0.92', letterSpacing: '-0.045em' }],
+        section: ['clamp(1.75rem, 3.6vw, 3.1rem)', { lineHeight: '1.02', letterSpacing: '-0.03em' }],
+        lead: ['clamp(1.05rem, 1.4vw, 1.3rem)', { lineHeight: '1.55' }],
+        card: ['clamp(1.15rem, 1.6vw, 1.5rem)', { lineHeight: '1.2', letterSpacing: '-0.015em' }],
       },
       spacing: {
         18: '4.5rem',
@@ -29,38 +31,19 @@ export default {
         128: '32rem',
       },
       borderRadius: {
-        '4xl': '2rem',
-        '5xl': '2.75rem',
-      },
-      boxShadow: {
-        hard: '6px 6px 0 0 #242424',
-        'hard-sm': '3px 3px 0 0 #242424',
-        'hard-lg': '10px 10px 0 0 #242424',
-        'hard-cream': '6px 6px 0 0 #FFFDF5',
+        xs: '2px',
       },
       animation: {
-        marquee: 'marquee 32s linear infinite',
-        float: 'float 7s ease-in-out infinite',
-        'float-slow': 'float 11s ease-in-out infinite',
-        wiggle: 'wiggle 5s ease-in-out infinite',
-        'spin-slow': 'spin 24s linear infinite',
-        'page-in': 'pageIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both',
+        marquee: 'marquee 38s linear infinite',
+        'page-in': 'pageIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both',
       },
       keyframes: {
         marquee: {
           '0%': { transform: 'translateX(0)' },
           '100%': { transform: 'translateX(-50%)' },
         },
-        float: {
-          '0%, 100%': { transform: 'translateY(0) rotate(var(--tilt, 0deg))' },
-          '50%': { transform: 'translateY(-14px) rotate(var(--tilt, 0deg))' },
-        },
-        wiggle: {
-          '0%, 100%': { transform: 'rotate(-3deg)' },
-          '50%': { transform: 'rotate(3deg)' },
-        },
         pageIn: {
-          '0%': { opacity: '0', transform: 'translateY(14px)' },
+          '0%': { opacity: '0', transform: 'translateY(8px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
       },

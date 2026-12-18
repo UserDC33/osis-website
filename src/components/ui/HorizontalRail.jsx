@@ -6,8 +6,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react'
  *
  * - Native overflow-x + scroll-snap: touch swipe / trackpad work out of the box.
  * - Mouse wheel over the rail scrolls it horizontally, but only while the rail can
- *   still move in that direction — otherwise the page scrolls normally, so vertical
- *   page scrolling never feels trapped.
+ *   still move in that direction — otherwise the page scrolls normally.
  * - Arrow buttons live in the control row (always rendered) so showing/hiding them
  *   never shifts the layout.
  * - Each child must carry `data-rail-item` + `snap-start shrink-0`.
@@ -22,7 +21,49 @@ function HorizontalRail({
 }) {
   const trackRef = useRef(null)
   const wheelLock = useRef(0)
+  const snapTimer = useRef(null)
   const [edges, setEdges] = useState({ left: false, right: false })
+
+  // Smooth scroll + scroll-snap mandatory fight each other (Chrome snaps back),
+  // and native smooth scrolling is skipped under reduced-motion/headless. So we
+  // animate with rAF and pause snap for the duration of the travel.
+  const scrollBy = useCallback((track, delta) => {
+    if (snapTimer.current) cancelAnimationFrame(snapTimer.current)
+    track.style.scrollSnapType = 'none'
+
+    const start = track.scrollLeft
+    const max = track.scrollWidth - track.clientWidth
+    const target = Math.min(max, Math.max(0, start + delta))
+    const distance = target - start
+    if (Math.abs(distance) < 1) {
+      track.style.scrollSnapType = ''
+      return
+    }
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduce) {
+      track.scrollTo({ left: target, behavior: 'auto' })
+      snapTimer.current = setTimeout(() => { track.style.scrollSnapType = '' }, 80)
+      return
+    }
+
+    const duration = Math.min(420, Math.max(180, Math.abs(distance) * 0.45))
+    const t0 = performance.now()
+    const ease = (t) => 1 - Math.pow(1 - t, 3)
+
+    const tick = (now) => {
+      const p = Math.min(1, (now - t0) / duration)
+      track.scrollLeft = start + distance * ease(p)
+      if (p < 1) {
+        snapTimer.current = requestAnimationFrame(tick)
+      } else {
+        track.scrollLeft = target
+        track.style.scrollSnapType = ''
+        snapTimer.current = null
+      }
+    }
+    snapTimer.current = requestAnimationFrame(tick)
+  }, [])
 
   const update = useCallback(() => {
     const track = trackRef.current
@@ -48,8 +89,7 @@ function HorizontalRail({
     }
 
     const onWheel = (event) => {
-      if (event.ctrlKey) return // let the browser zoom
-      // Trackpad horizontal gestures scroll natively.
+      if (event.ctrlKey) return
       if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return
 
       const max = track.scrollWidth - track.clientWidth
@@ -60,18 +100,16 @@ function HorizontalRail({
 
       const atStart = track.scrollLeft <= 0
       const atEnd = track.scrollLeft >= max - 1
-      if ((delta < 0 && atStart) || (delta > 0 && atEnd)) return // let the page scroll at the ends
+      if ((delta < 0 && atStart) || (delta > 0 && atEnd)) return
 
       event.preventDefault()
 
-      // Scroll-snap always settles on a snap point, so a raw 100px wheel step would
-      // snap straight back. Move one card per wheel burst instead.
       const now = Date.now()
       if (now - wheelLock.current < 140) return
       wheelLock.current = now
 
       const direction = delta < 0 ? -1 : 1
-      track.scrollBy({ left: direction * cardStep(), behavior: 'smooth' })
+      scrollBy(track, direction * cardStep())
     }
 
     track.addEventListener('wheel', onWheel, { passive: false })
@@ -80,8 +118,10 @@ function HorizontalRail({
       track.removeEventListener('scroll', update)
       window.removeEventListener('resize', update)
       track.removeEventListener('wheel', onWheel)
+      clearTimeout(snapTimer.current)
+      cancelAnimationFrame(snapTimer.current)
     }
-  }, [update])
+  }, [update, scrollBy])
 
   const step = (direction) => {
     const track = trackRef.current
@@ -90,20 +130,22 @@ function HorizontalRail({
     const distance = item
       ? item.getBoundingClientRect().width + 16
       : Math.round(track.clientWidth * 0.8)
-    track.scrollBy({ left: direction * distance, behavior: 'smooth' })
+    scrollBy(track, direction * distance)
   }
 
   const isDark = tone === 'dark'
   const buttonBase =
-    'grid h-10 w-10 place-items-center rounded-full border-2 transition disabled:cursor-not-allowed disabled:opacity-35'
+    'grid h-9 w-9 place-items-center border transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-30'
+  const lightBtn = 'border-ink/25 text-ink hover:border-ink hover:bg-ink hover:text-paper'
+  const darkBtn = 'border-cream/30 text-cream hover:border-cream hover:bg-cream hover:text-ink'
 
   return (
     <div className={className}>
       <div className="flex items-center justify-between gap-4">
         {hint ? (
           <p
-            className={`font-grotesk text-[10px] font-bold uppercase tracking-[0.2em] ${
-              isDark ? 'text-cream/50' : 'text-ink/50'
+            className={`font-sans text-[10px] font-medium uppercase tracking-[0.2em] ${
+              isDark ? 'text-cream/45' : 'text-ink/45'
             }`}
           >
             {hint}
@@ -112,17 +154,13 @@ function HorizontalRail({
           <span />
         )}
 
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5">
           <button
             type="button"
             onClick={() => step(-1)}
             disabled={!edges.left}
             aria-label="Gulir ke kiri"
-            className={`${buttonBase} ${
-              isDark
-                ? 'border-cream/70 bg-cream/10 text-cream hover:bg-cream hover:text-ink disabled:hover:bg-cream/10 disabled:hover:text-cream'
-                : 'border-ink bg-cream text-ink hover:bg-osis'
-            }`}
+            className={`${buttonBase} ${isDark ? darkBtn : lightBtn}`}
           >
             <ArrowLeft className="h-4 w-4" />
           </button>
@@ -131,11 +169,7 @@ function HorizontalRail({
             onClick={() => step(1)}
             disabled={!edges.right}
             aria-label="Gulir ke kanan"
-            className={`${buttonBase} ${
-              isDark
-                ? 'border-cream bg-osis text-ink hover:bg-cream'
-                : 'border-ink bg-osis text-ink hover:bg-cream'
-            }`}
+            className={`${buttonBase} ${isDark ? darkBtn : lightBtn}`}
           >
             <ArrowRight className="h-4 w-4" />
           </button>
@@ -147,7 +181,7 @@ function HorizontalRail({
         role="group"
         aria-label={ariaLabel}
         tabIndex={0}
-        className={`no-scrollbar mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain scroll-smooth pb-2 sm:gap-4 ${trackClassName}`}
+        className={`no-scrollbar mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 ${trackClassName}`}
       >
         {children}
       </div>

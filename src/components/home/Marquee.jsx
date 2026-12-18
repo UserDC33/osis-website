@@ -1,35 +1,28 @@
 import React from 'react'
-import { Sparkle } from 'lucide-react'
 
-const WORDS = ['CREATE', 'INSPIRE', 'COLLABORATE', 'LEAD', 'MAKE AN IMPACT']
-
-function Row() {
-  return (
-    <>
-      {WORDS.map((word) => (
-        <span key={word} className="flex items-center gap-5 px-5 sm:gap-8 sm:px-8">
-          <span className="whitespace-nowrap font-display text-2xl tracking-tight text-cream sm:text-4xl">
-            {word}
-          </span>
-          <Sparkle className="h-4 w-4 shrink-0 fill-osis text-osis sm:h-5 sm:w-5" aria-hidden="true" />
-        </span>
-      ))}
-    </>
-  )
-}
-
+/**
+ * Thin marching line — an editorial accent, not a carnival.
+ * One ink band, cream words, slash separators.
+ */
 function Marquee() {
+  const words = [
+    'CREATE',
+    'INSPIRE',
+    'COLLABORATE',
+    'LEAD',
+    'MAKE AN IMPACT',
+  ]
+  const track = words.map((w, i) => (
+    <span key={i} className="mx-5 font-display text-[11px] font-bold uppercase tracking-[0.24em] text-cream">
+      {w}
+    </span>
+  ))
+
   return (
-    <div className="surface-ink overflow-hidden border-y-2 border-ink py-4 sm:py-5" aria-hidden="true">
-      <div className="marquee-mask">
-        <div className="flex w-max animate-marquee hover:[animation-play-state:paused]">
-          <div className="flex items-center">
-            <Row />
-          </div>
-          <div className="flex items-center">
-            <Row />
-          </div>
-        </div>
+    <div className="surface-ink overflow-hidden" aria-hidden="true">
+      <div className="animate-marquee flex whitespace-nowrap">
+        {track}
+        {track}
       </div>
     </div>
   )

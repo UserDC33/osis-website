@@ -23,22 +23,28 @@ function Lightbox({ items, index, onClose, onPrev, onNext }) {
 
   if (!open) return null
   const item = items[index]
+  const navBtn =
+    'absolute top-1/2 z-10 grid h-10 w-10 -translate-y-1/2 place-items-center border border-cream/30 bg-transparent text-cream transition-colors hover:border-cream hover:bg-cream hover:text-ink'
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-ink/90 p-4 sm:p-8"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-ink/95 p-4 sm:p-10"
       role="dialog"
       aria-modal="true"
       aria-label={`Foto: ${item.title}`}
       onClick={onClose}
     >
+      <div className="absolute left-5 top-5 hidden font-sans text-[10px] uppercase tracking-[0.24em] text-cream/50 sm:block">
+        {item.category} — {String(index + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}
+      </div>
+
       <button
         type="button"
         onClick={onClose}
-        className="absolute right-4 top-4 z-10 grid h-11 w-11 place-items-center rounded-full border-2 border-cream bg-cream text-ink transition hover:bg-osis"
+        className="absolute right-4 top-4 z-10 grid h-10 w-10 place-items-center border border-cream/30 text-cream transition-colors hover:border-cream hover:bg-cream hover:text-ink sm:right-5 sm:top-5"
         aria-label="Tutup galeri"
       >
-        <X className="h-5 w-5" />
+        <X className="h-4 w-4" />
       </button>
 
       <button
@@ -47,7 +53,7 @@ function Lightbox({ items, index, onClose, onPrev, onNext }) {
           e.stopPropagation()
           onPrev()
         }}
-        className="absolute left-3 top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border-2 border-cream bg-cream text-ink transition hover:bg-osis sm:left-6"
+        className={`${navBtn} left-2 sm:left-5`}
         aria-label="Foto sebelumnya"
       >
         <ChevronLeft className="h-5 w-5" />
@@ -59,33 +65,34 @@ function Lightbox({ items, index, onClose, onPrev, onNext }) {
           e.stopPropagation()
           onNext()
         }}
-        className="absolute right-3 top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border-2 border-cream bg-cream text-ink transition hover:bg-osis sm:right-6"
+        className={`${navBtn} right-2 sm:right-5`}
         aria-label="Foto berikutnya"
       >
         <ChevronRight className="h-5 w-5" />
       </button>
 
-      <div
-        className="w-full max-w-4xl animate-page-in"
-        onClick={(e) => e.stopPropagation()}
-      >
+      <div className="w-full max-w-3xl animate-page-in" onClick={(e) => e.stopPropagation()}>
         <MediaFrame
           src={item.image || item.thumbnail}
           alt={item.title}
-          label={item.title}
-          tone={index}
+          caption={item.title}
+          plate={item.category}
           eager
-          className="aspect-[4/3] w-full rounded-3xl border-2 border-cream"
+          className="aspect-[4/3] w-full border border-cream/25"
         />
-        <div className="mt-4 text-center text-cream">
-          <h3 className="font-display text-xl">{item.title}</h3>
-          {item.description ? (
-            <p className="mt-1 font-sans text-sm text-cream/80">{item.description}</p>
-          ) : null}
-          <p className="mt-2 font-grotesk text-[10px] uppercase tracking-[0.24em] text-cream/60">
+        <div className="mt-5 flex flex-wrap items-baseline justify-between gap-3">
+          <h3 className="font-display text-xl font-bold leading-tight text-cream sm:text-2xl">
+            {item.title}
+          </h3>
+          <p className="font-sans text-[10px] uppercase tracking-[0.22em] text-cream/55">
             {item.category} · {index + 1}/{items.length}
           </p>
         </div>
+        {item.description ? (
+          <p className="mt-2 max-w-xl font-sans text-sm leading-relaxed text-cream/65">
+            {item.description}
+          </p>
+        ) : null}
       </div>
     </div>
   )

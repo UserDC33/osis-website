@@ -1,107 +1,82 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, Mail, MapPin, Phone, Instagram } from 'lucide-react'
-import contactData from '../../data/contact.json'
-
-const { school, osis } = contactData
-const isPlaceholder = (value) => typeof value === 'string' && value.trim().startsWith('[')
+import contact from '../../data/contact.json'
 
 function ContactCta() {
+  const { school, osis } = contact
+
   return (
-    <section className="surface-osis section">
+    <section className="section surface-ink on-ink" aria-labelledby="contact-cta-title">
       <div className="container-wide">
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-8">
-            <p className="eyebrow" data-reveal>
-              Kontak
-            </p>
+        <div className="lg:grid lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-7">
+            <p className="eyebrow text-cream/55">HUBUNGI KAMI</p>
             <h2
-              className="mt-4 font-display text-[clamp(2.4rem,7vw,6.5rem)] leading-[0.86] tracking-[-0.03em]"
-              data-reveal
-              data-delay="1"
+              id="contact-cta-title"
+              className="mt-4 font-display text-hero font-bold uppercase leading-[0.92] text-cream"
             >
-              LET&apos;S MAKE
+              Mari
               <br />
-              SOMETHING
-              <br />
-              <span className="font-serif italic">happen.</span>
+              <span className="font-serif font-medium italic text-butter">berkolaborasi.</span>
             </h2>
-          </div>
-
-          <div className="lg:col-span-4" data-reveal data-delay="2">
-            <p className="font-sans text-base leading-relaxed text-ink/75">
-              Ada ide, usulan kegiatan, atau ingin berkolaborasi? OSIS terbuka untuk semua siswa
-              SMA Angkasa 1 Jakarta.
+            <p className="mt-6 max-w-xl font-sans text-lead text-cream/60">
+              Punya ide, masukan, atau ingin bergabung? Kami terbuka untuk diskusi. Kirim
+              pesan atau datang langsung ke sekretariat.
             </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link to="/kontak" className="btn-sticker btn-ink">
-                Kirim Pesan
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-              {!isPlaceholder(osis.instagram) && (
-                <a
-                  href={`https://instagram.com/${String(osis.instagram).replace('@', '')}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-sticker btn-cream"
-                >
-                  <Instagram className="h-4 w-4" />
-                  Instagram
-                </a>
-              )}
-            </div>
-          </div>
-        </div>
 
-        <div className="mt-12 grid gap-4 border-t-2 border-ink/30 pt-8 sm:grid-cols-3" data-reveal>
-          <div className="flex gap-3">
-            <MapPin className="mt-0.5 h-5 w-5 shrink-0" />
-            <div>
-              <p className="font-grotesk text-[10px] font-bold uppercase tracking-[0.18em] text-ink/60">
-                Alamat
-              </p>
-              <address className="mt-1 font-sans text-sm not-italic leading-snug text-ink/85">
-                {school.address}
-              </address>
-            </div>
-          </div>
-          <div className="flex gap-3">
-            <Mail className="mt-0.5 h-5 w-5 shrink-0" />
-            <div className="min-w-0">
-              <p className="font-grotesk text-[10px] font-bold uppercase tracking-[0.18em] text-ink/60">
-                Email
-              </p>
-              {isPlaceholder(school.email) ? (
-                <p className="mt-1 truncate font-sans text-sm text-ink/85">{school.email}</p>
-              ) : (
+            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-reveal>
+              <div className="relative flex flex-col gap-2 before:absolute before:top-0 before:right-0 before:h-full before:w-px before:bg-cream/10 sm:before:block lg:before:hidden last:before:hidden">
+                <p className="font-sans text-[9px] uppercase tracking-[0.22em] text-cream/40">
+                  Sekretariat
+                </p>
+                <address className="not-italic font-sans text-sm leading-relaxed text-cream/70">
+                  {school.address}
+                </address>
+              </div>
+              <div className="relative flex flex-col gap-2 before:absolute before:top-0 before:right-0 before:h-full before:w-px before:bg-cream/10 sm:before:block lg:before:hidden last:before:hidden">
+                <p className="font-sans text-[9px] uppercase tracking-[0.22em] text-cream/40">
+                  Telepon &amp; Email
+                </p>
                 <a
-                  href={`mailto:${school.email}`}
-                  className="mt-1 block truncate font-sans text-sm text-ink/85 underline decoration-2 underline-offset-2"
-                >
-                  {school.email}
-                </a>
-              )}
-            </div>
-          </div>
-          <div className="flex gap-3">
-            <Phone className="mt-0.5 h-5 w-5 shrink-0" />
-            <div>
-              <p className="font-grotesk text-[10px] font-bold uppercase tracking-[0.18em] text-ink/60">
-                Telepon
-              </p>
-              {isPlaceholder(school.phone) ? (
-                <p className="mt-1 font-sans text-sm text-ink/85">{school.phone}</p>
-              ) : (
-                <a
-                  href={`tel:${school.phone}`}
-                  className="mt-1 block font-sans text-sm text-ink/85 underline decoration-2 underline-offset-2"
+                  href={`tel:${school.phone.replace(/[^0-9+]/g, '')}`}
+                  className="font-sans text-sm text-cream/70 hover:text-cream transition-colors"
                 >
                   {school.phone}
                 </a>
-              )}
+                <a
+                  href={`mailto:${osis.email}`}
+                  className="font-sans text-sm text-cream/70 hover:text-cream transition-colors"
+                >
+                  {osis.email}
+                </a>
+              </div>
+              <div className="flex flex-col gap-2">
+                <p className="font-sans text-[9px] uppercase tracking-[0.22em] text-cream/40">
+                  Media Sosial
+                </p>
+                <a
+                  href={`https://instagram.com/${osis.instagram.replace('@', '')}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-sans text-sm text-cream/70 hover:text-cream transition-colors"
+                >
+                  {osis.instagram}
+                </a>
+              </div>
             </div>
           </div>
+
+          <div className="mt-10 lg:col-span-5 lg:mt-0" data-reveal data-delay="1">
+            <Link to="/kontak" className="btn btn-cream w-full lg:w-auto">
+              Kirim Pesan Sekarang
+            </Link>
+            <p className="mt-6 font-sans text-[10px] uppercase tracking-[0.18em] text-cream/40">
+              Atau kunjungi sekretariat Senin–Jumat, 08.00–14.00 WIB
+            </p>
+          </div>
         </div>
+
+        <div className="mt-16 rule-cream" data-reveal data-delay="2" aria-hidden="true" />
       </div>
     </section>
   )

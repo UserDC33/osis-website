@@ -1,60 +1,57 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight } from 'lucide-react'
+import officers from '../../data/officers.json'
 import MediaFrame from '../ui/MediaFrame'
-import officersData from '../../data/officers.json'
 
 const CORE = ['ketua', 'wakil', 'sekretaris', 'bendahara']
-const TONES = [0, 2, 1, 3]
 
 function StructureTeaser() {
   return (
-    <section className="surface-cream section border-b-2 border-ink">
+    <section className="section surface-paper" aria-labelledby="structure-teaser-title">
       <div className="container-wide">
-        <div className="flex flex-wrap items-end justify-between gap-6" data-reveal>
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between mb-10">
           <div>
-            <p className="eyebrow">Struktur Organisasi</p>
-            <h2 className="mt-3 max-w-2xl font-display text-section">
-              The people{' '}
-              <span className="font-serif italic text-osis">behind it.</span>
+            <p className="eyebrow">STRUKTUR ORGANISASI</p>
+            <h2
+              id="structure-teaser-title"
+              className="font-display text-section font-bold uppercase leading-[1.0]"
+            >
+              Pengurus
+              <br />
+              <span className="font-serif font-medium italic text-osis">inti.</span>
             </h2>
           </div>
-          <Link
-            to="/struktur"
-            className="font-grotesk text-[11px] font-bold uppercase tracking-[0.14em] underline decoration-2 underline-offset-4 hover:text-osis"
-          >
-            Struktur Lengkap
+          <Link to="/struktur" className="link-line">
+            Lihat seluruh struktur
           </Link>
         </div>
 
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {CORE.map((key, i) => {
-            const person = officersData[key]
-            if (!person) return null
+            const o = officers[key]
             return (
               <article
                 key={key}
-                className={`card-sticker overflow-hidden ${
-                  i % 2 === 0 ? 'bg-aqua' : 'bg-blush'
-                }`}
+                className="relative"
                 data-reveal
-                data-delay={String(Math.min(i + 1, 3))}
+                data-delay={String(i + 1)}
               >
-                <MediaFrame
-                  src={person.photo}
-                  alt={`Foto ${person.name}`}
-                  label={person.position}
-                  tone={TONES[i]}
-                  className="aspect-[4/5] w-full border-b-2 border-ink"
-                  imgClassName="transition-transform duration-500 hover:scale-105"
-                />
-                <div className="p-4">
-                  <p className="font-grotesk text-[9px] font-bold uppercase tracking-[0.18em] text-ink/55">
-                    {person.position}
+                <div className="relative aspect-[3/4]">
+                  <MediaFrame
+                    src={o.photo}
+                    alt={o.name}
+                    plate={String(i + 1).padStart(2, '0')}
+                    caption={o.position}
+                    className="h-full w-full"
+                  />
+                </div>
+                <div className="mt-4 text-center">
+                  <p className="font-display text-card font-bold leading-tight text-ink">
+                    {o.name}
                   </p>
-                  <h3 className="mt-1.5 font-display text-lg leading-tight">{person.name}</h3>
-                  <p className="mt-2 line-clamp-2 font-sans text-[13px] leading-snug text-ink/65">
-                    {person.bio}
+                  <p className="mt-1 font-sans text-sm text-ink/55">{o.position}</p>
+                  <p className="mt-2 font-sans text-[10px] uppercase tracking-[0.18em] text-ink/40">
+                    Periode {o.period}
                   </p>
                 </div>
               </article>
@@ -62,9 +59,11 @@ function StructureTeaser() {
           })}
         </div>
 
-        <p className="mt-6 font-grotesk text-[10px] font-bold uppercase tracking-[0.2em] text-ink/45">
-          Periode 2024/2025 · Nama pengurus menyusul
-        </p>
+        <div className="mt-12 text-center">
+          <Link to="/struktur" className="btn btn-ink inline-flex">
+            Lihat seluruh struktur organisasi
+          </Link>
+        </div>
       </div>
     </section>
   )

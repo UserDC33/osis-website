@@ -1,19 +1,20 @@
 import React, { useState } from 'react'
-import { Mail, MapPin, Phone, Send, Instagram, Facebook, Globe, MessageSquare } from 'lucide-react'
-import contactData from '../data/contact.json'
+import contact from '../data/contact.json'
 
-const { school, osis } = contactData
-const isPlaceholder = (value) => typeof value === 'string' && value.trim().startsWith('[')
+const { school, osis, mapsEmbed } = contact
+
+const SUBJECTS = {
+  usulan: 'Usulan Program',
+  kolaborasi: 'Kolaborasi',
+  media: 'Media & Dokumentasi',
+  lainnya: 'Lainnya',
+}
 
 function Contact() {
+  const [status, setStatus] = useState(null)
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' })
-  const [status, setStatus] = useState('')
-  const targetEmail = !isPlaceholder(osis.email) ? osis.email : !isPlaceholder(school.email) ? school.email : ''
 
-  const handleChange = (e) => {
-    const { name, value } = e.target
-    setForm((prev) => ({ ...prev, [name]: value }))
-  }
+  const targetEmail = String(osis.email).startsWith('[') ? '' : osis.email
 
   const handleSubmit = (e) => {
     e.preventDefault()
@@ -22,281 +23,272 @@ function Contact() {
       return
     }
     const mailto = `mailto:${targetEmail}?subject=${encodeURIComponent(
-      form.subject
+      `[Website OSIS] ${SUBJECTS[form.subject] || 'Pesan'} — ${form.name}`
     )}&body=${encodeURIComponent(
       `Nama: ${form.name}\nEmail: ${form.email}\n\n${form.message}`
     )}`
     window.location.href = mailto
-    setStatus('success')
-    setForm({ name: '', email: '', subject: '', message: '' })
+    setStatus('sent')
   }
+
+  const isPlaceholder = (v) => String(v).startsWith('[')
 
   return (
     <>
-      <section className="surface-aqua border-b-2 border-ink">
-        <div className="container-wide py-14 sm:py-20">
-          <p className="eyebrow" data-reveal>
-            Kontak
-          </p>
+      <section className="section surface-paper" aria-labelledby="contact-title">
+        <div className="container-wide py-10 lg:py-16">
+          <p className="eyebrow">HUBUNGI KAMI</p>
           <h1
-            className="mt-5 max-w-4xl font-display text-[clamp(2.4rem,7vw,5.75rem)] leading-[0.9] tracking-[-0.03em]"
-            data-reveal
-            data-delay="1"
+            id="contact-title"
+            className="mt-4 font-display text-hero font-bold uppercase leading-[0.92]"
           >
-            Let&apos;s make something{' '}
-            <span className="font-serif italic text-osis">happen.</span>
+            Mari
+            <br />
+            <span className="font-serif font-medium italic text-osis">berkolaborasi.</span>
           </h1>
-          <p
-            className="mt-6 max-w-2xl font-sans text-base leading-relaxed text-ink/75"
-            data-reveal
-            data-delay="2"
-          >
-            Hubungi OSIS atau sekolah lewat informasi resmi di bawah ini. Semua data kontak
-            bersumber dari satu file yang sama.
+          <p className="mt-6 max-w-[540px] font-sans text-lead text-ink/65">
+            Punya ide, masukan, atau ingin bergabung? Kami terbuka untuk diskusi. Kirim
+            pesan melalui formulir atau datang langsung ke sekretariat.
           </p>
         </div>
       </section>
 
-      <section className="surface-cream section">
-        <div className="container-wide grid gap-8 lg:grid-cols-12">
-          {/* Info */}
-          <div className="lg:col-span-5">
-            <div className="card-sticker bg-aqua p-6 sm:p-8" data-reveal>
-              <h2 className="font-display text-2xl">Informasi resmi</h2>
-              <ul className="mt-6 space-y-5 font-sans text-sm">
-                <li className="flex gap-3">
-                  <MapPin className="mt-0.5 h-5 w-5 shrink-0" />
-                  <div>
-                    <p className="font-grotesk text-[9px] font-bold uppercase tracking-[0.18em] text-ink/55">
-                      Alamat sekolah
-                    </p>
-                    <address className="mt-1 not-italic leading-relaxed text-ink/80">
-                      {school.address}
-                    </address>
-                  </div>
-                </li>
-                <li className="flex gap-3">
-                  <Phone className="mt-0.5 h-5 w-5 shrink-0" />
-                  <div>
-                    <p className="font-grotesk text-[9px] font-bold uppercase tracking-[0.18em] text-ink/55">
-                      Telepon
-                    </p>
+      <section className="section surface-cream" aria-labelledby="contact-info-title">
+        <div className="container-wide">
+          <h2
+            id="contact-info-title"
+            className="font-display text-section font-bold uppercase leading-[1.0]"
+          >
+            Informasi
+            <br />
+            <span className="font-serif font-medium italic text-osis">kontak.</span>
+          </h2>
+
+          <div className="mt-10 grid gap-8 lg:grid-cols-3" data-reveal>
+            <div className="space-y-5">
+              <p className="font-sans text-[9px] uppercase tracking-[0.22em] text-ink/40">
+                Sekretariat
+              </p>
+              <address className="not-italic font-sans text-sm leading-relaxed text-ink/65 space-y-2">
+                <p>{school.name}</p>
+                <p>{school.address}</p>
+              </address>
+            </div>
+
+            <div className="space-y-5 border-l border-ink/10 pl-6 lg:border-l-0 lg:border-t lg:pt-6 lg:pl-0">
+              <p className="font-sans text-[9px] uppercase tracking-[0.22em] text-ink/40">
+                Telepon &amp; Email
+              </p>
+              <dl className="space-y-4 font-sans text-sm leading-relaxed">
+                <div>
+                  <dt className="font-medium uppercase tracking-[0.18em] text-ink">Telepon</dt>
+                  <dd className="mt-1 text-ink/65">
                     {isPlaceholder(school.phone) ? (
-                      <p className="mt-1 text-ink/80">{school.phone}</p>
+                      <span className="font-display text-card font-bold text-ink">{school.phone}</span>
                     ) : (
                       <a
-                        href={`tel:${school.phone}`}
-                        className="mt-1 block text-ink/80 underline decoration-2 underline-offset-2"
+                        href={`tel:${school.phone.replace(/[^0-9+]/g, '')}`}
+                        className="hover:text-osis transition-colors"
                       >
                         {school.phone}
                       </a>
                     )}
-                  </div>
-                </li>
-                <li className="flex gap-3">
-                  <Mail className="mt-0.5 h-5 w-5 shrink-0" />
-                  <div className="min-w-0">
-                    <p className="font-grotesk text-[9px] font-bold uppercase tracking-[0.18em] text-ink/55">
-                      Email sekolah
-                    </p>
-                    {isPlaceholder(school.email) ? (
-                      <p className="mt-1 break-all text-ink/80">{school.email}</p>
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-medium uppercase tracking-[0.18em] text-ink">Email OSIS</dt>
+                  <dd className="mt-1 text-ink/65">
+                    {isPlaceholder(osis.email) ? (
+                      <span className="font-display text-card font-bold text-ink">{osis.email}</span>
                     ) : (
                       <a
-                        href={`mailto:${school.email}`}
-                        className="mt-1 block break-all text-ink/80 underline decoration-2 underline-offset-2"
+                        href={`mailto:${osis.email}`}
+                        className="hover:text-osis transition-colors"
                       >
-                        {school.email}
+                        {osis.email}
                       </a>
                     )}
-                  </div>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+
+            <div className="space-y-5 border-l border-ink/10 pl-6 lg:border-l-0 lg:border-t lg:pt-6 lg:pl-0">
+              <p className="font-sans text-[9px] uppercase tracking-[0.22em] text-ink/40">
+                Media Sosial
+              </p>
+              <ul className="space-y-3 font-sans text-sm">
+                <li>
+                  {isPlaceholder(osis.instagram) ? (
+                    <span className="font-display text-card font-bold text-ink">{osis.instagram}</span>
+                  ) : (
+                    <a
+                      href={`https://instagram.com/${osis.instagram.replace('@', '')}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="hover:text-osis transition-colors"
+                    >
+                      {osis.instagram}
+                    </a>
+                  )}
                 </li>
-                <li className="flex gap-3">
-                  <Globe className="mt-0.5 h-5 w-5 shrink-0" />
-                  <div className="min-w-0">
-                    <p className="font-grotesk text-[9px] font-bold uppercase tracking-[0.18em] text-ink/55">
-                      Website sekolah
-                    </p>
-                    {isPlaceholder(school.website) ? (
-                      <p className="mt-1 break-all text-ink/80">{school.website}</p>
-                    ) : (
-                      <a
-                        href={school.website}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-1 block break-all text-ink/80 underline decoration-2 underline-offset-2"
-                      >
-                        {school.website}
-                      </a>
-                    )}
-                  </div>
-                </li>
+                {osis.facebook && !isPlaceholder(osis.facebook) ? (
+                  <li>
+                    <a
+                      href={`https://facebook.com/${osis.facebook.replace(/\s+/g, '')}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="hover:text-osis transition-colors"
+                    >
+                      {osis.facebook}
+                    </a>
+                  </li>
+                ) : null}
+                {osis.twitter && !isPlaceholder(osis.twitter) ? (
+                  <li>
+                    <a
+                      href={`https://twitter.com/${osis.twitter.replace('@', '')}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="hover:text-osis transition-colors"
+                    >
+                      {osis.twitter}
+                    </a>
+                  </li>
+                ) : null}
               </ul>
             </div>
-
-            <div className="card-sticker mt-5 bg-blush p-6 sm:p-8" data-reveal data-delay="1">
-              <h2 className="font-display text-2xl">Media sosial</h2>
-              <div className="mt-5 space-y-3">
-                {!isPlaceholder(osis.instagram) && (
-                  <a
-                    href={`https://instagram.com/${String(osis.instagram).replace('@', '')}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-3 rounded-2xl border-2 border-ink bg-cream px-4 py-3 transition hover:bg-butter"
-                  >
-                    <MessageSquare className="h-4 w-4" />
-                    <span className="font-sans text-sm">
-                      Instagram · <span className="font-bold">{osis.instagram}</span>
-                    </span>
-                  </a>
-                )}
-                {!isPlaceholder(osis.facebook) && (
-                  <a
-                    href={`https://facebook.com/${osis.facebook}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-3 rounded-2xl border-2 border-ink bg-cream px-4 py-3 transition hover:bg-butter"
-                  >
-                    <Facebook className="h-4 w-4" />
-                    <span className="font-sans text-sm">
-                      Facebook · <span className="font-bold">{osis.facebook}</span>
-                    </span>
-                  </a>
-                )}
-                {!isPlaceholder(osis.email) && (
-                  <a
-                    href={`mailto:${osis.email}`}
-                    className="flex items-center gap-3 rounded-2xl border-2 border-ink bg-cream px-4 py-3 transition hover:bg-butter"
-                  >
-                    <Instagram className="hidden h-4 w-4" />
-                    <Mail className="h-4 w-4" />
-                    <span className="break-all font-sans text-sm">
-                      Email · <span className="font-bold">{osis.email}</span>
-                    </span>
-                  </a>
-                )}
-              </div>
-            </div>
           </div>
+        </div>
+      </section>
 
-          {/* Form */}
-          <div className="lg:col-span-7">
-            <div className="card-sticker bg-butter p-6 sm:p-8" data-reveal data-delay="1">
-              <h2 className="font-display text-2xl sm:text-3xl">Kirim pesan</h2>
-              <p className="mt-2 font-sans text-sm leading-relaxed text-ink/70">
-                Formulir ini membuka aplikasi email kamu. Tidak ada data yang disimpan di server.
-              </p>
+      <section className="section surface-paper" aria-labelledby="contact-form-title">
+        <div className="container-wide">
+          <div className="grid gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <h2
+                id="contact-form-title"
+                className="font-display text-section font-bold uppercase leading-[1.0]"
+              >
+                Kirim
+                <br />
+                <span className="font-serif font-medium italic text-osis">pesan.</span>
+              </h2>
 
-              {status === 'success' && (
-                <div className="mt-5 rounded-2xl border-2 border-ink bg-cream px-4 py-3 font-sans text-sm">
-                  Formulir siap dikirim — aplikasi email akan terbuka.
-                </div>
-              )}
-              {status === 'unavailable' && (
-                <div className="mt-5 rounded-2xl border-2 border-ink bg-blush px-4 py-3 font-sans text-sm">
-                  Email resmi belum tersedia. Silakan gunakan nomor telepon sekolah.
-                </div>
-              )}
-
-              <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-                <div className="grid gap-4 sm:grid-cols-2">
+              <form onSubmit={handleSubmit} className="mt-8 space-y-5" data-reveal>
+                <div className="grid gap-5 sm:grid-cols-2">
                   <div>
-                    <label
-                      htmlFor="name"
-                      className="mb-1.5 block font-grotesk text-[10px] font-bold uppercase tracking-[0.16em]"
-                    >
-                      Nama lengkap *
+                    <label htmlFor="name" className="block font-sans text-[10px] uppercase tracking-[0.18em] text-ink/50 mb-1.5">
+                      Nama Lengkap
                     </label>
                     <input
                       id="name"
-                      name="name"
+                      type="text"
                       required
                       value={form.name}
-                      onChange={handleChange}
-                      className="input-sticker"
-                      placeholder="Nama kamu"
+                      onChange={(e) => setForm({ ...form, name: e.target.value })}
+                      className="field"
+                      placeholder="Nama Anda"
                     />
                   </div>
                   <div>
-                    <label
-                      htmlFor="email"
-                      className="mb-1.5 block font-grotesk text-[10px] font-bold uppercase tracking-[0.16em]"
-                    >
-                      Email *
+                    <label htmlFor="email" className="block font-sans text-[10px] uppercase tracking-[0.18em] text-ink/50 mb-1.5">
+                      Email
                     </label>
                     <input
                       id="email"
-                      name="email"
                       type="email"
                       required
                       value={form.email}
-                      onChange={handleChange}
-                      className="input-sticker"
+                      onChange={(e) => setForm({ ...form, email: e.target.value })}
+                      className="field"
                       placeholder="email@contoh.com"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label
-                    htmlFor="subject"
-                    className="mb-1.5 block font-grotesk text-[10px] font-bold uppercase tracking-[0.16em]"
-                  >
-                    Subjek *
+                  <label htmlFor="subject" className="block font-sans text-[10px] uppercase tracking-[0.18em] text-ink/50 mb-1.5">
+                    Subjek
                   </label>
-                  <input
+                  <select
                     id="subject"
-                    name="subject"
                     required
                     value={form.subject}
-                    onChange={handleChange}
-                    className="input-sticker"
-                    placeholder="Ada apa?"
-                  />
+                    onChange={(e) => setForm({ ...form, subject: e.target.value })}
+                    className="field"
+                  >
+                    <option value="">Pilih subjek</option>
+                    <option value="usulan">Usulan Program</option>
+                    <option value="kolaborasi">Kolaborasi</option>
+                    <option value="media">Media & Dokumentasi</option>
+                    <option value="lainnya">Lainnya</option>
+                  </select>
                 </div>
 
                 <div>
-                  <label
-                    htmlFor="message"
-                    className="mb-1.5 block font-grotesk text-[10px] font-bold uppercase tracking-[0.16em]"
-                  >
-                    Pesan *
+                  <label htmlFor="message" className="block font-sans text-[10px] uppercase tracking-[0.18em] text-ink/50 mb-1.5">
+                    Pesan
                   </label>
                   <textarea
                     id="message"
-                    name="message"
                     required
                     rows={5}
                     value={form.message}
-                    onChange={handleChange}
-                    className="input-sticker resize-none"
-                    placeholder="Tulis pesanmu di sini..."
+                    onChange={(e) => setForm({ ...form, message: e.target.value })}
+                    className="field resize-none"
+                    placeholder="Tulis pesan Anda di sini..."
                   />
                 </div>
 
-                <button type="submit" className="btn-sticker btn-ink w-full">
-                  <Send className="h-4 w-4" />
+                <button type="submit" className="btn btn-ink w-full sm:w-auto">
                   Kirim Pesan
                 </button>
+
+                {status === 'sent' && (
+                  <p className="font-sans text-sm text-ink/65" role="status">
+                    Aplikasi email Anda akan terbuka dengan pesan yang sudah terisi. Jika tidak
+                    terbuka, kirim langsung ke{' '}
+                    <a href={`mailto:${osis.email}`} className="link-line text-osis">
+                      {osis.email}
+                    </a>
+                    .
+                  </p>
+                )}
+                {status === 'unavailable' && (
+                  <p className="font-sans text-sm text-ink/65" role="status">
+                    Alamat email OSIS belum diatur. Silakan hubungi sekretariat melalui telepon.
+                  </p>
+                )}
               </form>
+            </div>
+
+            <div className="lg:col-span-5 relative" data-reveal data-delay="1">
+              <div className="aspect-[4/3] w-full overflow-hidden frame">
+                <iframe
+                  src={mapsEmbed}
+                  title="Lokasi SMA Angkasa 1 Jakarta"
+                  className="h-full w-full border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              </div>
+              <p className="mt-3 font-sans text-[9px] uppercase tracking-[0.18em] text-ink/40">
+                SMA Angkasa 1 Jakarta — Jl. Trikora Raya No.1 Halim Perdanakusuma
+              </p>
             </div>
           </div>
         </div>
+      </section>
 
-        {/* Map */}
-        <div className="container-wide mt-10">
-          <div className="overflow-hidden rounded-[28px] border-2 border-ink shadow-hard" data-reveal>
-            <iframe
-              src={contactData.mapsEmbed}
-              width="100%"
-              height="380"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              title={`Peta lokasi ${school.name}`}
-            />
-          </div>
+      <section className="section surface-ink on-ink">
+        <div className="container-wide text-center">
+          <p className="eyebrow text-cream/55">TERIMA KASIH</p>
+          <h2 className="mt-4 font-display text-section font-bold uppercase leading-[1.0] text-cream">
+            Menunggu
+            <br />
+            <span className="font-serif font-medium italic text-butter">kabar dari Anda.</span>
+          </h2>
         </div>
       </section>
     </>
