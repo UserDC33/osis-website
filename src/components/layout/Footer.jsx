@@ -1,6 +1,5 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, Instagram, Mail, MapPin, Phone } from 'lucide-react'
 import contact from '../../data/contact.json'
 import profile from '../../data/profile.json'
 
@@ -13,40 +12,77 @@ const NAV = [
   { label: 'Kontak', to: '/kontak' },
 ]
 
+const PIN = 'M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0z'
+const PHONE = 'M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z'
+const MAIL = 'M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z'
+const ARROW = 'M7 17L17 7M9 7h8v8'
+
+const Icon = ({ d, className = 'h-5 w-5' }) => (
+  <svg
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+    aria-hidden="true"
+  >
+    <path d={d} />
+  </svg>
+)
+
 function Footer() {
   const year = new Date().getFullYear()
   const { school, osis } = contact
 
   return (
-    <footer className="on-ink surface-ink">
-      <div className="container-wide pb-10 pt-16 sm:pt-20">
+    <footer className="surface-charcoal relative overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 bg-grid-dark opacity-40" aria-hidden="true" />
+
+      <div className="container-wide relative pb-10 pt-16 sm:pt-20">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <p className="eyebrow text-cream/55">Sekretariat OSIS</p>
-            <h2 className="mt-5 font-display text-[2rem] font-bold leading-[0.95] tracking-[-0.035em] text-cream sm:text-[2.6rem]">
+            <p className="eyebrow">Sekretariat OSIS</p>
+            <h2 className="mt-5 font-display text-hero-sm font-bold text-cream">
               Satu sekolah,
               <br />
-              satu <span className="font-serif font-medium italic text-butter">gerakan.</span>
+              satu <span className="font-serif font-medium italic text-osis">gerakan.</span>
             </h2>
             <p className="mt-5 max-w-sm font-sans text-sm leading-relaxed text-cream/60">
               {profile.tagline} — {school.name}. Terbuka untuk aspirasi, kolaborasi, dan ide dari
               seluruh siswa.
             </p>
+
+            <span className="sticker sticker-osis mt-7">Terbuka untuk semua siswa</span>
           </div>
 
           <div className="lg:col-span-3">
-            <p className="font-sans text-[9px] font-medium uppercase tracking-[0.22em] text-cream/40">
-              Navigasi
-            </p>
+            <p className="plate text-cream/50">Navigasi</p>
             <ul className="mt-5 space-y-0">
               {NAV.map((item) => (
                 <li key={item.to} className="border-b border-cream/10 last:border-b-0">
                   <Link
                     to={item.to}
-                    className="group flex items-center justify-between py-2.5 font-sans text-sm text-cream/70 transition-colors hover:text-cream"
+                    className="group flex items-center justify-between py-3 font-grotesk text-sm font-medium uppercase tracking-[0.1em] text-cream/70 transition-colors hover:text-osis"
                   >
                     {item.label}
-                    <ArrowUpRight className="h-3.5 w-3.5 -translate-x-1 opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-70" />
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="-translate-x-1 opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100"
+                      aria-hidden="true"
+                    >
+                      <path d={ARROW} />
+                    </svg>
                   </Link>
                 </li>
               ))}
@@ -54,33 +90,53 @@ function Footer() {
           </div>
 
           <div className="lg:col-span-4">
-            <p className="font-sans text-[9px] font-medium uppercase tracking-[0.22em] text-cream/40">
-              Kontak
-            </p>
-            <ul className="mt-5 space-y-4 font-sans text-sm leading-relaxed text-cream/65">
+            <p className="plate text-cream/50">Kontak</p>
+            <ul className="mt-5 space-y-4 font-sans text-sm leading-relaxed text-cream/70">
               <li className="flex gap-3">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-osis" />
+                <span className="mt-0.5 shrink-0 text-osis">
+                  <Icon d={PIN} />
+                </span>
                 <span>{school.address}</span>
               </li>
               <li className="flex gap-3">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-osis" />
-                <a href={`tel:${school.phone.replace(/[^0-9+]/g, '')}`} className="hover:text-cream">
+                <span className="mt-0.5 shrink-0 text-osis">
+                  <Icon d={PHONE} />
+                </span>
+                <a href={`tel:${school.phone.replace(/[^0-9+]/g, '')}`} className="transition-colors hover:text-osis">
                   {school.phone}
                 </a>
               </li>
               <li className="flex gap-3">
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-osis" />
-                <a href={`mailto:${osis.email}`} className="hover:text-cream">
+                <span className="mt-0.5 shrink-0 text-osis">
+                  <Icon d={MAIL} />
+                </span>
+                <a href={`mailto:${osis.email}`} className="transition-colors hover:text-osis">
                   {osis.email}
                 </a>
               </li>
               <li className="flex gap-3">
-                <Instagram className="mt-0.5 h-4 w-4 shrink-0 text-osis" />
+                <span className="mt-0.5 shrink-0 text-osis">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5z" />
+                    <path d="M12 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2z" />
+                    <path d="M17.5 6.5h.01" />
+                  </svg>
+                </span>
                 <a
                   href={`https://instagram.com/${osis.instagram.replace('@', '')}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="hover:text-cream"
+                  className="transition-colors hover:text-osis"
                 >
                   {osis.instagram}
                 </a>
@@ -98,7 +154,7 @@ function Footer() {
           </p>
         </div>
 
-        <div className="mt-6 flex flex-col gap-3 border-t border-cream/15 pt-6 font-sans text-[10px] uppercase tracking-[0.18em] text-cream/40 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-6 flex flex-col gap-3 border-t border-cream/15 pt-6 font-grotesk text-micro font-medium uppercase tracking-[0.16em] text-cream/40 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} OSIS {school.name}
           </p>

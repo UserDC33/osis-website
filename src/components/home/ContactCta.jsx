@@ -6,10 +6,10 @@ function ContactCta() {
   const { school, osis } = contact
 
   return (
-    <section className="section surface-ink on-ink" aria-labelledby="contact-cta-title">
-      <div className="container-wide">
+    <section className="surface-charcoal" aria-labelledby="contact-cta-title">
+      <div className="container-wide py-16 sm:py-20">
         <div className="lg:grid lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-7" data-reveal>
             <p className="eyebrow text-cream/55">HUBUNGI KAMI</p>
             <h2
               id="contact-cta-title"
@@ -17,16 +17,16 @@ function ContactCta() {
             >
               Mari
               <br />
-              <span className="font-serif font-medium italic text-butter">berkolaborasi.</span>
+              <span className="font-serif font-medium italic text-yellow">berkolaborasi.</span>
             </h2>
             <p className="mt-6 max-w-xl font-sans text-lead text-cream/60">
               Punya ide, masukan, atau ingin bergabung? Kami terbuka untuk diskusi. Kirim
               pesan atau datang langsung ke sekretariat.
             </p>
 
-            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-reveal>
+            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-reveal data-delay="1">
               <div className="relative flex flex-col gap-2 before:absolute before:top-0 before:right-0 before:h-full before:w-px before:bg-cream/10 sm:before:block lg:before:hidden last:before:hidden">
-                <p className="font-sans text-[9px] uppercase tracking-[0.22em] text-cream/40">
+                <p className="font-grotesk text-micro uppercase tracking-[0.22em] text-cream/40">
                   Sekretariat
                 </p>
                 <address className="not-italic font-sans text-sm leading-relaxed text-cream/70">
@@ -34,7 +34,7 @@ function ContactCta() {
                 </address>
               </div>
               <div className="relative flex flex-col gap-2 before:absolute before:top-0 before:right-0 before:h-full before:w-px before:bg-cream/10 sm:before:block lg:before:hidden last:before:hidden">
-                <p className="font-sans text-[9px] uppercase tracking-[0.22em] text-cream/40">
+                <p className="font-grotesk text-micro uppercase tracking-[0.22em] text-cream/40">
                   Telepon &amp; Email
                 </p>
                 <a
@@ -51,7 +51,7 @@ function ContactCta() {
                 </a>
               </div>
               <div className="flex flex-col gap-2">
-                <p className="font-sans text-[9px] uppercase tracking-[0.22em] text-cream/40">
+                <p className="font-grotesk text-micro uppercase tracking-[0.22em] text-cream/40">
                   Media Sosial
                 </p>
                 <a
@@ -67,10 +67,10 @@ function ContactCta() {
           </div>
 
           <div className="mt-10 lg:col-span-5 lg:mt-0" data-reveal data-delay="1">
-            <Link to="/kontak" className="btn btn-cream w-full lg:w-auto">
+            <Link to="/kontak" className="btn-sticker btn-sticker-cream w-full lg:w-auto">
               Kirim Pesan Sekarang
             </Link>
-            <p className="mt-6 font-sans text-[10px] uppercase tracking-[0.18em] text-cream/40">
+            <p className="mt-6 font-grotesk text-micro uppercase tracking-[0.18em] text-cream/40">
               Atau kunjungi sekretariat Senin–Jumat, 08.00–14.00 WIB
             </p>
           </div>

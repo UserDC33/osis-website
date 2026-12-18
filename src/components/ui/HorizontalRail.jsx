@@ -1,156 +1,178 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import React, { useRef, useEffect, useCallback, useState } from 'react'
 
 /**
- * Horizontal scrolling rail.
- *
- * - Native overflow-x + scroll-snap: touch swipe / trackpad work out of the box.
- * - Mouse wheel over the rail scrolls it horizontally, but only while the rail can
- *   still move in that direction — otherwise the page scrolls normally.
- * - Arrow buttons live in the control row (always rendered) so showing/hiding them
- *   never shifts the layout.
- * - Each child must carry `data-rail-item` + `snap-start shrink-0`.
+ * Horizontal scroll rail with scroll-snap, wheel step, arrow buttons, swipe.
+ * Used by ProgramCarousel (programs) and GalleryTeaser/Gallery (gallery).
+ * - No smooth behavior for programmatic scroll (avoids snap conflict)
+ * - 140ms wheel debounce
+ * - Keyboard arrows when focused
  */
 function HorizontalRail({
   children,
-  ariaLabel = 'Gulir horizontal',
-  hint,
   className = '',
-  trackClassName = '',
-  tone = 'light',
+  showArrows = true,
+  itemSelector = '[data-rail-item]',
+  onScroll,
 }) {
-  const trackRef = useRef(null)
-  const wheelLock = useRef(0)
-  const [edges, setEdges] = useState({ left: false, right: false })
+  const railRef = useRef(null)
+  const [showLeft, setShowLeft] = useState(false)
+  const [showRight, setShowRight] = useState(true)
+  const wheelLockRef = useRef(false)
+  const cardStepRef = useRef(0)
 
-  // Use instant scroll to avoid scroll-snap + smooth conflicts and headless rAF issues.
-  // Real users still get smooth via native scroll when dragging/swiping.
-  const scrollBy = useCallback((track, delta) => {
-    const start = track.scrollLeft
-    const max = track.scrollWidth - track.clientWidth
-    const target = Math.min(max, Math.max(0, start + delta))
-    if (Math.abs(target - start) < 1) return
-    track.scrollTo({ left: target, behavior: 'auto' })
+  const updateArrows = useCallback(() => {
+    const rail = railRef.current
+    if (!rail) return
+    const { scrollLeft, scrollWidth, clientWidth } = rail
+    setShowLeft(scrollLeft > 4)
+    setShowRight(scrollLeft + clientWidth < scrollWidth - 4)
   }, [])
 
-  const update = useCallback(() => {
-    const track = trackRef.current
-    if (!track) return
-    const max = track.scrollWidth - track.clientWidth
-    setEdges({
-      left: track.scrollLeft > 4,
-      right: track.scrollLeft < max - 4,
-    })
-  }, [])
+  const scrollTo = useCallback((target, instant = true) => {
+    const rail = railRef.current
+    if (!rail) return
+    const behavior = instant ? 'auto' : 'smooth'
+    rail.scrollTo({ left: target, behavior })
+    if (onScroll) onScroll(target)
+  }, [onScroll])
 
+  const scrollByStep = useCallback((direction) => {
+    const rail = railRef.current
+    if (!rail) return
+    const step = cardStepRef.current || rail.clientWidth * 0.85
+    const target = Math.round(rail.scrollLeft + direction * step)
+    scrollTo(Math.max(0, Math.min(target, rail.scrollWidth - rail.clientWidth)))
+  }, [scrollTo])
+
+  const handleWheel = useCallback(
+    (e) => {
+      const rail = railRef.current
+      if (!rail || wheelLockRef.current) return
+
+      const { deltaY, deltaX } = e
+      const scrollDelta = deltaY !== 0 ? deltaY : deltaX
+      if (scrollDelta === 0) return
+
+      e.preventDefault()
+      e.stopPropagation()
+
+      wheelLockRef.current = true
+      setTimeout(() => { wheelLockRef.current = false }, 140)
+
+      const step = cardStepRef.current || rail.clientWidth * 0.85
+      const target = Math.round(rail.scrollLeft + Math.sign(scrollDelta) * step)
+      scrollTo(Math.max(0, Math.min(target, rail.scrollWidth - rail.clientWidth)))
+    },
+    [scrollTo]
+  )
+
+  const handleKeyDown = useCallback(
+    (e) => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault()
+        scrollByStep(-1)
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault()
+        scrollByStep(1)
+      }
+    },
+    [scrollByStep]
+  )
+
+  const handleArrowClick = useCallback(
+    (direction) => {
+      scrollByStep(direction)
+    },
+    [scrollByStep]
+  )
+
+  // Update card step on mount/resize
   useEffect(() => {
-    const track = trackRef.current
-    if (!track) return undefined
+    const rail = railRef.current
+    if (!rail) return
 
-    update()
-    track.addEventListener('scroll', update, { passive: true })
-    window.addEventListener('resize', update)
+    const firstItem = rail.querySelector(itemSelector)
+    if (firstItem) {
+      const style = getComputedStyle(firstItem)
+      const gap = parseFloat(style.marginRight) || 0
+      cardStepRef.current = firstItem.offsetWidth + gap
+    }
+    updateArrows()
 
-    const cardStep = () => {
-      const item = track.querySelector('[data-rail-item]')
-      return item ? item.getBoundingClientRect().width + 16 : Math.round(track.clientWidth * 0.8)
+    const handleResize = () => {
+      const firstItem = rail.querySelector(itemSelector)
+      if (firstItem) {
+        const style = getComputedStyle(firstItem)
+        const gap = parseFloat(style.marginRight) || 0
+        cardStepRef.current = firstItem.offsetWidth + gap
+      }
+      updateArrows()
     }
 
-    const onWheel = (event) => {
-      if (event.ctrlKey) return
-      if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return
+    window.addEventListener('resize', handleResize)
+    return () => window.removeEventListener('resize', handleResize)
+  }, [itemSelector, updateArrows])
 
-      const max = track.scrollWidth - track.clientWidth
-      if (max <= 0) return
-
-      const delta = event.deltaY
-      if (!delta) return
-
-      const atStart = track.scrollLeft <= 0
-      const atEnd = track.scrollLeft >= max - 1
-      if ((delta < 0 && atStart) || (delta > 0 && atEnd)) return
-
-      event.preventDefault()
-
-      const now = Date.now()
-      if (now - wheelLock.current < 140) return
-      wheelLock.current = now
-
-      const direction = delta < 0 ? -1 : 1
-      scrollBy(track, direction * cardStep())
-    }
-
-    track.addEventListener('wheel', onWheel, { passive: false })
-
-    return () => {
-      track.removeEventListener('scroll', update)
-      window.removeEventListener('resize', update)
-      track.removeEventListener('wheel', onWheel)
-    }
-  }, [update])
-
-  const step = (direction) => {
-    const track = trackRef.current
-    if (!track) return
-    const item = track.querySelector('[data-rail-item]')
-    const distance = item
-      ? item.getBoundingClientRect().width + 16
-      : Math.round(track.clientWidth * 0.8)
-    scrollBy(track, direction * distance)
-  }
-
-  const isDark = tone === 'dark'
-  const buttonBase =
-    'grid h-9 w-9 place-items-center border transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-30'
-  const lightBtn = 'border-ink/25 text-ink hover:border-ink hover:bg-ink hover:text-paper'
-  const darkBtn = 'border-cream/30 text-cream hover:border-cream hover:bg-cream hover:text-ink'
+  // Sync arrows on scroll (native scroll event)
+  useEffect(() => {
+    const rail = railRef.current
+    if (!rail) return
+    rail.addEventListener('scroll', updateArrows, { passive: true })
+    return () => rail.removeEventListener('scroll', updateArrows)
+  }, [updateArrows])
 
   return (
-    <div className={className}>
-      <div className="flex items-center justify-between gap-4">
-        {hint ? (
-          <p
-            className={`font-sans text-[10px] font-medium uppercase tracking-[0.2em] ${
-              isDark ? 'text-cream/45' : 'text-ink/45'
-            }`}
-          >
-            {hint}
-          </p>
-        ) : (
-          <span />
-        )}
-
-        <div className="flex shrink-0 items-center gap-1.5">
-          <button
-            type="button"
-            onClick={() => step(-1)}
-            disabled={!edges.left}
-            aria-label="Gulir ke kiri"
-            className={`${buttonBase} ${isDark ? darkBtn : lightBtn}`}
-          >
-            <ArrowLeft className="h-4 w-4" />
-          </button>
-          <button
-            type="button"
-            onClick={() => step(1)}
-            disabled={!edges.right}
-            aria-label="Gulir ke kanan"
-            className={`${buttonBase} ${isDark ? darkBtn : lightBtn}`}
-          >
-            <ArrowRight className="h-4 w-4" />
-          </button>
-        </div>
-      </div>
-
+    <div className="relative">
       <div
-        ref={trackRef}
-        role="group"
-        aria-label={ariaLabel}
+        ref={railRef}
+        className={`flex gap-4 overflow-x-auto scroll-snap-x no-scrollbar marquee-mask ${className}`}
+        role="region"
+        aria-label="Horizontal carousel"
         tabIndex={0}
-        className={`no-scrollbar mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 ${trackClassName}`}
+        onWheel={handleWheel}
+        onKeyDown={handleKeyDown}
+        onScroll={updateArrows}
       >
-        {children}
+        {React.Children.map(children, (child, index) =>
+          React.isValidElement(child) ? React.cloneElement(child, {
+            'data-rail-item': true,
+            className: `${child.props.className || ''} shrink-0 scroll-snap-start flex-shrink-0`
+              .replace('shrink-0', 'flex-shrink-0 shrink-0')
+              .trim(),
+          }) : child
+        )}
       </div>
+
+      {showArrows && (
+        <>
+          <button
+            type="button"
+            className={`absolute left-0 top-1/2 -translate-y-1/2 -ml-4 sm:-ml-8 z-10 w-12 h-12 flex items-center justify-center rounded-full border-2 bg-sky/90 backdrop-blur-sm text-charcoal transition-all duration-200 hover:bg-sky hover:scale-105 focus:outline-none focus:ring-2 focus:ring-charcoal focus:ring-offset-2 focus:ring-offset-sky disabled:opacity-30 disabled:pointer-events-none ${
+              showLeft ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+            }`}
+            onClick={() => handleArrowClick(-1)}
+            disabled={!showLeft}
+            aria-label="Scroll left"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            className={`absolute right-0 top-1/2 -translate-y-1/2 -mr-4 sm:-mr-8 z-10 w-12 h-12 flex items-center justify-center rounded-full border-2 bg-sky/90 backdrop-blur-sm text-charcoal transition-all duration-200 hover:bg-sky hover:scale-105 focus:outline-none focus:ring-2 focus:ring-charcoal focus:ring-offset-2 focus:ring-offset-sky disabled:opacity-30 disabled:pointer-events-none ${
+              showRight ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+            }`}
+            onClick={() => handleArrowClick(1)}
+            disabled={!showRight}
+            aria-label="Scroll right"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M9 6l6 6-6 6" />
+            </svg>
+          </button>
+        </>
+      )}
     </div>
   )
 }

@@ -7,14 +7,14 @@ const CORE = ['ketua', 'wakil', 'sekretaris', 'bendahara']
 
 function StructureTeaser() {
   return (
-    <section className="section surface-paper" aria-labelledby="structure-teaser-title">
-      <div className="container-wide">
+    <section className="surface-cream" aria-labelledby="structure-teaser-title">
+      <div className="container-wide py-16 sm:py-20">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between mb-10">
-          <div>
+          <div data-reveal>
             <p className="eyebrow">STRUKTUR ORGANISASI</p>
             <h2
               id="structure-teaser-title"
-              className="font-display text-section font-bold uppercase leading-[1.0]"
+              className="font-display text-section font-bold uppercase leading-[1.0] text-charcoal"
             >
               Pengurus
               <br />
@@ -46,11 +46,11 @@ function StructureTeaser() {
                   />
                 </div>
                 <div className="mt-4 text-center">
-                  <p className="font-display text-card font-bold leading-tight text-ink">
+                  <p className="font-display text-card font-bold leading-tight text-charcoal">
                     {o.name}
                   </p>
-                  <p className="mt-1 font-sans text-sm text-ink/55">{o.position}</p>
-                  <p className="mt-2 font-sans text-[10px] uppercase tracking-[0.18em] text-ink/40">
+                  <p className="mt-1 font-sans text-sm text-charcoal/55">{o.position}</p>
+                  <p className="mt-2 font-grotesk text-micro uppercase tracking-[0.18em] text-charcoal/40">
                     Periode {o.period}
                   </p>
                 </div>
@@ -60,7 +60,7 @@ function StructureTeaser() {
         </div>
 
         <div className="mt-12 text-center">
-          <Link to="/struktur" className="btn btn-ink inline-flex">
+          <Link to="/struktur" className="btn-sticker btn-sticker-charcoal inline-flex">
             Lihat seluruh struktur organisasi
           </Link>
         </div>

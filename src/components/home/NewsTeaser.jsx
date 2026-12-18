@@ -8,14 +8,14 @@ function NewsTeaser() {
   const secondary = news.slice(1, 4)
 
   return (
-    <section className="section surface-paper" aria-labelledby="news-teaser-title">
-      <div className="container-wide">
+    <section className="surface-cream" aria-labelledby="news-teaser-title">
+      <div className="container-wide py-16 sm:py-20">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between mb-10">
-          <div>
+          <div data-reveal>
             <p className="eyebrow">BERITA & PENGUMUMAN</p>
             <h2
               id="news-teaser-title"
-              className="font-display text-section font-bold uppercase leading-[1.0]"
+              className="font-display text-section font-bold uppercase leading-[1.0] text-charcoal"
             >
               Berita
               <br />
@@ -35,8 +35,8 @@ function NewsTeaser() {
               className="aspect-[16/9] w-full"
             />
             <div className="mt-5 flex flex-wrap items-baseline gap-x-4 gap-y-2">
-              <span className="tag">{featured.category}</span>
-              <time className="font-sans text-[10px] uppercase tracking-[0.18em] text-ink/45">
+              <span className="sticker sticker-osis">{featured.category}</span>
+              <time className="font-grotesk text-micro uppercase tracking-[0.18em] text-charcoal/45">
                 {new Date(featured.content ? '2025-01-15' : featured.slug).toLocaleDateString('id-ID', {
                   day: 'numeric',
                   month: 'long',
@@ -45,11 +45,11 @@ function NewsTeaser() {
               </time>
             </div>
             <Link to={`/berita/${featured.slug}`}>
-              <h3 className="mt-3 font-display text-section font-bold uppercase leading-[1.0] text-ink hover:text-osis transition-colors">
+              <h3 className="mt-3 font-display text-section font-bold uppercase leading-[1.0] text-charcoal hover:text-osis transition-colors">
                 {featured.title}
               </h3>
             </Link>
-            <p className="mt-4 font-sans text-lead text-ink/65">
+            <p className="mt-4 font-sans text-lead text-charcoal/65">
               {featured.excerpt}
             </p>
           </article>
@@ -68,12 +68,12 @@ function NewsTeaser() {
                 />
                 <div className="flex-1 min-w-0 flex flex-col justify-between">
                   <div>
-                    <span className="tag">{item.category}</span>
-                    <h4 className="mt-2 font-display text-card font-bold leading-tight text-ink group-hover:text-osis transition-colors">
+                    <span className="sticker sticker-osis">{item.category}</span>
+                    <h4 className="mt-2 font-display text-card font-bold leading-tight text-charcoal group-hover:text-osis transition-colors">
                       {item.title}
                     </h4>
                   </div>
-                  <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-ink/45">
+                  <p className="font-grotesk text-micro uppercase tracking-[0.18em] text-charcoal/45">
                     {new Date('2025-01-15').toLocaleDateString('id-ID', {
                       day: 'numeric',
                       month: 'short',

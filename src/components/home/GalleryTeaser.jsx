@@ -15,10 +15,10 @@ function GalleryTeaser() {
   const next = () => setLbOpen((i) => (i === items.length - 1 ? 0 : i + 1))
 
   return (
-    <section className="section surface-ink on-ink" aria-labelledby="gallery-teaser-title">
-      <div className="container-wide">
+    <section className="surface-charcoal" aria-labelledby="gallery-teaser-title">
+      <div className="container-wide py-16 sm:py-20">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between mb-8">
-          <div>
+          <div data-reveal>
             <p className="eyebrow text-cream/55">GALERI DOKUMENTASI</p>
             <h2
               id="gallery-teaser-title"
@@ -26,7 +26,7 @@ function GalleryTeaser() {
             >
               Kegiatan
               <br />
-              <span className="font-serif font-medium italic text-butter">kami.</span>
+              <span className="font-serif font-medium italic text-yellow">kami.</span>
             </h2>
           </div>
           <Link to="/galeri" className="link-line">

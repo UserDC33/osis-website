@@ -7,14 +7,14 @@ function ProgramCarousel() {
   const items = programs.slice(0, 6)
 
   return (
-    <section className="section surface-paper" aria-labelledby="program-teaser-title">
-      <div className="container-wide">
+    <section className="surface-sky" aria-labelledby="program-teaser-title">
+      <div className="container-wide py-16 sm:py-20">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <div>
+          <div data-reveal>
             <p className="eyebrow">PROGRAM KERJA</p>
             <h2
               id="program-teaser-title"
-              className="font-display text-section font-bold uppercase leading-[1.0]"
+              className="font-display text-section font-bold uppercase leading-[1.0] text-charcoal"
             >
               Program
               <br />
@@ -34,7 +34,7 @@ function ProgramCarousel() {
           {items.map((prog, i) => (
             <article
               key={prog.id}
-              className="card card-hover snap-start shrink-0"
+              className="card-sticker card-sticker-sky snap-start shrink-0"
               style={{ width: 'clamp(280px, 32vw, 360px)' }}
               data-reveal
               data-delay={String((i % 4) + 1)}
@@ -42,13 +42,13 @@ function ProgramCarousel() {
             >
               <div className="p-5 sm:p-6">
                 <div className="flex items-baseline justify-between gap-3 mb-3">
-                  <span className="plate text-ink/40">{String(i + 1).padStart(2, '0')}</span>
-                  <span className="tag">{prog.category}</span>
+                  <span className="plate text-charcoal/40">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="sticker sticker-osis">{prog.category}</span>
                 </div>
-                <h3 className="font-display text-card font-bold uppercase leading-tight text-ink">
+                <h3 className="font-display text-card font-bold uppercase leading-tight text-charcoal">
                   {prog.title}
                 </h3>
-                <p className="mt-3 font-sans text-sm leading-relaxed text-ink/60">
+                <p className="mt-3 font-sans text-sm leading-relaxed text-charcoal/60">
                   {prog.description}
                 </p>
                 {prog.tags && prog.tags.length ? (
@@ -56,8 +56,7 @@ function ProgramCarousel() {
                     {prog.tags.slice(0, 3).map((tag, ti) => (
                       <span
                         key={ti}
-                        className="font-sans text-[9px] font-medium uppercase tracking-[0.16em] text-ink/45 border border-ink/15 px-2.5 py-1"
-                        style={{ borderRadius: '2px' }}
+                        className="font-grotesk text-micro font-medium uppercase tracking-[0.16em] text-charcoal/45 border border-charcoal/15 px-2.5 py-1 rounded"
                       >
                         {tag}
                       </span>

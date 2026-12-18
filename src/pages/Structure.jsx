@@ -7,29 +7,29 @@ const CORE = ['ketua', 'wakil', 'sekretaris', 'bendahara']
 function Structure() {
   return (
     <>
-      <section className="section surface-paper" aria-labelledby="structure-title">
-        <div className="container-wide py-10 lg:py-16">
+      <section className="surface-sky" aria-labelledby="structure-title">
+        <div className="container-wide py-16 sm:py-20">
           <p className="eyebrow">STRUKTUR ORGANISASI</p>
           <h1
             id="structure-title"
-            className="mt-4 font-display text-hero font-bold uppercase leading-[0.92]"
+            className="mt-4 font-display text-hero font-bold uppercase leading-[0.92] text-charcoal"
           >
             Pengurus
             <br />
             <span className="font-serif font-medium italic text-osis">periode 2024/2025.</span>
           </h1>
-          <p className="mt-6 max-w-[540px] font-sans text-lead text-ink/65">
+          <p className="mt-6 max-w-[540px] font-sans text-lead text-charcoal/65">
             Struktur organisasi yang transparan, kolaboratif, dan terbuka untuk aspirasi
             seluruh siswa SMA Angkasa 1 Jakarta.
           </p>
         </div>
       </section>
 
-      <section className="section surface-paper" aria-labelledby="structure-core-title">
-        <div className="container-wide">
+      <section className="surface-cream" aria-labelledby="structure-core-title">
+        <div className="container-wide py-16 sm:py-20">
           <h2
             id="structure-core-title"
-            className="font-display text-section font-bold uppercase leading-[1.0]"
+            className="font-display text-section font-bold uppercase leading-[1.0] text-charcoal"
           >
             Inti
             <br />
@@ -55,11 +55,11 @@ function Structure() {
                     />
                   </div>
                   <div className="mt-4 text-center">
-                    <p className="font-display text-card font-bold leading-tight text-ink">
+                    <p className="font-display text-card font-bold leading-tight text-charcoal">
                       {o.name}
                     </p>
-                    <p className="mt-1 font-sans text-sm text-ink/55">{o.position}</p>
-                    <p className="mt-2 font-sans text-[10px] uppercase tracking-[0.18em] text-ink/40">
+                    <p className="mt-1 font-sans text-sm text-charcoal/55">{o.position}</p>
+                    <p className="mt-2 font-grotesk text-micro uppercase tracking-[0.18em] text-charcoal/40">
                       Periode {o.period}
                     </p>
                   </div>
@@ -74,26 +74,26 @@ function Structure() {
         officers.bidang.map((bid, bi) => (
           <section
             key={bid.name}
-            className={`${bi % 2 === 0 ? 'surface-paper' : 'surface-cream'} section`}
+            className={`${bi % 2 === 0 ? 'surface-sky' : 'surface-cream'}`}
             aria-labelledby={`division-${bid.name.replace(/\s+/g, '-').toLowerCase()}`}
           >
-            <div className="container-wide">
-              <div className="grid gap-10 lg:grid-cols-12">
-                <div className="lg:col-span-5">
+            <div className="container-wide py-16 sm:py-20">
+              <div className="grid gap-12 lg:grid-cols-12">
+                <div className="lg:col-span-5" data-reveal>
                   <p className="eyebrow">BIDANG</p>
                   <h2
                     id={`division-${bid.name.replace(/\s+/g, '-').toLowerCase()}`}
-                    className="mt-4 font-display text-section font-bold uppercase leading-[1.0]"
+                    className="mt-4 font-display text-section font-bold uppercase leading-[1.0] text-charcoal"
                   >
                     {bid.name}
                   </h2>
-                  <p className="mt-5 font-sans text-lead text-ink/65">
+                  <p className="mt-5 font-sans text-lead text-charcoal/65">
                     {bid.koordinator.bio}
                   </p>
                 </div>
 
-                <div className="lg:col-span-3">
-                  <div className="relative aspect-[3/4]" data-reveal>
+                <div className="lg:col-span-3" data-reveal>
+                  <div className="relative aspect-[3/4]">
                     <MediaFrame
                       src={bid.koordinator.photo}
                       alt={bid.koordinator.name}
@@ -103,25 +103,25 @@ function Structure() {
                     />
                   </div>
                   <div className="mt-4 text-center">
-                    <p className="font-display text-card font-bold leading-tight text-ink">
+                    <p className="font-display text-card font-bold leading-tight text-charcoal">
                       {bid.koordinator.name}
                     </p>
-                    <p className="mt-1 font-sans text-sm text-ink/55">Koordinator</p>
+                    <p className="mt-1 font-sans text-sm text-charcoal/55">Koordinator</p>
                   </div>
                 </div>
 
                 <div className="lg:col-span-4" data-reveal data-delay="1">
-                  <h3 className="font-display text-card font-bold leading-tight text-ink">
+                  <h3 className="font-display text-card font-bold leading-tight text-charcoal">
                     Anggota Bidang
                   </h3>
                   <ul className="mt-6 space-y-4 font-sans text-sm">
                     {bid.anggota.map((a, ai) => (
                       <li
                         key={ai}
-                        className="flex items-center gap-4 py-2 border-b border-ink/10 last:border-b-0"
+                        className="flex items-center gap-4 py-2 border-b border-charcoal/10 last:border-b-0"
                       >
-                        <span className="plate text-ink/30">{String(ai + 1).padStart(2, '0')}</span>
-                        <span className="text-ink/65">{a.name}</span>
+                        <span className="plate text-charcoal/30">{String(ai + 1).padStart(2, '0')}</span>
+                        <span className="text-charcoal/65">{a.name}</span>
                       </li>
                     ))}
                   </ul>
@@ -131,24 +131,24 @@ function Structure() {
           </section>
         ))
       ) : (
-        <section className="section surface-paper">
-          <div className="container-wide text-center">
-            <p className="font-sans text-lead text-ink/55">
+        <section className="surface-sky">
+          <div className="container-wide py-16 sm:py-20 text-center">
+            <p className="font-sans text-lead text-charcoal/55">
               Data struktur organisasi sedang disiapkan.
             </p>
           </div>
         </section>
       )}
 
-      <section className="section surface-ink on-ink">
-        <div className="container-wide text-center">
+      <section className="surface-charcoal">
+        <div className="container-wide py-16 sm:py-20 text-center">
           <p className="eyebrow text-cream/55">KONTAK</p>
           <h2 className="mt-4 font-display text-section font-bold uppercase leading-[1.0] text-cream">
             Hubungi
             <br />
-            <span className="font-serif font-medium italic text-butter">pengurus.</span>
+            <span className="font-serif font-medium italic text-yellow">pengurus.</span>
           </h2>
-          <a href="/kontak" className="btn btn-cream mt-8 inline-flex">
+          <a href="/kontak" className="btn-sticker btn-sticker-cream mt-8 inline-flex">
             Kirim Pesan
           </a>
         </div>

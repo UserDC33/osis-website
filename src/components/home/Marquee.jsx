@@ -1,30 +1,40 @@
 import React from 'react'
 
 /**
- * Thin marching line — an editorial accent, not a carnival.
- * One ink band, cream words, slash separators.
+ * Marquee — continuous horizontal ticker.
+ * Charcoal bg, cream text, sparkle icons between items.
+ * Pauses on hover, respects prefers-reduced-motion.
  */
-function Marquee() {
-  const words = [
-    'CREATE',
-    'INSPIRE',
-    'COLLABORATE',
-    'LEAD',
-    'MAKE AN IMPACT',
-  ]
-  const track = words.map((w, i) => (
-    <span key={i} className="mx-5 font-display text-[11px] font-bold uppercase tracking-[0.24em] text-cream">
-      {w}
-    </span>
-  ))
+const items = [
+  'OSIS SMA Angkasa 1',
+  'Periode 2024/2025',
+  'Ketua: [Nama Ketua]',
+  'Wakil: [Nama Wakil]',
+  'Sekretaris: [Nama Sekretaris]',
+  'Bendahara: [Nama Bendahara]',
+  '6 Bidang Kerja',
+  'Program Kerja Aktif',
+  'Galeri Dokumentasi',
+  'Berita & Pengumuman',
+  'Hubungi Kami',
+]
 
+function Marquee() {
   return (
-    <div className="surface-ink overflow-hidden" aria-hidden="true">
-      <div className="animate-marquee flex whitespace-nowrap">
-        {track}
-        {track}
+    <section className="surface-charcoal overflow-hidden" aria-label="Marquee informasi OSIS">
+      <div className="flex whitespace-nowrap animate-marquee" aria-hidden="true">
+        {items.flatMap((item, i) => [
+          <span key={`${i}-text`} className="px-6 font-grotesk text-lg font-medium uppercase tracking-[0.12em] text-cream">
+            {item}
+          </span>,
+          <span key={`${i}-sparkle`} className="flex items-center justify-center px-4 text-osis">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93l-14.14 14.14" />
+            </svg>
+          </span>,
+        ])}
       </div>
-    </div>
+    </section>
   )
 }
 
