@@ -13,8 +13,8 @@ import NotFound from './pages/NotFound'
 function App() {
   return (
     <Router>
-      <Layout>
-        <Routes>
+      <Routes>
+        <Route path="/" element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="tentang" element={<About />} />
           <Route path="struktur" element={<Structure />} />
@@ -24,8 +24,8 @@ function App() {
           <Route path="galeri" element={<Gallery />} />
           <Route path="kontak" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
-        </Routes>
-      </Layout>
+        </Route>
+      </Routes>
     </Router>
   )
 }

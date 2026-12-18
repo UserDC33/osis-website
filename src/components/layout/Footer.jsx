@@ -1,8 +1,11 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { Heart, Github } from 'lucide-react'
+import contactData from '../../data/contact.json'
 
 function Footer() {
+  const { school } = contactData
+  
   return (
     <footer className="bg-navy-900 text-white">
       <div className="container-narrow">
@@ -15,7 +18,7 @@ function Footer() {
                 <span className="text-white font-bold text-base">OSIS</span>
               </div>
               <div>
-                <div className="font-heading font-bold text-xl">OSIS SMA Angkasa 1</div>
+                <div className="font-heading font-bold text-xl">{school.name}</div>
                 <div className="text-gray-400 text-sm">Jakarta</div>
               </div>
             </div>
@@ -31,7 +34,7 @@ function Footer() {
               <li><Link to="/tentang" className="text-gray-400 hover:text-gold-500 transition-colors">Tentang Kami</Link></li>
               <li><Link to="/struktur" className="text-gray-400 hover:text-gold-500 transition-colors">Struktur Organisasi</Link></li>
               <li><Link to="/program" className="text-gray-400 hover:text-gold-500 transition-colors">Program Kerja</Link></li>
-              <li><Link to="/berita" className="text-gray-400 hover:text-gold-500 transition-colors">Berita & Informasi</Link></li>
+              <li><Link to="/berita" className="text-gray-400 hover:text-gold-500 transition-colors">Berita &amp; Informasi</Link></li>
               <li><Link to="/galeri" className="text-gray-400 hover:text-gold-500 transition-colors">Galeri</Link></li>
               <li><Link to="/kontak" className="text-gray-400 hover:text-gold-500 transition-colors">Kontak</Link></li>
             </ul>
@@ -41,11 +44,10 @@ function Footer() {
           <div>
             <h3 className="font-heading font-semibold text-lg mb-4">Informasi Sekolah</h3>
             <ul className="space-y-2 text-gray-400">
-              <li>SMA Angkasa 1 Jakarta</li>
-              <li>Jl. [Alamat Lengkap Sekolah]</li>
-              <li>Jakarta [Kode Pos]</li>
-              <li>Email: [Email Sekolah]</li>
-              <li>Telp: [Nomor Telepon Sekolah]</li>
+              <li>{school.name}</li>
+              <li>{school.address}</li>
+              <li>Email: {school.email}</li>
+              <li>Telp: {school.phone}</li>
             </ul>
           </div>
 
@@ -73,7 +75,7 @@ function Footer() {
         {/* Bottom Footer */}
         <div className="py-8 flex flex-col md:flex-row items-center justify-between">
           <div className="text-gray-400 text-sm mb-4 md:mb-0">
-            © {new Date().getFullYear()} OSIS SMA Angkasa 1 Jakarta. Hak cipta dilindungi.
+            © {new Date().getFullYear()} {school.name}. Hak cipta dilindungi.
           </div>
           <div className="flex items-center space-x-4 text-sm text-gray-400">
             <span className="flex items-center">
