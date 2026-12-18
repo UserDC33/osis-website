@@ -12,7 +12,7 @@ import NotFound from './pages/NotFound'
 
 function App() {
   return (
-    <Router>
+    <Router basename="/osis-website">
       <Layout>
         <Routes>
           <Route index element={<Home />} />

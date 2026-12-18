@@ -52,12 +52,16 @@ function Contact() {
                   </div>
                   <div>
                     <h3 className="font-semibold">Email OSIS</h3>
-                    <a
-                      href={`mailto:${contactData.osis.email}`}
-                      className="text-white/80 hover:text-gold-400 transition-colors"
-                    >
-                      {contactData.osis.email}
-                    </a>
+                    {contactData.osis.email.startsWith('[') ? (
+                      <span className="text-white/80">{contactData.osis.email}</span>
+                    ) : (
+                      <a
+                        href={`mailto:${contactData.osis.email}`}
+                        className="text-white/80 hover:text-gold-400 transition-colors"
+                      >
+                        {contactData.osis.email}
+                      </a>
+                    )}
                   </div>
                 </div>
                 <div className="flex items-start space-x-4">
@@ -77,12 +81,16 @@ function Contact() {
                   </div>
                   <div>
                     <h3 className="font-semibold">Telepon Sekolah</h3>
-                    <a
-                      href={`tel:${contactData.school.phone}`}
-                      className="text-white/80 hover:text-gold-400 transition-colors"
-                    >
-                      {contactData.school.phone}
-                    </a>
+                    {contactData.school.phone.startsWith('[') ? (
+                      <span className="text-white/80">{contactData.school.phone}</span>
+                    ) : (
+                      <a
+                        href={`tel:${contactData.school.phone}`}
+                        className="text-white/80 hover:text-gold-400 transition-colors"
+                      >
+                        {contactData.school.phone}
+                      </a>
+                    )}
                   </div>
                 </div>
                 <div className="flex items-start space-x-4">
@@ -91,14 +99,18 @@ function Contact() {
                   </div>
                   <div>
                     <h3 className="font-semibold">Website Sekolah</h3>
-                    <a
-                      href={contactData.school.website}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-white/80 hover:text-gold-400 transition-colors"
-                    >
-                      {contactData.school.website}
-                    </a>
+                    {contactData.school.website.startsWith('[') ? (
+                      <span className="text-white/80">{contactData.school.website}</span>
+                    ) : (
+                      <a
+                        href={contactData.school.website}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-white/80 hover:text-gold-400 transition-colors"
+                      >
+                        {contactData.school.website}
+                      </a>
+                    )}
                   </div>
                 </div>
               </div>
