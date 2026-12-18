@@ -38,7 +38,7 @@ function Layout() {
         Lewati ke konten utama
       </button>
       <Navbar />
-      <main id="main" tabIndex={-1} key={pathname} className="flex-1 animate-page-in outline-none">
+      <main id="main" tabIndex={-1} className="flex-1 animate-page-in outline-none">
         <Outlet />
       </main>
       <Footer />

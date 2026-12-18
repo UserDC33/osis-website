@@ -2,6 +2,7 @@ import React, { useMemo } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import news from '../data/news.json'
 import MediaFrame from '../components/ui/MediaFrame'
+import { parseArticleContent } from '../lib/articleContent'
 
 function NewsDetail() {
   const { slug } = useParams()
@@ -49,18 +50,44 @@ function NewsDetail() {
       <section className="surface-cream" aria-label="Konten berita">
         <div className="container-wide py-16 sm:py-20">
           <MediaFrame
-            plate="DTL / BERITA"
-            caption={item.category}
+            plate=""
             className="aspect-[16/9] w-full max-w-4xl mx-auto mb-10"
             data-reveal
           />
           <article className="max-w-3xl mx-auto font-sans text-lead leading-relaxed" data-reveal data-delay="1">
-            <div className="prose prose-charcoal max-w-none">
-              {item.content.split('\n\n').map((para, i) => (
-                <p key={i} className={i === 0 ? 'first-letter:float-left first-letter:font-serif first-letter:text-5xl first-letter:font-bold first-letter:text-charcoal/40 first-letter:pr-3 first-letter:pb-1' : ''}>
-                  {para}
-                </p>
-              ))}
+            <div className="article-body">
+              {parseArticleContent(item.content).map((block) => {
+                switch (block.type) {
+                  case 'lead':
+                    return (
+                      <p key={block.key} className="mb-6 text-charcoal/75 leading-relaxed">
+                        {block.content}
+                      </p>
+                    )
+                  case 'p':
+                    return (
+                      <p key={block.key} className="mb-6 text-charcoal/75 leading-relaxed">
+                        {block.content}
+                      </p>
+                    )
+                  case 'h3':
+                    return (
+                      <h3 key={block.key} className="font-display text-xl text-charcoal mt-10 mb-4 tracking-tight">
+                        {block.text}
+                      </h3>
+                    )
+                  case 'ul':
+                    return (
+                      <ul key={block.key} className="list-disc list-inside space-y-3 text-charcoal/75 leading-relaxed mb-6 pl-2">
+                        {block.items.map((item2, i) => (
+                          <li key={`${block.key}-li${i}`}>{item2}</li>
+                        ))}
+                      </ul>
+                    )
+                  default:
+                    return null
+                }
+              })}
             </div>
           </article>
         </div>

@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react'
+import { Link } from 'react-router-dom'
 import gallery from '../data/gallery.json'
 import { HorizontalRail, Lightbox, MediaFrame } from '../components/ui'
 
@@ -83,6 +84,7 @@ function Gallery() {
           </div>
 
           <HorizontalRail
+            key={active}
             className="pb-4"
             ariaLabel="Galeri dokumentasi kegiatan OSIS"
           >
@@ -133,9 +135,9 @@ function Gallery() {
             <br />
             <span className="font-serif font-medium italic text-yellow">momenmu.</span>
           </h2>
-          <a href="/kontak" className="btn-sticker btn-sticker-cream mt-8 inline-flex">
+          <Link to="/kontak" className="btn-sticker btn-sticker-cream mt-8 inline-flex">
             Kirim Dokumentasi
-          </a>
+          </Link>
         </div>
       </section>
     </>

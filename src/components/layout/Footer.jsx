@@ -35,7 +35,6 @@ const Icon = ({ d, className = 'h-5 w-5' }) => (
 )
 
 function Footer() {
-  const year = new Date().getFullYear()
   const { school, osis } = contact
 
   return (
@@ -156,7 +155,7 @@ function Footer() {
 
         <div className="mt-6 flex flex-col gap-3 border-t border-cream/15 pt-6 font-grotesk text-micro font-medium uppercase tracking-[0.16em] text-cream/40 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {year} OSIS {school.name}
+            © 2024/2025 OSIS {school.name}
           </p>
           <p className="flex items-center gap-4">
             <span>Dikelola oleh pengurus OSIS</span>

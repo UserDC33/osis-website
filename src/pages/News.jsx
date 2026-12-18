@@ -32,7 +32,6 @@ function News() {
             <div className="lg:col-span-7 min-w-0">
               <MediaFrame
                 plate="01 / BERITA UTAMA"
-                caption={`Kategori: ${featured.category}`}
                 className="aspect-[16/9] w-full"
               />
             </div>
@@ -81,7 +80,6 @@ function News() {
                 >
                   <MediaFrame
                     plate={String(i + 2).padStart(2, '0')}
-                    caption={item.category}
                     className="shrink-0 aspect-square w-24 lg:w-28"
                   />
                   <div className="flex-1 min-w-0 flex flex-col justify-between">
@@ -92,7 +90,7 @@ function News() {
                       </h3>
                     </div>
                     <p className="font-grotesk text-micro uppercase tracking-[0.18em] text-charcoal/45">
-                      {new Date('2025-01-15').toLocaleDateString('id-ID', {
+                      {new Date(item.date).toLocaleDateString('id-ID', {
                         day: 'numeric',
                         month: 'long',
                         year: 'numeric',
@@ -114,9 +112,9 @@ function News() {
             <br />
             <span className="font-serif font-medium italic text-yellow">kami.</span>
           </h2>
-          <a href="/kontak" className="btn-sticker btn-sticker-cream mt-8 inline-flex">
+          <Link to="/kontak" className="btn-sticker btn-sticker-cream mt-8 inline-flex">
             Kirim Pesan
-          </a>
+          </Link>
         </div>
       </section>
     </>

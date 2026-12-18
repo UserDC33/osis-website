@@ -58,7 +58,8 @@ function Navbar() {
     event.preventDefault()
     window.scrollTo({ top: 0, behavior: 'smooth' })
     if (window.location.hash !== `#${to}`) {
-      window.history.replaceState(null, '', `#${to}`)
+      // Preserve history.state (React Router stores usr key there)
+      window.history.replaceState({ ...window.history.state }, '', `#${to}`)
     }
     navigate(to)
   }

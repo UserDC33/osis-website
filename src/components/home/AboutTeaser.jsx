@@ -11,7 +11,7 @@ function AboutTeaser() {
           <div className="lg:col-span-5 relative" data-reveal>
             <MediaFrame
               plate="02 / TENTANG"
-              caption="Foto: Upacara Pembukaan Periode 2024"
+              caption="Foto: Upacara Pembukaan Periode 2024/2025"
               className="aspect-[3/4] w-full"
             />
             <p className="mt-3 font-grotesk text-micro uppercase tracking-[0.18em] text-charcoal/40">

@@ -5,6 +5,14 @@ import MediaFrame from '../ui/MediaFrame'
 
 const CORE = ['ketua', 'wakil', 'sekretaris', 'bendahara']
 
+// Show role only if name is placeholder
+const displayName = (name, role) => {
+  const placeholder = name && /^\[.*\]$/.test(name.trim())
+  return placeholder ? role : name
+}
+
+const isPlaceholder = (name) => name && /^\[.*\]$/.test(name.trim())
+
 function StructureTeaser() {
   return (
     <section className="surface-cream" aria-labelledby="structure-teaser-title">
@@ -29,6 +37,7 @@ function StructureTeaser() {
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {CORE.map((key, i) => {
             const o = officers[key]
+            const placeholder = isPlaceholder(o.name)
             return (
               <article
                 key={key}
@@ -39,17 +48,24 @@ function StructureTeaser() {
                 <div className="relative aspect-[3/4]">
                   <MediaFrame
                     src={o.photo}
-                    alt={o.name}
+                    alt={placeholder ? o.position : o.name}
                     plate={String(i + 1).padStart(2, '0')}
-                    caption={o.position}
+                    caption={isPlaceholder(o.name) ? "" : o.position}
                     className="h-full w-full"
                   />
                 </div>
                 <div className="mt-4 text-center">
                   <p className="font-display text-card font-bold leading-tight text-charcoal">
-                    {o.name}
+                    {displayName(o.name, o.position)}
                   </p>
-                  <p className="mt-1 font-sans text-sm text-charcoal/55">{o.position}</p>
+                  {!placeholder && (
+                    <p className="mt-1 font-sans text-sm text-charcoal/55">{o.position}</p>
+                  )}
+                  {placeholder && (
+                    <p className="mt-1 font-sans text-sm italic text-charcoal/45">
+                      Nama belum dipublikasikan
+                    </p>
+                  )}
                   <p className="mt-2 font-grotesk text-micro uppercase tracking-[0.18em] text-charcoal/40">
                     Periode {o.period}
                   </p>

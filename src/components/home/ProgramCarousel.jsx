@@ -29,7 +29,7 @@ function ProgramCarousel() {
         <HorizontalRail
           hint="Gunakan scroll mouse / geser untuk mengeksplor"
           ariaLabel="Program kerja OSIS"
-          trackClassName="pb-4"
+          className="pb-10"
         >
           {items.map((prog, i) => (
             <article
@@ -64,7 +64,7 @@ function ProgramCarousel() {
                   </div>
                 ) : null}
                 <Link
-                  to={`/program/${prog.id}`}
+                  to="/program"
                   className="link-line mt-5"
                   data-reveal
                   data-delay="3"

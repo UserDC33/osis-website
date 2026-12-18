@@ -32,10 +32,23 @@
   }
 
   html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 84px;
+    scroll-padding-top: 76px;
     -webkit-text-size-adjust: 100%;
     background: var(--sky);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 
   #main {
@@ -44,7 +57,7 @@
 
   body {
     @apply bg-sky font-sans text-charcoal antialiased;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   ::selection {
@@ -407,8 +420,6 @@
   /* Nav shell */
   .nav-shell {
     background: rgba(201, 238, 240, 0.94);
-    -webkit-backdrop-filter: saturate(1.4) blur(10px);
-    backdrop-filter: saturate(1.4) blur(10px);
     border-bottom: 1px solid var(--hair);
   }
   .dark .nav-shell {
@@ -480,26 +491,41 @@
     display: none;
   }
 
+  /* Horizontal rail snap (proximity = smoother, no mandatory fight) */
+  .rail-snap {
+    scroll-snap-type: x proximity;
+  }
+  .rail-snap > * {
+    scroll-snap-align: start;
+  }
+
+  .animate-marquee {
+    will-change: transform;
+  }
+
   /* Scroll reveal */
   [data-reveal] {
     opacity: 0;
     transform: translateY(20px);
-    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
   }
   [data-reveal].is-visible {
     opacity: 1;
     transform: none;
+    /* Removed will-change to prevent layer explosion and jank
+       - transform/opacity transitions are already GPU-accelerated
+       - will-change kept on all elements causes memory bloat */
   }
-  [data-reveal][data-delay='1'] { transition-delay: 0.08s; }
-  [data-reveal][data-delay='2'] { transition-delay: 0.16s; }
-  [data-reveal][data-delay='3'] { transition-delay: 0.24s; }
-  [data-reveal][data-delay='4'] { transition-delay: 0.32s; }
-  [data-reveal][data-delay='5'] { transition-delay: 0.4s; }
-  [data-reveal][data-delay='6'] { transition-delay: 0.48s; }
+  [data-reveal][data-delay='1'] { transition-delay: 0.06s; }
+  [data-reveal][data-delay='2'] { transition-delay: 0.12s; }
+  [data-reveal][data-delay='3'] { transition-delay: 0.18s; }
+  [data-reveal][data-delay='4'] { transition-delay: 0.24s; }
+  [data-reveal][data-delay='5'] { transition-delay: 0.3s; }
+  [data-reveal][data-delay='6'] { transition-delay: 0.36s; }
 
   /* Page enter animation */
   .animate-page-in {
-    animation: pageIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: pageIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
   /* Float animation for hero decorative elements */
@@ -511,47 +537,6 @@
   }
   .animate-float-fast {
     animation: float 5s ease-in-out infinite;
-  }
-
-  /* Reduced motion */
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-    [data-reveal] {
-      opacity: 1 !important;
-      transform: none !important;
-      transition: none !important;
-    }
-    .animate-marquee,
-    .animate-float,
-    .animate-float-slow,
-    .animate-float-fast,
-    .animate-page-in,
-    .animate-slide-up {
-      animation: none !important;
-    }
-    .btn-sticker {
-      transition: none;
-    }
-    .btn-sticker:hover {
-      transform: none;
-      box-shadow: 4px 4px 0 0 var(--charcoal);
-    }
-    .card-sticker {
-      transition: none;
-    }
-    .card-sticker:hover {
-      transform: none;
-      box-shadow: 4px 4px 0 0 var(--charcoal);
-    }
-    .nav-link[data-active='true']::after {
-      animation: none;
-    }
-    .link-line::after {
-      transition: none;
-      transform: scaleX(1);
-    }
   }
 
   /* Background patterns */
@@ -569,5 +554,31 @@
   }
   .bg-hatch {
     background-image: repeating-linear-gradient(135deg, var(--hair) 0 1px, transparent 1px 11px);
+  }
+
+  /* Article body typography (replaces prose plugin) */
+  .article-body {
+    @apply font-sans text-lead leading-relaxed;
+  }
+  .article-body > * + * {
+    @apply mt-6;
+  }
+  .article-body p {
+    @apply text-charcoal/80;
+  }
+  .article-body h3 {
+    @apply font-display text-xl font-bold leading-tight text-charcoal;
+  }
+  .article-body ul {
+    @apply list-disc list-inside space-y-2 pl-4;
+  }
+  .article-body li {
+    @apply text-charcoal/75;
+  }
+  .article-body p:first-child::first-letter {
+    @apply float-left font-serif text-5xl font-bold text-charcoal/40 pr-3 pb-1;
+  }
+  .article-body strong {
+    @apply font-bold text-charcoal;
   }
 }

@@ -1,12 +1,13 @@
-import { useEffect } from 'react'
+import { useLayoutEffect } from 'react'
 
 /**
  * Adds `.is-visible` to every `[data-reveal]` element when it scrolls into view.
  * Re-runs on route change so freshly mounted pages animate too.
  * Respects prefers-reduced-motion.
+ * Uses useLayoutEffect to apply before paint (no flash).
  */
 export default function useReveal(key) {
-  useEffect(() => {
+  useLayoutEffect(() => {
     const nodes = document.querySelectorAll('[data-reveal]:not(.is-visible)')
     if (!nodes.length) return
 

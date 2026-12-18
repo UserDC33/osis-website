@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react'
+import { Link } from 'react-router-dom'
 import programs from '../data/programs.json'
 import MediaFrame from '../components/ui/MediaFrame'
 
@@ -94,12 +95,12 @@ function Programs() {
                   ) : null}
                 </div>
                 <div className="p-5 sm:p-6 border-t border-charcoal/10 bg-sky/50">
-                  <a
-                    href={`/program/${prog.id}`}
+                  <Link
+                    to="/program"
                     className="link-line w-full justify-center"
                   >
                     Selengkapnya
-                  </a>
+                  </Link>
                 </div>
               </article>
             ))}
@@ -120,9 +121,9 @@ function Programs() {
             <br />
             <span className="font-serif font-medium italic text-yellow">program baru?</span>
           </h2>
-          <a href="/kontak" className="btn-sticker btn-sticker-cream mt-8 inline-flex">
+          <Link to="/kontak" className="btn-sticker btn-sticker-cream mt-8 inline-flex">
             Kirim Usulan
-          </a>
+          </Link>
         </div>
       </section>
     </>

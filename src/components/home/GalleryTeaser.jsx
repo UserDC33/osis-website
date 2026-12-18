@@ -35,10 +35,9 @@ function GalleryTeaser() {
         </div>
 
         <HorizontalRail
-          tone="dark"
           hint="Gunakan scroll mouse / geser untuk mengeksplor"
           ariaLabel="Galeri dokumentasi OSIS"
-          trackClassName="pb-4"
+          className="pb-4"
         >
           {items.map((img, i) => (
             <figure

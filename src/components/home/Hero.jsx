@@ -64,8 +64,8 @@ function Hero() {
 
           <div className="lg:col-span-5 relative" data-reveal data-delay="1">
             <MediaFrame
-              plate="01 / HERO"
-              caption="Foto: Dokumentasi OSIS · Periodik 2024"
+              plate=""
+              caption="Foto: (placeholder) · Periode 2024/2025"
               className="aspect-[4/5] w-full"
             />
             <p className="mt-3 font-grotesk text-micro uppercase tracking-[0.18em] text-charcoal/40 text-right">

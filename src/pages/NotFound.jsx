@@ -16,7 +16,7 @@ function NotFound() {
         <p className="mt-5 font-sans text-lead text-charcoal/55 max-w-[420px] mx-auto">
           Maaf, halaman yang Anda cari tidak ada atau sudah dipindahkan.
         </p>
-        <Link to="/" className="btn-sticker btn-sticker-charlcoal mt-8 inline-flex">
+        <Link to="/" className="btn-sticker btn-sticker-charcoal mt-8 inline-flex">
           Kembali ke Beranda
         </Link>
       </div>

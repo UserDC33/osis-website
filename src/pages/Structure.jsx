@@ -1,8 +1,17 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 import officers from '../data/officers.json'
 import MediaFrame from '../components/ui/MediaFrame'
 
 const CORE = ['ketua', 'wakil', 'sekretaris', 'bendahara']
+
+// Show role only if name is placeholder
+const displayName = (name, role) => {
+  const placeholder = name && /^\[.*\]$/.test(name.trim())
+  return placeholder ? role : name
+}
+
+const isPlaceholder = (name) => name && /^\[.*\]$/.test(name.trim())
 
 function Structure() {
   return (
@@ -38,6 +47,7 @@ function Structure() {
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {CORE.map((key, i) => {
               const o = officers[key]
+              const placeholder = isPlaceholder(o.name)
               return (
                 <article
                   key={key}
@@ -48,17 +58,24 @@ function Structure() {
                   <div className="relative aspect-[3/4]">
                     <MediaFrame
                       src={o.photo}
-                      alt={o.name}
+                      alt={placeholder ? o.position : o.name}
                       plate={String(i + 1).padStart(2, '0')}
-                      caption={o.position}
+                      caption={isPlaceholder(o.name) ? "" : o.position}
                       className="h-full w-full"
                     />
                   </div>
                   <div className="mt-4 text-center">
                     <p className="font-display text-card font-bold leading-tight text-charcoal">
-                      {o.name}
+                      {displayName(o.name, o.position)}
                     </p>
-                    <p className="mt-1 font-sans text-sm text-charcoal/55">{o.position}</p>
+                    {!placeholder && (
+                      <p className="mt-1 font-sans text-sm text-charcoal/55">{o.position}</p>
+                    )}
+                    {placeholder && (
+                      <p className="mt-1 font-sans text-sm italic text-charcoal/45">
+                        Nama belum dipublikasikan
+                      </p>
+                    )}
                     <p className="mt-2 font-grotesk text-micro uppercase tracking-[0.18em] text-charcoal/40">
                       Periode {o.period}
                     </p>
@@ -96,7 +113,7 @@ function Structure() {
                   <div className="relative aspect-[3/4]">
                     <MediaFrame
                       src={bid.koordinator.photo}
-                      alt={bid.koordinator.name}
+                      alt={isPlaceholder(bid.koordinator.name) ? 'Koordinator' : bid.koordinator.name}
                       plate="KD"
                       caption="Koordinator"
                       className="h-full w-full"
@@ -104,9 +121,16 @@ function Structure() {
                   </div>
                   <div className="mt-4 text-center">
                     <p className="font-display text-card font-bold leading-tight text-charcoal">
-                      {bid.koordinator.name}
+                      {displayName(bid.koordinator.name, bid.koordinator.position)}
                     </p>
-                    <p className="mt-1 font-sans text-sm text-charcoal/55">Koordinator</p>
+                    {!isPlaceholder(bid.koordinator.name) && (
+                      <p className="mt-1 font-sans text-sm text-charcoal/55">Koordinator</p>
+                    )}
+                    {isPlaceholder(bid.koordinator.name) && (
+                      <p className="mt-1 font-sans text-sm italic text-charcoal/45">
+                        Nama belum dipublikasikan
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -121,7 +145,14 @@ function Structure() {
                         className="flex items-center gap-4 py-2 border-b border-charcoal/10 last:border-b-0"
                       >
                         <span className="plate text-charcoal/30">{String(ai + 1).padStart(2, '0')}</span>
-                        <span className="text-charcoal/65">{a.name}</span>
+                        <span className="text-charcoal/65">
+                          {displayName(a.name, `Anggota ${String(ai + 1).padStart(2, '0')}`)}
+                        </span>
+                        {isPlaceholder(a.name) && (
+                          <span className="ml-auto font-sans text-xs italic text-charcoal/35">
+                            Nama belum dipublikasikan
+                          </span>
+                        )}
                       </li>
                     ))}
                   </ul>
@@ -148,9 +179,9 @@ function Structure() {
             <br />
             <span className="font-serif font-medium italic text-yellow">pengurus.</span>
           </h2>
-          <a href="/kontak" className="btn-sticker btn-sticker-cream mt-8 inline-flex">
+          <Link to="/kontak" className="btn-sticker btn-sticker-cream mt-8 inline-flex">
             Kirim Pesan
-          </a>
+          </Link>
         </div>
       </section>
     </>

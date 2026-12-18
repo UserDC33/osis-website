@@ -31,13 +31,12 @@ function NewsTeaser() {
           <article className="lg:col-span-7" data-reveal>
             <MediaFrame
               plate="03 / BERITA"
-              caption={`Kategori: ${featured.category}`}
               className="aspect-[16/9] w-full"
             />
             <div className="mt-5 flex flex-wrap items-baseline gap-x-4 gap-y-2">
               <span className="sticker sticker-osis">{featured.category}</span>
               <time className="font-grotesk text-micro uppercase tracking-[0.18em] text-charcoal/45">
-                {new Date(featured.content ? '2025-01-15' : featured.slug).toLocaleDateString('id-ID', {
+                {new Date(featured.date).toLocaleDateString('id-ID', {
                   day: 'numeric',
                   month: 'long',
                   year: 'numeric',
@@ -63,7 +62,6 @@ function NewsTeaser() {
               >
                 <MediaFrame
                   plate={String(i + 2).padStart(2, '0')}
-                  caption={item.category}
                   className="shrink-0 aspect-square w-28 lg:w-32"
                 />
                 <div className="flex-1 min-w-0 flex flex-col justify-between">
@@ -74,7 +72,7 @@ function NewsTeaser() {
                     </h4>
                   </div>
                   <p className="font-grotesk text-micro uppercase tracking-[0.18em] text-charcoal/45">
-                    {new Date('2025-01-15').toLocaleDateString('id-ID', {
+                    {new Date(item.date).toLocaleDateString('id-ID', {
                       day: 'numeric',
                       month: 'short',
                     })}

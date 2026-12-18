@@ -27,7 +27,7 @@ function About() {
             <div className="lg:col-span-5" data-reveal data-delay="1">
               <MediaFrame
                 plate="01 / TENTANG"
-                caption="Foto: Dokumentasi OSIS · Periodik 2024"
+                caption="Foto: Dokumentasi OSIS · Periode 2024/2025"
                 className="aspect-[4/5] w-full"
               />
               <p className="mt-3 font-grotesk text-micro uppercase tracking-[0.18em] text-charcoal/40">
