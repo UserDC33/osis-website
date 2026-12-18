@@ -1,0 +1,16 @@
+{
+  "school": {
+    "name": "SMA Angkasa 1 Jakarta",
+    "address": "Jl. [Alamat Lengkap Sekolah], Jakarta [Kode Pos]",
+    "phone": "[Nomor Telepon Sekolah]",
+    "email": "[Email Sekolah]",
+    "website": "https://sma-angkasa1.sch.id"
+  },
+  "osis": {
+    "email": "osis@angkasa1.sch.id",
+    "instagram": "@osis.angkasa1",
+    "facebook": "OSIS SMA Angkasa 1 Jakarta",
+    "twitter": "@osis_angkasa1"
+  },
+  "mapsEmbed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126915.68109258889!2d106.68942984999998!3d-6.22938635!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwMTMnNDUuOCJTIDEwNsKwNDEnMjEuOCJF!5e0!3m2!1sid!2sid!4v1234567890123"
+}

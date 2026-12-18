@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "title": "Kelas Inspirasi: Talkshow Alumni Berprestasi",
+    "category": "Akademik",
+    "description": "Mengundang alumni SMA Angkasa 1 Jakarta yang telah berprestasi di berbagai bidang untuk berbagi pengalaman dan motivasi kepada siswa.",
+    "status": "Rencana",
+    "period": "2024/2025",
+    "images": [],
+    "tags": ["Inspirasi", "Motivasi", "Karier"]
+  },
+  {
+    "id": 2,
+    "title": "Festival Seni dan Budaya Angkasa",
+    "category": "Kesenian",
+    "description": "Pameran dan pertunjukan seni siswa dalam rangka memperingati Hari Pendidikan Nasional.",
+    "status": "Berlangsung",
+    "period": "2024/2025",
+    "images": ["/gallery/festival-seni-1.webp", "/gallery/festival-seni-2.webp"],
+    "tags": ["Seni", "Budaya", "Pertunjukan"]
+  },
+  {
+    "id": 3,
+    "title": "Turnamen Olahraga Antar Kelas",
+    "category": "Olahraga",
+    "description": "Kompetisi olahraga antar kelas dalam cabang futsal, basket, dan bulutangkis untuk meningkatkan solidaritas dan kesehatan siswa.",
+    "status": "Berlangsung",
+    "period": "2024/2025",
+    "images": ["/gallery/turnamen-olahraga-1.webp"],
+    "tags": ["Olahraga", "Kompetisi", "Solidaritas"]
+  },
+  {
+    "id": 4,
+    "title": "Bakti Sosial ke Panti Asuhan",
+    "category": "Sosial",
+    "description": "Kunjungan dan pemberian bantuan ke panti asuhan terdekat sebagai bentuk kepedulian sosial.",
+    "status": "Selesai",
+    "period": "2024/2025",
+    "images": ["/gallery/bakti-sosial-1.webp", "/gallery/bakti-sosial-2.webp"],
+    "tags": ["Sosial", "Kepedulian", "Donasi"]
+  },
+  {
+    "id": 5,
+    "title": "Pesantren Kilat Ramadhan",
+    "category": "Keagamaan",
+    "description": "Kegiatan keagamaan selama bulan Ramadhan untuk memperdalam pemahaman agama dan meningkatkan ibadah.",
+    "status": "Rencana",
+    "period": "2024/2025",
+    "images": [],
+    "tags": ["Keagamaan", "Ramadhan", "Spiritualitas"]
+  },
+  {
+    "id": 6,
+    "title": "Workshop Literasi Digital",
+    "category": "Akademik",
+    "description": "Pelatihan tentang penggunaan teknologi secara bijak dan kreatif, termasuk konten positif di media sosial.",
+    "status": "Berlangsung",
+    "period": "2024/2025",
+    "images": ["/gallery/workshop-digital-1.webp"],
+    "tags": ["Teknologi", "Literasi", "Kreatif"]
+  },
+  {
+    "id": 7,
+    "title": "Peringatan Hari Lingkungan Hidup",
+    "category": "Sosial",
+    "description": "Gerakan peduli lingkungan dengan kegiatan bersih-bersih sekolah dan kampanye daur ulang.",
+    "status": "Selesai",
+    "period": "2024/2025",
+    "images": ["/gallery/lingkungan-1.webp"],
+    "tags": ["Lingkungan", "Hijau", "Bersih"]
+  },
+  {
+    "id": 8,
+    "title": "Pentas Seni dan Musik",
+    "category": "Kesenian",
+    "description": "Pertunjukan seni dan musik oleh siswa sebagai ajang ekspresi bakat dan apresiasi.",
+    "status": "Rencana",
+    "period": "2024/2025",
+    "images": [],
+    "tags": ["Musik", "Pentas", "Bakat"]
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "schoolName": "SMA Angkasa 1 Jakarta",
+  "organizationName": "OSIS SMA Angkasa 1 Jakarta",
+  "shortName": "OSIS Angkasa 1",
+  "tagline": "Berbakti, Berprestasi, Berkarakter",
+  "logo": "/logo.svg",
+  "favicon": "/favicon.ico",
+  "colors": {
+    "primary": "#0f172a",
+    "accent": "#f59e0b",
+    "secondary": "#0ea5e9"
+  },
+  "about": {
+    "history": "OSIS SMA Angkasa 1 Jakarta didirikan sebagai wadah pengembangan potensi siswa melalui kegiatan intra dan ekstrakurikuler.",
+    "vision": "Menjadi organisasi siswa yang unggul dalam prestasi, karakter, dan kontribusi positif bagi sekolah serta masyarakat.",
+    "mission": [
+      "Mengembangkan potensi siswa melalui kegiatan akademik dan non-akademik",
+      "Membangun karakter siswa yang berintegritas, disiplin, dan bertanggung jawab",
+      "Memfasilitasi aspirasi dan kreativitas siswa dalam berbagai bidang",
+      "Menjalin hubungan yang harmonis antar siswa, guru, dan sekolah"
+    ],
+    "goals": [
+      "Meningkatkan prestasi akademik dan non-akademik siswa",
+      "Mengembangkan soft skills dan leadership siswa",
+      "Menciptakan lingkungan sekolah yang kondusif dan inspiratif",
+      "Memperkuat identitas dan kebanggaan sebagai siswa SMA Angkasa 1 Jakarta"
+    ],
+    "values": ["Integritas", "Disiplin", "Kreativitas", "Kolaborasi", "Kepedulian", "Inovasi"]
+  }
+}
