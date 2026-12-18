@@ -1,8 +1,10 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { Heart, Github } from 'lucide-react'
+import contactData from '../../data/contact.json'
 
 function Footer() {
+  const { school } = contactData
   return (
     <footer className="bg-navy-900 text-white">
       <div className="container-narrow">
@@ -41,11 +43,10 @@ function Footer() {
           <div>
             <h3 className="font-heading font-semibold text-lg mb-4">Informasi Sekolah</h3>
             <ul className="space-y-2 text-gray-400">
-              <li>SMA Angkasa 1 Jakarta</li>
-              <li>Jl. [Alamat Lengkap Sekolah]</li>
-              <li>Jakarta [Kode Pos]</li>
-              <li>Email: [Email Sekolah]</li>
-              <li>Telp: [Nomor Telepon Sekolah]</li>
+              <li>{school.name}</li>
+              <li>{school.address}</li>
+              <li>Email: {school.email}</li>
+              <li>Telp: {school.phone}</li>
             </ul>
           </div>
 
