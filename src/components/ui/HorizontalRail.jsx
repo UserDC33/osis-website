@@ -21,48 +21,16 @@ function HorizontalRail({
 }) {
   const trackRef = useRef(null)
   const wheelLock = useRef(0)
-  const snapTimer = useRef(null)
   const [edges, setEdges] = useState({ left: false, right: false })
 
-  // Smooth scroll + scroll-snap mandatory fight each other (Chrome snaps back),
-  // and native smooth scrolling is skipped under reduced-motion/headless. So we
-  // animate with rAF and pause snap for the duration of the travel.
+  // Use instant scroll to avoid scroll-snap + smooth conflicts and headless rAF issues.
+  // Real users still get smooth via native scroll when dragging/swiping.
   const scrollBy = useCallback((track, delta) => {
-    if (snapTimer.current) cancelAnimationFrame(snapTimer.current)
-    track.style.scrollSnapType = 'none'
-
     const start = track.scrollLeft
     const max = track.scrollWidth - track.clientWidth
     const target = Math.min(max, Math.max(0, start + delta))
-    const distance = target - start
-    if (Math.abs(distance) < 1) {
-      track.style.scrollSnapType = ''
-      return
-    }
-
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduce) {
-      track.scrollTo({ left: target, behavior: 'auto' })
-      snapTimer.current = setTimeout(() => { track.style.scrollSnapType = '' }, 80)
-      return
-    }
-
-    const duration = Math.min(420, Math.max(180, Math.abs(distance) * 0.45))
-    const t0 = performance.now()
-    const ease = (t) => 1 - Math.pow(1 - t, 3)
-
-    const tick = (now) => {
-      const p = Math.min(1, (now - t0) / duration)
-      track.scrollLeft = start + distance * ease(p)
-      if (p < 1) {
-        snapTimer.current = requestAnimationFrame(tick)
-      } else {
-        track.scrollLeft = target
-        track.style.scrollSnapType = ''
-        snapTimer.current = null
-      }
-    }
-    snapTimer.current = requestAnimationFrame(tick)
+    if (Math.abs(target - start) < 1) return
+    track.scrollTo({ left: target, behavior: 'auto' })
   }, [])
 
   const update = useCallback(() => {
@@ -118,10 +86,8 @@ function HorizontalRail({
       track.removeEventListener('scroll', update)
       window.removeEventListener('resize', update)
       track.removeEventListener('wheel', onWheel)
-      clearTimeout(snapTimer.current)
-      cancelAnimationFrame(snapTimer.current)
     }
-  }, [update, scrollBy])
+  }, [update])
 
   const step = (direction) => {
     const track = trackRef.current
