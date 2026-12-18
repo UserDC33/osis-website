@@ -26,17 +26,17 @@ function News() {
         </div>
       </section>
 
-      <section className="surface-cream" aria-labelledby="news-featured-title">
+      <section className="surface-cream overflow-hidden" aria-labelledby="news-featured-title">
         <div className="container-wide py-16 sm:py-20">
           <article className="grid gap-8 lg:grid-cols-12" data-reveal>
-            <div className="lg:col-span-7">
+            <div className="lg:col-span-7 min-w-0">
               <MediaFrame
                 plate="01 / BERITA UTAMA"
                 caption={`Kategori: ${featured.category}`}
                 className="aspect-[16/9] w-full"
               />
             </div>
-            <div className="lg:col-span-5 flex flex-col justify-between">
+            <div className="lg:col-span-5 flex flex-col justify-between min-w-0">
               <div>
                 <span className="sticker sticker-osis">{featured.category}</span>
                 <Link to={`/berita/${featured.slug}`}>
