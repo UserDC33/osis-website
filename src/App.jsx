@@ -12,9 +12,9 @@ import NotFound from './pages/NotFound'
 
 function App() {
   return (
-    <Router>
-      <Routes>
-        <Route path="/" element={<Layout />}>
+    <Router basename="/osis-website">
+      <Layout>
+        <Routes>
           <Route index element={<Home />} />
           <Route path="tentang" element={<About />} />
           <Route path="struktur" element={<Structure />} />
@@ -24,8 +24,8 @@ function App() {
           <Route path="galeri" element={<Gallery />} />
           <Route path="kontak" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
-        </Route>
-      </Routes>
+        </Routes>
+      </Layout>
     </Router>
   )
 }
