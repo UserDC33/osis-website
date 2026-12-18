@@ -15,14 +15,14 @@ function App() {
     <Router>
       <Layout>
         <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/tentang" element={<About />} />
-          <Route path="/struktur" element={<Structure />} />
-          <Route path="/program" element={<Programs />} />
-          <Route path="/berita" element={<News />} />
-          <Route path="/berita/:slug" element={<NewsDetail />} />
-          <Route path="/galeri" element={<Gallery />} />
-          <Route path="/kontak" element={<Contact />} />
+          <Route index element={<Home />} />
+          <Route path="tentang" element={<About />} />
+          <Route path="struktur" element={<Structure />} />
+          <Route path="program" element={<Programs />} />
+          <Route path="berita" element={<News />} />
+          <Route path="berita/:slug" element={<NewsDetail />} />
+          <Route path="galeri" element={<Gallery />} />
+          <Route path="kontak" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Layout>
