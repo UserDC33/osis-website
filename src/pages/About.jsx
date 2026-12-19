@@ -14,7 +14,7 @@ function About() {
               <p className="eyebrow">TENTANG OSIS</p>
               <h1
                 id="about-title"
-                className="mt-4 font-display text-hero font-bold uppercase leading-[0.92] text-charcoal"
+                className="mt-4 font-display text-[clamp(2.75rem,7.5vw,7rem)] font-bold uppercase leading-[0.92] text-charcoal"
               >
                 Lebih dari sekadar
                 <br />
