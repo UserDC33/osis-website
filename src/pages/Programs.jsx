@@ -15,7 +15,7 @@ function Programs() {
   return (
     <>
       <section className="surface-sky" aria-labelledby="programs-title">
-        <div className="container-wide py-16 sm:py-20">
+        <div className="container-wide py-12 sm:py-16">
           <p className="eyebrow">PROGRAM KERJA</p>
           <h1
             id="programs-title"

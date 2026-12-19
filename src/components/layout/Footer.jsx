@@ -2,6 +2,7 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import contact from '../../data/contact.json'
 import profile from '../../data/profile.json'
+import { Instagram, Youtube, Music } from 'lucide-react'
 
 const NAV = [
   { label: 'Tentang', to: '/tentang' },
@@ -44,8 +45,13 @@ function Footer() {
       <div className="container-wide relative pb-10 pt-16 sm:pt-20">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <p className="eyebrow">Sekretariat OSIS</p>
-            <h2 className="mt-5 font-display text-hero-sm font-bold text-cream">
+            <img
+              src="/osis-website/logo.svg"
+              alt={`Logo OSIS ${school.name}`}
+              className="h-12 w-auto"
+            />
+            <p className="eyebrow mt-5">Sekretariat OSIS</p>
+            <h2 className="mt-3 font-display text-hero-sm font-bold text-cream">
               Satu sekolah,
               <br />
               satu <span className="font-serif font-medium italic text-osis">gerakan.</span>
@@ -55,7 +61,35 @@ function Footer() {
               seluruh siswa.
             </p>
 
-            <span className="sticker sticker-osis mt-7">Terbuka untuk semua siswa</span>
+            <div className="mt-6 flex items-center gap-4">
+              <a
+                href={`https://instagram.com/${osis.instagram.replace('@', '')}`}
+                target="_blank"
+                rel="noreferrer"
+                className="text-cream/60 transition-colors hover:text-osis"
+                aria-label="Instagram OSIS"
+              >
+                <Instagram className="h-5 w-5" />
+              </a>
+              <a
+                href="#"
+                target="_blank"
+                rel="noreferrer"
+                className="text-cream/60 transition-colors hover:text-osis"
+                aria-label="TikTok OSIS"
+              >
+                <Music className="h-5 w-5" />
+              </a>
+              <a
+                href="#"
+                target="_blank"
+                rel="noreferrer"
+                className="text-cream/60 transition-colors hover:text-osis"
+                aria-label="YouTube OSIS"
+              >
+                <Youtube className="h-5 w-5" />
+              </a>
+            </div>
           </div>
 
           <div className="lg:col-span-3">

@@ -5,6 +5,7 @@ import AboutTeaser from '../components/home/AboutTeaser'
 import ProgramCarousel from '../components/home/ProgramCarousel'
 import NewsTeaser from '../components/home/NewsTeaser'
 import GalleryTeaser from '../components/home/GalleryTeaser'
+import PhotoStrip from '../components/home/PhotoStrip'
 import StructureTeaser from '../components/home/StructureTeaser'
 import ContactCta from '../components/home/ContactCta'
 
@@ -18,6 +19,7 @@ function Home() {
       <NewsTeaser />
       <GalleryTeaser />
       <StructureTeaser />
+      <PhotoStrip />
       <ContactCta />
     </>
   )

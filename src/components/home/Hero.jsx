@@ -32,10 +32,17 @@ function Hero() {
                 id="hero-title"
                 className="mt-5 font-display text-hero font-bold uppercase leading-[0.92] text-charcoal"
               >
-                BUAT HIDUP SEKOLAH
+                MAKE YOUR
                 <br />
-                <span className="font-serif font-medium italic text-osis">BERARTI</span>
+                SCHOOL LIFE
+                <br />
+                <span className="font-serif font-medium italic text-osis">MATTER.</span>
               </h1>
+              <div className="mt-4 flex flex-wrap items-center gap-3" aria-hidden="true">
+                <span className="sticker sticker-osis">★</span>
+                <span className="sticker sticker-pink">★</span>
+                <span className="sticker sticker-yellow">★</span>
+              </div>
             </div>
 
             <div className="mt-8">
