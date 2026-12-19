@@ -10,7 +10,7 @@ function About() {
       <section className="surface-sky" aria-labelledby="about-title">
         <div className="container-wide py-16 sm:py-20">
           <div className="grid gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-7" data-reveal>
+            <div className="lg:col-span-7 lg:pr-8" data-reveal>
               <p className="eyebrow">TENTANG OSIS</p>
               <h1
                 id="about-title"
@@ -72,15 +72,15 @@ function About() {
               </div>
               <div className="mt-10 grid gap-4 border-t border-charcoal/10 pt-6 sm:grid-cols-3" data-reveal data-delay="1">
                 <dl className="space-y-1">
-                  <dt className="font-grotesk text-micro uppercase tracking-[0.18em] text-charcoal/45">Periode</dt>
+                  <dt className="font-grotesk text-micro uppercase tracking-[0.18em] text-charcoal/45 mb-2">Periode</dt>
                   <dd className="font-display text-card font-bold text-charcoal">2024/2025</dd>
                 </dl>
                 <dl className="space-y-1">
-                  <dt className="font-grotesk text-micro uppercase tracking-[0.18em] text-charcoal/45">Bidang</dt>
+                  <dt className="font-grotesk text-micro uppercase tracking-[0.18em] text-charcoal/45 mb-2">Bidang</dt>
                   <dd className="font-display text-card font-bold text-charcoal">{officers.bidang.length}</dd>
                 </dl>
                 <dl className="space-y-1">
-                  <dt className="font-grotesk text-micro uppercase tracking-[0.18em] text-charcoal/45">Nilai Inti</dt>
+                  <dt className="font-grotesk text-micro uppercase tracking-[0.18em] text-charcoal/45 mb-2">Nilai Inti</dt>
                   <dd className="font-display text-card font-bold text-charcoal">{profile.about.values.length}</dd>
                 </dl>
               </div>
