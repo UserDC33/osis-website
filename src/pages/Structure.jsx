@@ -144,8 +144,15 @@ function Structure() {
                         key={ai}
                         className="flex items-center gap-4 py-2 border-b border-charcoal/10 last:border-b-0"
                       >
-                        <span className="plate text-charcoal/30">{String(ai + 1).padStart(2, '0')}</span>
-                        <span className="text-charcoal/65">
+                        <div className="relative aspect-square w-12 h-12 flex-shrink-0" data-reveal>
+                          <MediaFrame
+                            src={a.photo}
+                            alt={isPlaceholder(a.name) ? 'Anggota' : a.name}
+                            plate={String(ai + 1).padStart(2, '0')}
+                            className="h-full w-full"
+                          />
+                        </div>
+                        <span className="text-charcoal/65 min-w-0">
                           {displayName(a.name, `Anggota ${String(ai + 1).padStart(2, '0')}`)}
                         </span>
                         {isPlaceholder(a.name) && (

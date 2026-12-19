@@ -1,28 +1,28 @@
 {
   "ketua": {
     "name": "[Nama Ketua OSIS]",
-    "photo": "/placeholder.svg",
+    "photo": "/osis-website/officers/ketua.svg",
     "position": "Ketua OSIS",
     "period": "2024/2025",
     "bio": "Memimpin organisasi dengan prinsip kolaborasi dan transparansi."
   },
   "wakil": {
     "name": "[Nama Wakil Ketua OSIS]",
-    "photo": "/placeholder.svg",
+    "photo": "/osis-website/officers/wakil.svg",
     "position": "Wakil Ketua OSIS",
     "period": "2024/2025",
     "bio": "Mendukung ketua dalam pelaksanaan program dan koordinasi divisi."
   },
   "sekretaris": {
     "name": "[Nama Sekretaris OSIS]",
-    "photo": "/placeholder.svg",
+    "photo": "/osis-website/officers/sekretaris.svg",
     "position": "Sekretaris",
     "period": "2024/2025",
     "bio": "Bertanggung jawab atas administrasi dan dokumentasi organisasi."
   },
   "bendahara": {
     "name": "[Nama Bendahara OSIS]",
-    "photo": "/placeholder.svg",
+    "photo": "/osis-website/officers/bendahara.svg",
     "position": "Bendahara",
     "period": "2024/2025",
     "bio": "Mengelola keuangan organisasi dengan transparan dan akuntabel."
@@ -32,70 +32,115 @@
       "name": "Bidang Akademik",
       "koordinator": {
         "name": "[Nama Koordinator Bidang Akademik]",
-        "photo": "/placeholder.svg",
+        "photo": "/osis-website/officers/bidang0_koordinator.svg",
         "position": "Koordinator Bidang Akademik",
         "bio": "Memfasilitasi program-program akademik dan bimbingan belajar."
       },
       "anggota": [
-        { "name": "[Anggota 1 Bidang Akademik]", "photo": "/placeholder.svg" },
-        { "name": "[Anggota 2 Bidang Akademik]", "photo": "/placeholder.svg" },
-        { "name": "[Anggota 3 Bidang Akademik]", "photo": "/placeholder.svg" }
+        {
+          "name": "[Anggota 1 Bidang Akademik]",
+          "photo": "/osis-website/officers/bidang0_anggota0.svg"
+        },
+        {
+          "name": "[Anggota 2 Bidang Akademik]",
+          "photo": "/osis-website/officers/bidang0_anggota1.svg"
+        },
+        {
+          "name": "[Anggota 3 Bidang Akademik]",
+          "photo": "/osis-website/officers/bidang0_anggota2.svg"
+        }
       ]
     },
     {
       "name": "Bidang Kesenian",
       "koordinator": {
         "name": "[Nama Koordinator Bidang Kesenian]",
-        "photo": "/placeholder.svg",
+        "photo": "/osis-website/officers/bidang1_koordinator.svg",
         "position": "Koordinator Bidang Kesenian",
         "bio": "Mengembangkan bakat seni siswa dan mengadakan kegiatan kesenian."
       },
       "anggota": [
-        { "name": "[Anggota 1 Bidang Kesenian]", "photo": "/placeholder.svg" },
-        { "name": "[Anggota 2 Bidang Kesenian]", "photo": "/placeholder.svg" },
-        { "name": "[Anggota 3 Bidang Kesenian]", "photo": "/placeholder.svg" }
+        {
+          "name": "[Anggota 1 Bidang Kesenian]",
+          "photo": "/osis-website/officers/bidang1_anggota0.svg"
+        },
+        {
+          "name": "[Anggota 2 Bidang Kesenian]",
+          "photo": "/osis-website/officers/bidang1_anggota1.svg"
+        },
+        {
+          "name": "[Anggota 3 Bidang Kesenian]",
+          "photo": "/osis-website/officers/bidang1_anggota2.svg"
+        }
       ]
     },
     {
       "name": "Bidang Olahraga",
       "koordinator": {
         "name": "[Nama Koordinator Bidang Olahraga]",
-        "photo": "/placeholder.svg",
+        "photo": "/osis-website/officers/bidang2_koordinator.svg",
         "position": "Koordinator Bidang Olahraga",
         "bio": "Mempromosikan gaya hidup sehat dan mengorganisir kegiatan olahraga."
       },
       "anggota": [
-        { "name": "[Anggota 1 Bidang Olahraga]", "photo": "/placeholder.svg" },
-        { "name": "[Anggota 2 Bidang Olahraga]", "photo": "/placeholder.svg" },
-        { "name": "[Anggota 3 Bidang Olahraga]", "photo": "/placeholder.svg" }
+        {
+          "name": "[Anggota 1 Bidang Olahraga]",
+          "photo": "/osis-website/officers/bidang2_anggota0.svg"
+        },
+        {
+          "name": "[Anggota 2 Bidang Olahraga]",
+          "photo": "/osis-website/officers/bidang2_anggota1.svg"
+        },
+        {
+          "name": "[Anggota 3 Bidang Olahraga]",
+          "photo": "/osis-website/officers/bidang2_anggota2.svg"
+        }
       ]
     },
     {
       "name": "Bidang Keagamaan",
       "koordinator": {
         "name": "[Nama Koordinator Bidang Keagamaan]",
-        "photo": "/placeholder.svg",
+        "photo": "/osis-website/officers/bidang3_koordinator.svg",
         "position": "Koordinator Bidang Keagamaan",
         "bio": "Membina kerohanian siswa melalui kegiatan keagamaan."
       },
       "anggota": [
-        { "name": "[Anggota 1 Bidang Keagamaan]", "photo": "/placeholder.svg" },
-        { "name": "[Anggota 2 Bidang Keagamaan]", "photo": "/placeholder.svg" },
-        { "name": "[Anggota 3 Bidang Keagamaan]", "photo": "/placeholder.svg" }
+        {
+          "name": "[Anggota 1 Bidang Keagamaan]",
+          "photo": "/osis-website/officers/bidang3_anggota0.svg"
+        },
+        {
+          "name": "[Anggota 2 Bidang Keagamaan]",
+          "photo": "/osis-website/officers/bidang3_anggota1.svg"
+        },
+        {
+          "name": "[Anggota 3 Bidang Keagamaan]",
+          "photo": "/osis-website/officers/bidang3_anggota2.svg"
+        }
       ]
     },
     {
       "name": "Bidang Sosial",
       "koordinator": {
         "name": "[Nama Koordinator Bidang Sosial]",
-        "photo": "/placeholder.svg",
+        "photo": "/osis-website/officers/bidang4_koordinator.svg",
         "position": "Koordinator Bidang Sosial",
         "bio": "Melaksanakan kegiatan sosial dan kepedulian terhadap lingkungan."
       },
       "anggota": [
-        { "name": "[Anggota 1 Bidang Sosial]", "photo": "/placeholder.svg" },
-        { "name": "[Anggota 2 Bidang Sosial]", "photo": "/placeholder.svg" },
-        { "name": "[Anggota 3 Bidang Sosial]", "photo": "/placeholder.svg" }
+        {
+          "name": "[Anggota 1 Bidang Sosial]",
+          "photo": "/osis-website/officers/bidang4_anggota0.svg"
+        },
+        {
+          "name": "[Anggota 2 Bidang Sosial]",
+          "photo": "/osis-website/officers/bidang4_anggota1.svg"
+        },
+        {
+          "name": "[Anggota 3 Bidang Sosial]",
+          "photo": "/osis-website/officers/bidang4_anggota2.svg"
+        }
       ]
     }
   ]
