@@ -3,195 +3,201 @@ import { Link } from 'react-router-dom'
 import officers from '../data/officers.json'
 import MediaFrame from '../components/ui/MediaFrame'
 
-const CORE = ['ketua', 'wakil', 'sekretaris', 'bendahara']
-
-// Show role only if name is placeholder
-const displayName = (name, role) => {
-  const placeholder = name && /^\[.*\]$/.test(name.trim())
-  return placeholder ? role : name
+/**
+ * YearbookMember: Consistent yearbook portrait component.
+ * Layout: Portrait Photo -> Name -> Position
+ */
+const YearbookMember = ({ name, position, photo, index, isPlaceholder, subtitle }) => {
+  const placeholder = isPlaceholder(name)
+  
+  return (
+    <div className="group flex flex-col items-center text-center" data-reveal>
+      <div className="relative w-full aspect-[3/4] overflow-hidden bg-cream/30 border border-charcoal/5 shadow-sm transition-transform duration-500 group-hover:-translate-y-1">
+        <MediaFrame
+          src={photo}
+          alt={placeholder ? position : name}
+          plate={String(index + 1).padStart(2, '0')}
+          caption={placeholder ? "" : position}
+          className="h-full w-full"
+        />
+        {/* Subtle overlay for editorial depth */}
+        <div className="absolute inset-0 pointer-events-none border-[6px] border-white/10" />
+      </div>
+      
+      <div className="mt-4 space-y-0.5">
+        <h3 className={`font-display font-bold leading-tight text-charcoal ${placeholder ? 'text-lg opacity-50' : 'text-xl'}`}>
+          {placeholder ? position : name}
+        </h3>
+        <p className="font-grotesk text-micro font-medium uppercase tracking-widest text-osis/80">
+          {subtitle || position}
+        </p>
+      </div>
+    </div>
+  )
 }
 
-const isPlaceholder = (name) => name && /^\[.*\]$/.test(name.trim())
+const isPlaceholder = (name) => name && /^\\[.*\\]$/.test(name.trim())
+
+const SectionHeader = ({ number, title, subtitle }) => (
+  <div className="mb-12" data-reveal>
+    <div className="flex items-center gap-3 mb-2">
+      <span className="font-grotesk text-xs font-bold tracking-[0.3em] text-osis">
+        {String(number).padStart(2, '0')}
+      </span>
+      <div className="h-px flex-1 bg-charcoal/10" />
+    </div>
+    <h2 className="font-display text-3xl sm:text-4xl font-bold uppercase leading-none text-charcoal">
+      {title}
+    </h2>
+    {subtitle && (
+      <p className="mt-3 font-sans text-sm text-charcoal/50 italic">
+        {subtitle}
+      </p>
+    )}
+  </div>
+)
 
 function Structure() {
   return (
-    <>
-      <section className="surface-sky" aria-labelledby="structure-title">
-        <div className="container-wide py-16 sm:py-20">
-          <p className="eyebrow">STRUKTUR ORGANISASI</p>
-          <h1
-            id="structure-title"
-            className="mt-4 font-display text-hero font-bold uppercase leading-[0.92] text-charcoal"
-          >
-            Pengurus
-            <br />
-            <span className="font-serif font-medium italic text-osis">periode 2024/2025.</span>
-          </h1>
-          <p className="mt-6 max-w-[540px] font-sans text-lead text-charcoal/65">
-            Struktur organisasi yang transparan, kolaboratif, dan terbuka untuk aspirasi
-            seluruh siswa SMA Angkasa 1 Jakarta.
-          </p>
-        </div>
-      </section>
-
-      <section className="surface-cream" aria-labelledby="structure-core-title">
-        <div className="container-wide py-16 sm:py-20">
-          <h2
-            id="structure-core-title"
-            className="font-display text-section font-bold uppercase leading-[1.0] text-charcoal"
-          >
-            Inti
-            <br />
-            <span className="font-serif font-medium italic text-osis">kepemimpinan.</span>
-          </h2>
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {CORE.map((key, i) => {
-              const o = officers[key]
-              const placeholder = isPlaceholder(o.name)
-              return (
-                <article
-                  key={key}
-                  className="relative"
-                  data-reveal
-                  data-delay={String(i + 1)}
-                >
-                  <div className="relative aspect-[3/4]">
-                    <MediaFrame
-                      src={o.photo}
-                      alt={placeholder ? o.position : o.name}
-                      plate={String(i + 1).padStart(2, '0')}
-                      caption={isPlaceholder(o.name) ? "" : o.position}
-                      className="h-full w-full"
-                    />
-                  </div>
-                  <div className="mt-4 text-center">
-                    <p className="font-display text-card font-bold leading-tight text-charcoal">
-                      {displayName(o.name, o.position)}
-                    </p>
-                    {!placeholder && (
-                      <p className="mt-1 font-sans text-sm text-charcoal/55">{o.position}</p>
-                    )}
-                    {placeholder && (
-                      <p className="mt-1 font-sans text-sm italic text-charcoal/45">
-                        Nama belum dipublikasikan
-                      </p>
-                    )}
-                    <p className="mt-2 font-grotesk text-micro uppercase tracking-[0.18em] text-charcoal/40">
-                      Periode {o.period}
-                    </p>
-                  </div>
-                </article>
-              )
-            })}
-          </div>
-        </div>
-      </section>
-
-      {officers.bidang && officers.bidang.length > 0 ? (
-        officers.bidang.map((bid, bi) => (
-          <section
-            key={bid.name}
-            className={`${bi % 2 === 0 ? 'surface-sky' : 'surface-cream'}`}
-            aria-labelledby={`division-${bid.name.replace(/\s+/g, '-').toLowerCase()}`}
-          >
-            <div className="container-wide py-16 sm:py-20">
-              <div className="grid gap-12 lg:grid-cols-12">
-                <div className="lg:col-span-5" data-reveal>
-                  <p className="eyebrow">BIDANG</p>
-                  <h2
-                    id={`division-${bid.name.replace(/\s+/g, '-').toLowerCase()}`}
-                    className="mt-4 font-display text-section font-bold uppercase leading-[1.0] text-charcoal"
-                  >
-                    {bid.name}
-                  </h2>
-                  <p className="mt-5 font-sans text-lead text-charcoal/65">
-                    {bid.koordinator.bio}
-                  </p>
-                </div>
-
-                <div className="lg:col-span-3" data-reveal>
-                  <div className="relative aspect-[3/4]">
-                    <MediaFrame
-                      src={bid.koordinator.photo}
-                      alt={isPlaceholder(bid.koordinator.name) ? 'Koordinator' : bid.koordinator.name}
-                      plate="KD"
-                      caption="Koordinator"
-                      className="h-full w-full"
-                    />
-                  </div>
-                  <div className="mt-4 text-center">
-                    <p className="font-display text-card font-bold leading-tight text-charcoal">
-                      {displayName(bid.koordinator.name, bid.koordinator.position)}
-                    </p>
-                    {!isPlaceholder(bid.koordinator.name) && (
-                      <p className="mt-1 font-sans text-sm text-charcoal/55">Koordinator</p>
-                    )}
-                    {isPlaceholder(bid.koordinator.name) && (
-                      <p className="mt-1 font-sans text-sm italic text-charcoal/45">
-                        Nama belum dipublikasikan
-                      </p>
-                    )}
-                  </div>
-                </div>
-
-                <div className="lg:col-span-4" data-reveal data-delay="1">
-                  <h3 className="font-display text-card font-bold leading-tight text-charcoal">
-                    Anggota Bidang
-                  </h3>
-                  <ul className="mt-6 space-y-4 font-sans text-sm">
-                    {bid.anggota.map((a, ai) => (
-                      <li
-                        key={ai}
-                        className="flex items-center gap-4 py-2 border-b border-charcoal/10 last:border-b-0"
-                      >
-                        <div className="relative aspect-square w-12 h-12 flex-shrink-0" data-reveal>
-                          <MediaFrame
-                            src={a.photo}
-                            alt={isPlaceholder(a.name) ? 'Anggota' : a.name}
-                            plate={String(ai + 1).padStart(2, '0')}
-                            className="h-full w-full"
-                          />
-                        </div>
-                        <span className="text-charcoal/65 min-w-0">
-                          {displayName(a.name, `Anggota ${String(ai + 1).padStart(2, '0')}`)}
-                        </span>
-                        {isPlaceholder(a.name) && (
-                          <span className="ml-auto font-sans text-xs italic text-charcoal/35">
-                            Nama belum dipublikasikan
-                          </span>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </section>
-        ))
-      ) : (
-        <section className="surface-sky">
-          <div className="container-wide py-16 sm:py-20 text-center">
-            <p className="font-sans text-lead text-charcoal/55">
-              Data struktur organisasi sedang disiapkan.
+    <div className="bg-canvas min-h-screen">
+      {/* HERO SECTION - YEARBOOK STYLE */}
+      <section className="surface-sky relative overflow-hidden border-b border-charcoal/5">
+        <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[radial-gradient(#000_1px,transparent_1px)] [background-size:20px_20px]" />
+        
+        <div className="container-wide py-24 sm:py-32 relative z-10">
+          <div className="max-w-3xl" data-reveal>
+            <p className="font-grotesk text-xs font-bold uppercase tracking-[0.4em] text-osis mb-6">
+              Class of 2024 — 2025
+            </p>
+            <h1 className="font-display text-5xl sm:text-7xl font-bold uppercase leading-[0.9] text-charcoal">
+              The People <br />
+              <span className="font-serif italic font-medium text-osis">Behind the</span> <br />
+              Movement.
+            </h1>
+            <p className="mt-8 max-w-md font-sans text-lg text-charcoal/60 leading-relaxed">
+              An editorial look into the core and divisions of the OSIS SMA Angkasa 1 Jakarta organization.
             </p>
           </div>
-        </section>
-      )}
-
-      <section className="surface-charcoal">
-        <div className="container-wide py-16 sm:py-20 text-center">
-          <p className="eyebrow text-cream/55">KONTAK</p>
-          <h2 className="mt-4 font-display text-section font-bold uppercase leading-[1.0] text-cream">
-            Hubungi
-            <br />
-            <span className="font-serif font-medium italic text-yellow">pengurus.</span>
-          </h2>
-          <Link to="/kontak" className="btn-sticker btn-sticker-cream mt-8 inline-flex">
-            Kirim Pesan
-          </Link>
         </div>
       </section>
-    </>
+
+      <div className="container-wide py-20">
+        
+        {/* 01 — PIMPINAN */}
+        <section className="mb-24">
+          <SectionHeader number={1} title="Executive Board" subtitle="Pimpinan Organisasi" />
+          <div className="grid gap-x-8 gap-y-16 grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
+            <YearbookMember 
+              name={officers.ketua.name}
+              position={officers.ketua.position}
+              photo={officers.ketua.photo}
+              index={0}
+              isPlaceholder={isPlaceholder(officers.ketua.name)}
+            />
+            <YearbookMember 
+              name={officers.wakil.name}
+              position={officers.wakil.position}
+              photo={officers.wakil.photo}
+              index={1}
+              isPlaceholder={isPlaceholder(officers.wakil.name)}
+            />
+          </div>
+        </section>
+
+        {/* 02 — SEKRETARIS */}
+        <section className="mb-24">
+          <SectionHeader number={2} title="Secretary" subtitle="Sekretaris" />
+          <div className="grid gap-x-8 gap-y-16 grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
+            <YearbookMember 
+              name={officers.sekretaris.name}
+              position={officers.sekretaris.position}
+              photo={officers.sekretaris.photo}
+              index={2}
+              isPlaceholder={isPlaceholder(officers.sekretaris.name)}
+            />
+          </div>
+        </section>
+
+        {/* 03 — BENDAHARA */}
+        <section className="mb-24">
+          <SectionHeader number={3} title="Treasurer" subtitle="Bendahara" />
+          <div className="grid gap-x-8 gap-y-16 grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
+            <YearbookMember 
+              name={officers.bendahara.name}
+              position={officers.bendahara.position}
+              photo={officers.bendahara.photo}
+              index={3}
+              isPlaceholder={isPlaceholder(officers.bendahara.name)}
+            />
+          </div>
+        </section>
+
+        {/* 04 — BIDANG ORGANISASI */}
+        {officers.bidang && officers.bidang.length > 0 && (
+          <section className="mb-24">
+            <SectionHeader number={4} title="Departments" subtitle="Bidang Organisasi" />
+            
+            <div className="space-y-24">
+              {officers.bidang.map((bid, bi) => (
+                <div key={bid.name} className="space-y-12">
+                  {/* Division Header */}
+                  <div className="flex items-baseline gap-4 border-b border-charcoal/10 pb-4">
+                    <h3 className="font-display text-2xl font-bold uppercase text-charcoal">
+                      {bid.name}
+                    </h3>
+                    <span className="font-grotesk text-xs text-charcoal/40 uppercase tracking-widest">
+                      Division {String(bi + 1).padStart(2, '0')}
+                    </span>
+                  </div>
+
+                  {/* Koordinator and Anggota Grid */}
+                  <div className="grid gap-x-8 gap-y-16 grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
+                    {/* Koordinator is always first in the grid for the division */}
+                    <YearbookMember 
+                      name={bid.koordinator.name}
+                      position={bid.koordinator.position}
+                      photo={bid.koordinator.photo}
+                      index={bi * 10 + 100} // offset to ensure unique index for plates
+                      isPlaceholder={isPlaceholder(bid.koordinator.name)}
+                      subtitle="Coordinator"
+                    />
+                    
+                    {bid.anggota.map((a, ai) => (
+                      <YearbookMember 
+                        key={ai}
+                        name={a.name}
+                        position="Anggota"
+                        photo={a.photo}
+                        index={bi * 10 + ai + 1}
+                        isPlaceholder={isPlaceholder(a.name)}
+                      />
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+      </div>
+
+      {/* FOOTER CTA */}
+      <section className="surface-charcoal py-24 text-center relative overflow-hidden">
+        <div className="container-wide relative z-10">
+          <p className="font-grotesk text-xs font-bold uppercase tracking-[0.4em] text-cream/40 mb-6">
+            End of Chapter
+          </p>
+          <h2 className="font-display text-4xl sm:text-5xl font-bold text-cream uppercase mb-10">
+            Want to join the <br />
+            <span className="font-serif italic font-medium text-osis">movement?</span>
+          </h2>
+          <Link to="/kontak" className="btn-sticker btn-sticker-cream inline-flex">
+            Get in Touch
+          </Link>
+        </div>
+        <div className="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-osis/20 to-transparent" />
+      </section>
+    </div>
   )
 }
 
