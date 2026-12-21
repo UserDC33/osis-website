@@ -108,22 +108,12 @@
 
     color-scheme: dark;
   }
-  body {
-    background-color: var(--c-sky);
-    background-image: linear-gradient(var(--c-sky) 1px, transparent 1px), linear-gradient(90deg, var(--c-sky) 1px, transparent 1px);
-    background-size: 40px 40px;
-    background-attachment: fixed;
-  }
-  html.dark body {
-    background-color: var(--c-charcoal);
-    background-image: linear-gradient(var(--c-charcoal) 1px, transparent 1px), linear-gradient(90deg, var(--c-charcoal) 1px, transparent 1px);
-    background-size: 40px 40px;
-  }
-
   html {
     scroll-padding-top: 76px;
     -webkit-text-size-adjust: 100%;
-    background: var(--bg-canvas);
+    background-color: var(--bg-canvas);
+    background-image: linear-gradient(var(--hair) 1px, transparent 1px), linear-gradient(90deg, var(--hair) 1px, transparent 1px);
+    background-size: 40px 40px;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -198,7 +188,12 @@
   /* Surfaces — roles resolve per theme (sky canvas, cream paper, charcoal panel) */
   .surface-paper { background: var(--bg-paper); color: var(--fg-main); }
   .surface-cream { background: var(--bg-paper); color: var(--fg-main); }
-  .surface-sky { background: var(--bg-canvas); color: var(--fg-main); }
+  .surface-sky {
+    background-color: var(--bg-canvas);
+    background-image: linear-gradient(var(--hair) 1px, transparent 1px), linear-gradient(90deg, var(--hair) 1px, transparent 1px);
+    background-size: 40px 40px;
+    color: var(--fg-main);
+  }
   .surface-osis { background: var(--osis); color: var(--fg-on-accent); }
   .surface-pink { background: var(--bg-pink); color: var(--fg-main); }
   .surface-yellow { background: var(--bg-yellow); color: var(--fg-main); }

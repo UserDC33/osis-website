@@ -12,7 +12,6 @@ import officers from '../../data/officers.json'
 function Hero() {
   return (
     <section className="relative surface-sky" aria-labelledby="hero-title">
-      <div className="pointer-events-none absolute inset-0 bg-grid opacity-50" aria-hidden="true" />
       <div className="pointer-events-none absolute inset-0 bg-dots opacity-30" aria-hidden="true" />
 
       {/* Geometric floating elements */}
