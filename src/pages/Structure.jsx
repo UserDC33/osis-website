@@ -20,7 +20,6 @@ const YearbookMember = ({ name, position, photo, index, isPlaceholder, subtitle 
           caption={placeholder ? "" : position}
           className="h-full w-full"
         />
-        {/* Subtle overlay for editorial depth */}
         <div className="absolute inset-0 pointer-events-none border-[6px] border-white/10" />
       </div>
       
@@ -36,7 +35,7 @@ const YearbookMember = ({ name, position, photo, index, isPlaceholder, subtitle 
   )
 }
 
-const isPlaceholder = (name) => name && /^\\[.*\\]$/.test(name.trim())
+const isPlaceholder = (name) => name && /^\[.*\]$/.test(name.trim())
 
 const SectionHeader = ({ number, title, subtitle }) => (
   <div className="mb-12" data-reveal>
@@ -60,7 +59,6 @@ const SectionHeader = ({ number, title, subtitle }) => (
 function Structure() {
   return (
     <div className="bg-canvas min-h-screen">
-      {/* HERO SECTION - YEARBOOK STYLE */}
       <section className="surface-sky relative overflow-hidden border-b border-charcoal/5">
         <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[radial-gradient(#000_1px,transparent_1px)] [background-size:20px_20px]" />
         
@@ -83,7 +81,6 @@ function Structure() {
 
       <div className="container-wide py-20">
         
-        {/* 01 — PIMPINAN */}
         <section className="mb-24">
           <SectionHeader number={1} title="Executive Board" subtitle="Pimpinan Organisasi" />
           <div className="grid gap-x-8 gap-y-16 grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
@@ -104,7 +101,6 @@ function Structure() {
           </div>
         </section>
 
-        {/* 02 — SEKRETARIS */}
         <section className="mb-24">
           <SectionHeader number={2} title="Secretary" subtitle="Sekretaris" />
           <div className="grid gap-x-8 gap-y-16 grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
@@ -118,7 +114,6 @@ function Structure() {
           </div>
         </section>
 
-        {/* 03 — BENDAHARA */}
         <section className="mb-24">
           <SectionHeader number={3} title="Treasurer" subtitle="Bendahara" />
           <div className="grid gap-x-8 gap-y-16 grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
@@ -132,7 +127,6 @@ function Structure() {
           </div>
         </section>
 
-        {/* 04 — BIDANG ORGANISASI */}
         {officers.bidang && officers.bidang.length > 0 && (
           <section className="mb-24">
             <SectionHeader number={4} title="Departments" subtitle="Bidang Organisasi" />
@@ -140,7 +134,6 @@ function Structure() {
             <div className="space-y-24">
               {officers.bidang.map((bid, bi) => (
                 <div key={bid.name} className="space-y-12">
-                  {/* Division Header */}
                   <div className="flex items-baseline gap-4 border-b border-charcoal/10 pb-4">
                     <h3 className="font-display text-2xl font-bold uppercase text-charcoal">
                       {bid.name}
@@ -150,14 +143,12 @@ function Structure() {
                     </span>
                   </div>
 
-                  {/* Koordinator and Anggota Grid */}
                   <div className="grid gap-x-8 gap-y-16 grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
-                    {/* Koordinator is always first in the grid for the division */}
                     <YearbookMember 
                       name={bid.koordinator.name}
                       position={bid.koordinator.position}
                       photo={bid.koordinator.photo}
-                      index={bi * 10 + 100} // offset to ensure unique index for plates
+                      index={bi * 10 + 100}
                       isPlaceholder={isPlaceholder(bid.koordinator.name)}
                       subtitle="Coordinator"
                     />
@@ -181,7 +172,6 @@ function Structure() {
 
       </div>
 
-      {/* FOOTER CTA */}
       <section className="surface-charcoal py-24 text-center relative overflow-hidden">
         <div className="container-wide relative z-10">
           <p className="font-grotesk text-xs font-bold uppercase tracking-[0.4em] text-cream/40 mb-6">
