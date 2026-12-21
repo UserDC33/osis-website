@@ -99,14 +99,25 @@
     --hair-cream: rgba(255, 255, 255, 0.15);
 
     --c-cream: 245 240 232;
-    --c-sky: 34 34 34;
-    --c-charcoal: 245 240 232;
+    --c-sky: 201 238 240;
+    --c-charcoal: 36 36 36;
     --c-paper: 41 41 41;
     --c-osis: 244 165 28;
     --c-pink: 58 43 48;
     --c-yellow: 57 50 31;
 
     color-scheme: dark;
+  }
+  body {
+    background-color: var(--c-sky);
+    background-image: linear-gradient(var(--c-sky) 1px, transparent 1px), linear-gradient(90deg, var(--c-sky) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-attachment: fixed;
+  }
+  html.dark body {
+    background-color: var(--c-charcoal);
+    background-image: linear-gradient(var(--c-charcoal) 1px, transparent 1px), linear-gradient(90deg, var(--c-charcoal) 1px, transparent 1px);
+    background-size: 40px 40px;
   }
 
   html {
