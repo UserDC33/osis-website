@@ -66,7 +66,7 @@ function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b transition-colors duration-300 nav-shell ${scrolled ? 'shadow-[0_1px_0_rgba(36,36,36,0.06)]' : ''}`}
+      className={`sticky top-0 z-50 border-b transition-colors duration-300 nav-shell ${scrolled ? 'shadow-[0_1px_0_rgba(var(--hair-rgb),0.06)]' : ''}`}
     >
       <div className="container-wide flex h-16 items-center justify-between gap-6">
         <Link

@@ -4,7 +4,7 @@ import React, { useState } from 'react'
  * Playful Editorial media frame.
  * When a photo exists it fills the frame. When missing, shows a designed
  * placeholder: hatch pattern, inner rule, registration mark, plate + caption.
- * Uses new palette: charcoal ink, cream surface, sky/osis/pink/yellow accents.
+ * Colours come from theme tokens so both light and dark stay legible.
  */
 function MediaFrame({
   src,
@@ -26,33 +26,30 @@ function MediaFrame({
             className="absolute inset-0 opacity-[0.08]"
             style={{
               backgroundImage:
-                'repeating-linear-gradient(135deg, #242424 0 1px, transparent 1px 11px)',
+                'repeating-linear-gradient(135deg, rgba(var(--hair-rgb),0.12) 0 1px, transparent 1px 11px)',
             }}
           />
-          <div className="absolute inset-[10px] border border-[rgba(36,36,36,0.12)]" />
+          <div className="absolute inset-0 border-2 border-[var(--hair-strong)]" />
           <svg
             viewBox="0 0 48 48"
-            className="absolute left-1/2 top-1/2 h-12 w-12 -translate-x-1/2 -translate-y-1/2 text-[rgba(36,36,36,0.2)]"
+            className="absolute left-1/2 top-1/2 h-12 w-12 -translate-x-1/2 -translate-y-1/2 text-[rgba(var(--hair-rgb),0.2)]"
             fill="none"
           >
             <rect x="0.5" y="0.5" width="47" height="47" stroke="currentColor" />
             <path d="M0 48L48 0" stroke="currentColor" strokeWidth="0.6" />
           </svg>
-
           {plate ? (
             <span className="absolute left-[18px] top-[16px] plate">
               {plate}
             </span>
           ) : null}
-
           {(caption || alt) && (
-            <figcaption className="absolute inset-x-[18px] bottom-[16px] font-grotesk text-micro font-medium uppercase leading-snug text-[rgba(36,36,36,0.4)]">
+            <figcaption className="absolute inset-x-[18px] bottom-[16px] font-grotesk text-micro font-medium uppercase leading-snug text-[rgba(var(--hair-rgb),0.4)]">
               {caption || alt}
             </figcaption>
           )}
         </div>
       ) : null}
-
       {showImage ? (
         <img
           src={src}

@@ -5,19 +5,19 @@ export default {
   theme: {
     extend: {
       colors: {
-        // New Playful Editorial Palette
-        cream: '#FFFDF5',      // Base surface, light sections
-        sky: '#C9EEF0',        // Primary canvas, hero, body bg
-        osis: '#F4A51C',       // OSIS identity - accent, CTA, stickers
-        pink: '#F6C8D4',       // Supporting - cards, decorative
-        yellow: '#F5E7A2',     // Supporting - highlights, badges
-        charcoal: '#242424',   // Primary ink, footer, dark sections
+        // Playful Editorial palette — channels live in index.css so both themes work
+        cream: 'rgb(var(--c-cream) / <alpha-value>)',
+        sky: 'rgb(var(--c-sky) / <alpha-value>)',
+        osis: 'rgb(var(--c-osis) / <alpha-value>)',
+        pink: 'rgb(var(--c-pink) / <alpha-value>)',
+        yellow: 'rgb(var(--c-yellow) / <alpha-value>)',
+        charcoal: 'rgb(var(--c-charcoal) / <alpha-value>)',
         // Semantic aliases
-        paper: '#FFFDF5',      // = cream
-        ink: '#242424',        // = charcoal
-        orange: '#F4A51C',     // = osis
-        blush: '#F6C8D4',      // = pink
-        butter: '#F5E7A2',     // = yellow
+        paper: 'rgb(var(--c-paper) / <alpha-value>)',
+        ink: 'rgb(var(--c-charcoal) / <alpha-value>)',
+        orange: 'rgb(var(--c-osis) / <alpha-value>)',
+        blush: 'rgb(var(--c-pink) / <alpha-value>)',
+        butter: 'rgb(var(--c-yellow) / <alpha-value>)',
       },
       fontFamily: {
         // 4 Font Families: Archivo Black (display), Space Grotesk (sub-display/UI), DM Sans (body), Playfair Display (serif accent)
