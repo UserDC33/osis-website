@@ -68,46 +68,46 @@
 
   /* Dark editorial theme — stepped charcoal surfaces, cream type, orange accent */
   .dark {
-    --bg-canvas: #222222;
-    --bg-paper: #292929;
-    --bg-panel: #303030;
-    --bg-surface: #303030;
-    --bg-card-sky: #303030;
-    --bg-pink: #3A2B30;
-    --bg-yellow: #39321F;
-    --fg-main: #F5F0E8;
-    --fg-on-dark: #F5F0E8;
-    --fg-on-accent: #222222;
-    --fg-on-invert: #222222;
-    --fg-meta: rgba(184, 179, 170, 0.75);
-    --fg-secondary: #B8B3AA;
-    --chip-light: #F5F0E8;
-    --shadow-ink: #0D0D0D;
-    --shadow-invert: #0D0D0D;
-    --nav-shadow: rgba(255, 255, 255, 0.08);
-    --placeholder-mark: rgba(255, 255, 255, 0.22);
+      --bg-canvas: #202020;
+      --bg-paper: #272727;
+      --bg-panel: #303030;
+      --bg-surface: #303030;
+      --bg-card-sky: #303030;
+      --bg-pink: #3A2B30;
+      --bg-yellow: #39321F;
+      --fg-main: #F5F0E8;
+      --fg-on-dark: #F5F0E8;
+      --fg-on-accent: #222222;
+      --fg-on-invert: #222222;
+      --fg-meta: rgba(181, 176, 167, 0.75);
+      --fg-secondary: #B5B0A7;
+      --chip-light: #F5F0E8;
+      --shadow-ink: #0D0D0D;
+      --shadow-invert: #0D0D0D;
+      --nav-shadow: rgba(255, 255, 255, 0.08);
+      --placeholder-mark: rgba(255, 255, 255, 0.22);
 
-    /* Legacy aliases follow the theme so no hardcoded light token leaks through */
-    --cream: #F5F0E8;
-    --paper: #292929;
-    --ink: #F5F0E8;
-    --charcoal: #F5F0E8;
-    --sky: #222222;
-    --hair: rgba(255, 255, 255, 0.15);
-    --hair-rgb: 255, 255, 255;
-    --hair-strong: rgba(255, 255, 255, 0.28);
-    --hair-cream: rgba(255, 255, 255, 0.15);
+      /* Legacy aliases follow the theme so no hardcoded light token leaks through */
+      --cream: #F5F0E8;
+      --paper: #292929;
+      --ink: #F5F0E8;
+      --charcoal: #F5F0E8;
+      --sky: #202020;
+      --hair: rgba(255, 255, 255, 0.055);
+      --hair-rgb: 255, 255, 255;
+      --hair-strong: rgba(255, 255, 255, 0.2);
+      --hair-cream: rgba(255, 255, 255, 0.1);
 
-    --c-cream: 245 240 232;
-    --c-sky: 201 238 240;
-    --c-charcoal: 36 36 36;
-    --c-paper: 41 41 41;
-    --c-osis: 244 165 28;
-    --c-pink: 58 43 48;
-    --c-yellow: 57 50 31;
+      --c-cream: 245 240 232;
+      --c-sky: 39 39 39;
+      --c-charcoal: 245 240 232;
+      --c-paper: 41 41 41;
+      --c-osis: 244 165 28;
+      --c-pink: 120 82 94;
+      --c-yellow: 244 165 28;
 
-    color-scheme: dark;
-  }
+      color-scheme: dark;
+    }
   html {
     scroll-padding-top: 76px;
     -webkit-text-size-adjust: 100%;
@@ -488,7 +488,7 @@
     border-bottom: 1px solid var(--hair);
   }
   .dark .nav-shell {
-    background: rgba(34, 34, 34, 0.94);
+    background: rgba(39, 39, 39, 0.94);
     border-color: var(--border-subtle);
   }
 
@@ -632,9 +632,6 @@
   /* Article body typography (replaces prose plugin) */
   .article-body {
     @apply font-sans text-lead leading-relaxed;
-  }
-  .dark .article-body {
-    text-charcoal: var(--fg-meta);
   }
   .dark .article-body p {
     @apply text-charcoal/80;
