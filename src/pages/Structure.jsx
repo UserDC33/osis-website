@@ -3,39 +3,35 @@ import { Link } from 'react-router-dom'
 import officers from '../data/officers.json'
 import MediaFrame from '../components/ui/MediaFrame'
 
+const isPlaceholder = (name) => Boolean(name) && /^\[.*\]$/.test(name.trim())
+
 /**
  * YearbookMember: Consistent yearbook portrait component.
  * Layout: Portrait Photo -> Name -> Position
  */
-const YearbookMember = ({ name, position, photo, index, isPlaceholder, subtitle }) => {
-  const placeholder = isPlaceholder(name)
-  
-  return (
-    <div className="group flex flex-col items-center text-center" data-reveal>
-      <div className="relative w-full aspect-[3/4] overflow-hidden bg-cream/30 border border-charcoal/5 shadow-sm transition-transform duration-500 group-hover:-translate-y-1">
-        <MediaFrame
-          src={photo}
-          alt={placeholder ? position : name}
-          plate={String(index + 1).padStart(2, '0')}
-          caption={placeholder ? "" : position}
-          className="h-full w-full"
-        />
-        <div className="absolute inset-0 pointer-events-none border-[6px] border-white/10" />
-      </div>
-      
-      <div className="mt-4 space-y-0.5">
-        <h3 className={`font-display font-bold leading-tight text-charcoal ${placeholder ? 'text-lg opacity-50' : 'text-xl'}`}>
-          {placeholder ? position : name}
-        </h3>
-        <p className="font-grotesk text-micro font-medium uppercase tracking-widest text-osis/80">
-          {subtitle || position}
-        </p>
-      </div>
+const YearbookMember = ({ name, position, photo, index, placeholder, subtitle }) => (
+  <div className="group flex flex-col items-center text-center" data-reveal>
+    <div className="relative w-full aspect-[3/4] overflow-hidden bg-cream/30 border border-charcoal/5 shadow-sm transition-transform duration-500 group-hover:-translate-y-1">
+      <MediaFrame
+        src={photo}
+        alt={placeholder ? position : name}
+        plate={String(index + 1).padStart(2, '0')}
+        caption={placeholder ? '' : position}
+        className="h-full w-full"
+      />
+      <div className="absolute inset-0 pointer-events-none border-[6px] border-white/10" />
     </div>
-  )
-}
 
-const isPlaceholder = (name) => name && /^\[.*\]$/.test(name.trim())
+    <div className="mt-4 space-y-0.5">
+      <h3 className={`font-display font-bold leading-tight text-charcoal ${placeholder ? 'text-lg opacity-50' : 'text-xl'}`}>
+        {placeholder ? position : name}
+      </h3>
+      <p className="font-grotesk text-micro font-medium uppercase tracking-widest text-osis/80">
+        {subtitle || position}
+      </p>
+    </div>
+  </div>
+)
 
 const SectionHeader = ({ number, title, subtitle }) => (
   <div className="mb-12" data-reveal>
@@ -56,12 +52,25 @@ const SectionHeader = ({ number, title, subtitle }) => (
   </div>
 )
 
+const GRID = 'grid gap-x-8 gap-y-16 grid-cols-2 sm:grid-cols-3 lg:grid-cols-5'
+
+const Member = ({ o, index, subtitle }) => (
+  <YearbookMember
+    name={o.name}
+    position={o.position}
+    photo={o.photo}
+    index={index}
+    placeholder={isPlaceholder(o.name)}
+    subtitle={subtitle}
+  />
+)
+
 function Structure() {
   return (
     <div className="bg-canvas min-h-screen">
       <section className="surface-sky relative overflow-hidden border-b border-charcoal/5">
         <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[radial-gradient(#000_1px,transparent_1px)] [background-size:20px_20px]" />
-        
+
         <div className="container-wide py-24 sm:py-32 relative z-10">
           <div className="max-w-3xl" data-reveal>
             <p className="font-grotesk text-xs font-bold uppercase tracking-[0.4em] text-osis mb-6">
@@ -80,57 +89,32 @@ function Structure() {
       </section>
 
       <div className="container-wide py-20">
-        
         <section className="mb-24">
           <SectionHeader number={1} title="Executive Board" subtitle="Pimpinan Organisasi" />
-          <div className="grid gap-x-8 gap-y-16 grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
-            <YearbookMember 
-              name={officers.ketua.name}
-              position={officers.ketua.position}
-              photo={officers.ketua.photo}
-              index={0}
-              isPlaceholder={isPlaceholder(officers.ketua.name)}
-            />
-            <YearbookMember 
-              name={officers.wakil.name}
-              position={officers.wakil.position}
-              photo={officers.wakil.photo}
-              index={1}
-              isPlaceholder={isPlaceholder(officers.wakil.name)}
-            />
+          <div className={GRID}>
+            <Member o={officers.ketua} index={0} />
+            <Member o={officers.wakil} index={1} />
           </div>
         </section>
 
         <section className="mb-24">
           <SectionHeader number={2} title="Secretary" subtitle="Sekretaris" />
-          <div className="grid gap-x-8 gap-y-16 grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
-            <YearbookMember 
-              name={officers.sekretaris.name}
-              position={officers.sekretaris.position}
-              photo={officers.sekretaris.photo}
-              index={2}
-              isPlaceholder={isPlaceholder(officers.sekretaris.name)}
-            />
+          <div className={GRID}>
+            <Member o={officers.sekretaris} index={2} />
           </div>
         </section>
 
         <section className="mb-24">
           <SectionHeader number={3} title="Treasurer" subtitle="Bendahara" />
-          <div className="grid gap-x-8 gap-y-16 grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
-            <YearbookMember 
-              name={officers.bendahara.name}
-              position={officers.bendahara.position}
-              photo={officers.bendahara.photo}
-              index={3}
-              isPlaceholder={isPlaceholder(officers.bendahara.name)}
-            />
+          <div className={GRID}>
+            <Member o={officers.bendahara} index={3} />
           </div>
         </section>
 
-        {officers.bidang && officers.bidang.length > 0 && (
+        {Array.isArray(officers.bidang) && officers.bidang.length > 0 && (
           <section className="mb-24">
             <SectionHeader number={4} title="Departments" subtitle="Bidang Organisasi" />
-            
+
             <div className="space-y-24">
               {officers.bidang.map((bid, bi) => (
                 <div key={bid.name} className="space-y-12">
@@ -143,24 +127,16 @@ function Structure() {
                     </span>
                   </div>
 
-                  <div className="grid gap-x-8 gap-y-16 grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
-                    <YearbookMember 
-                      name={bid.koordinator.name}
-                      position={bid.koordinator.position}
-                      photo={bid.koordinator.photo}
-                      index={bi * 10 + 100}
-                      isPlaceholder={isPlaceholder(bid.koordinator.name)}
-                      subtitle="Coordinator"
-                    />
-                    
+                  <div className={GRID}>
+                    <Member o={bid.koordinator} index={bi * 10 + 100} subtitle="Coordinator" />
                     {bid.anggota.map((a, ai) => (
-                      <YearbookMember 
+                      <YearbookMember
                         key={ai}
                         name={a.name}
                         position="Anggota"
                         photo={a.photo}
                         index={bi * 10 + ai + 1}
-                        isPlaceholder={isPlaceholder(a.name)}
+                        placeholder={isPlaceholder(a.name)}
                       />
                     ))}
                   </div>
@@ -169,7 +145,6 @@ function Structure() {
             </div>
           </section>
         )}
-
       </div>
 
       <section className="surface-charcoal py-24 text-center relative overflow-hidden">
