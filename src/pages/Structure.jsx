@@ -147,7 +147,7 @@ function Structure() {
           <SectionHead id="mpk" number="01" title="MPK" note="Majelis Perwakilan Kelas" />
 
           <div className="mt-12 flex flex-col items-center sm:mt-14">
-            <div className="w-full max-w-[240px] sm:max-w-[300px]">
+            <div className="w-full max-w-[280px] sm:max-w-[300px]">
               <MemberCard image={MPK[0]?.image} label={MPK[0]?.position} number={plate(1)} />
             </div>
 
@@ -188,9 +188,9 @@ function Structure() {
 
             <div className="h-10 w-px bg-charcoal/20" aria-hidden="true" />
 
-            <div className="w-full max-w-[200px] sm:max-w-[240px]">
-              <MemberCard image={OSIS_CORE[1].image} label={OSIS_CORE[1].position} number={plate(7)} />
-            </div>
+            <div className="w-full max-w-[280px] sm:max-w-[300px]">
+                <MemberCard image={OSIS_CORE[1].image} label={OSIS_CORE[1].position} number={plate(7)} />
+              </div>
 
             <div className="h-8 w-px bg-charcoal/20" aria-hidden="true" />
 
