@@ -3,15 +3,27 @@ import { Link } from 'react-router-dom'
 import officers from '../../data/officers.json'
 import MediaFrame from '../ui/MediaFrame'
 
-const CORE = ['ketua', 'wakil', 'sekretaris', 'bendahara']
+const CORE = ['ketua', 'wakil', 'sekretaris', 'sekretaris2', 'bendahara', 'bendahara2']
 
-// Show role only if name is placeholder
-const displayName = (name, role) => {
-  const placeholder = name && /^\[.*\]$/.test(name.trim())
-  return placeholder ? role : name
+const plate = (n) => String(n).padStart(2, '0')
+
+function MemberCard({ image, label, number }) {
+  return (
+    <article className="flex h-full flex-col">
+      <div className="relative aspect-[3/4]">
+        <MediaFrame src={image} alt={label} className="h-full w-full" />
+      </div>
+      <div className="mt-3 flex flex-1 flex-col items-center text-center">
+        <span className="font-grotesk text-[10px] font-bold uppercase leading-none tracking-[0.24em] text-osis">
+          {number}
+        </span>
+        <h3 className="mt-2 font-display text-[14px] font-bold uppercase leading-[1.15] text-charcoal sm:text-[16px]">
+          {label}
+        </h3>
+      </div>
+    </article>
+  )
 }
-
-const isPlaceholder = (name) => name && /^\[.*\]$/.test(name.trim())
 
 function StructureTeaser() {
   return (
@@ -26,7 +38,7 @@ function StructureTeaser() {
             >
               Pengurus
               <br />
-              <span className="font-serif font-medium italic text-osis">inti.</span>
+              <span className="font-serif font-medium italic text-osis">Inti</span>
             </h2>
           </div>
           <Link to="/struktur" className="link-line">
@@ -34,51 +46,36 @@ function StructureTeaser() {
           </Link>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {CORE.map((key, i) => {
-            const o = officers[key]
-            const placeholder = isPlaceholder(o.name)
-            return (
-              <article
-                key={key}
-                className="relative"
-                data-reveal
-                data-delay={String(i + 1)}
-              >
-                <div className="relative aspect-[3/4]">
-                  <MediaFrame
-                    src={o.photo}
-                    alt={placeholder ? o.position : o.name}
-                    plate={String(i + 1).padStart(2, '0')}
-                    caption={isPlaceholder(o.name) ? "" : o.position}
-                    className="h-full w-full"
-                  />
-                </div>
-                <div className="mt-4 text-center">
-                  <p className="font-display text-card font-bold leading-tight text-charcoal">
-                    {displayName(o.name, o.position)}
-                  </p>
-                  {!placeholder && (
-                    <p className="mt-1 font-sans text-sm text-charcoal/55">{o.position}</p>
-                  )}
-                  {placeholder && (
-                    <p className="mt-1 font-sans text-sm italic text-charcoal/45">
-                      Nama belum dipublikasikan
-                    </p>
-                  )}
-                  <p className="mt-2 font-grotesk text-micro uppercase tracking-[0.18em] text-charcoal/40">
-                    Periode {o.period}
-                  </p>
-                </div>
-              </article>
-            )
-          })}
-        </div>
+        <div className="mt-12 flex flex-col items-center sm:mt-14">
+          <div className="w-full max-w-[240px] sm:max-w-[300px]">
+            <MemberCard image={officers.ketua.photo} label={officers.ketua.position} number={plate(6)} />
+          </div>
 
-        <div className="mt-12 text-center">
-          <Link to="/struktur" className="btn-sticker btn-sticker-charcoal inline-flex">
-            Lihat seluruh struktur organisasi
-          </Link>
+          <div className="h-10 w-px bg-charcoal/20" aria-hidden="true" />
+
+          <div className="w-full max-w-[280px] sm:max-w-[300px]">
+            <MemberCard image={officers.wakil.photo} label={officers.wakil.position} number={plate(7)} />
+          </div>
+
+          <div className="h-8 w-px bg-charcoal/20" aria-hidden="true" />
+
+          <div className="w-full max-w-4xl">
+            <div className="h-px w-full bg-charcoal/20" aria-hidden="true" />
+            <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-9 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-4 lg:gap-x-6">
+              {CORE.slice(2).map((key, i) => {
+                const o = officers[key]
+                return (
+                  <MemberCard key={key} image={o.photo} label={o.position} number={plate(8 + i)} />
+                )
+              })}
+            </div>
+          </div>
+
+          <div className="mt-12">
+            <Link to="/struktur" className="btn-sticker btn-sticker-charcoal inline-flex">
+              Lihat seluruh struktur organisasi
+            </Link>
+          </div>
         </div>
       </div>
     </section>
