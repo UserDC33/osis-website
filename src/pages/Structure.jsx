@@ -147,17 +147,23 @@ function Structure() {
           <SectionHead id="mpk" number="01" title="MPK" note="Majelis Perwakilan Kelas" />
 
           <div className="mt-12 flex flex-col items-center sm:mt-14">
-            <div className="w-full max-w-[220px] sm:max-w-[260px]">
+            <div className="w-full max-w-[240px] sm:max-w-[300px]">
               <MemberCard image={MPK[0]?.image} label={MPK[0]?.position} number={plate(1)} />
             </div>
 
             <div className="h-10 w-px bg-charcoal/20" aria-hidden="true" />
 
+            <div className="w-full max-w-[280px] sm:max-w-[300px]">
+              <MemberCard image={MPK[1]?.image} label={MPK[1]?.position} number={plate(2)} />
+            </div>
+
+            <div className="h-8 w-px bg-charcoal/20" aria-hidden="true" />
+
             <div className="w-full max-w-4xl">
               <div className="h-px w-full bg-charcoal/20" aria-hidden="true" />
-              <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-9 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-4 lg:gap-x-6">
-                {MPK.slice(1).map((m, i) => (
-                  <MemberCard key={m.position} image={m.image} label={m.position} number={plate(2 + i)} />
+              <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-9 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-12 lg:gap-x-6">
+                {MPK.slice(2).map((m, i) => (
+                  <MemberCard key={m.position} image={m.image} label={m.position} number={plate(3 + i)} />
                 ))}
               </div>
             </div>
