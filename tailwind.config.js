@@ -1,10 +1,23 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   darkMode: 'class',
-  content: ['./index.html', './src/**/*.{js,jsx}'],
+  content: ['./index.html', './src/**/*.{js,jsx,ts,tsx}'],
   theme: {
     extend: {
       colors: {
+        // shadcn/ui tokens mapped to the site palette (dark mode via --c-* channels)
+        border: 'rgb(var(--c-charcoal) / 0.15)',
+        input: 'rgb(var(--c-charcoal) / 0.2)',
+        ring: 'rgb(var(--c-osis) / 1)',
+        background: 'rgb(var(--c-paper) / 1)',
+        foreground: 'rgb(var(--c-charcoal) / 1)',
+        primary: { DEFAULT: 'rgb(var(--c-osis) / 1)', foreground: 'rgb(36 36 36 / 1)' },
+        secondary: { DEFAULT: 'rgb(var(--c-cream) / 1)', foreground: 'rgb(36 36 36 / 1)' },
+        destructive: { DEFAULT: 'rgb(220 38 38 / 1)', foreground: 'rgb(255 253 245 / 1)' },
+        muted: { DEFAULT: 'rgb(var(--c-sky) / 1)', foreground: 'rgb(var(--c-charcoal) / 0.6)' },
+        accent: { DEFAULT: 'rgb(var(--c-sky) / 1)', foreground: 'rgb(var(--c-charcoal) / 1)' },
+        popover: { DEFAULT: 'rgb(var(--c-paper) / 1)', foreground: 'rgb(var(--c-charcoal) / 1)' },
+        card: { DEFAULT: 'rgb(var(--c-cream) / 1)', foreground: 'rgb(var(--c-charcoal) / 1)' },
         // Playful Editorial palette — channels live in index.css so both themes work
         cream: 'rgb(var(--c-cream) / <alpha-value>)',
         sky: 'rgb(var(--c-sky) / <alpha-value>)',

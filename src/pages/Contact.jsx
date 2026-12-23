@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import contact from '../data/contact.json'
+import { Input } from '../components/ui/input'
 
 const { school, osis, mapsEmbed } = contact
 
@@ -114,7 +115,7 @@ function Contact() {
                       <label htmlFor="nama" className="block font-grotesk text-micro uppercase tracking-[0.18em] text-charcoal/45 mb-1">
                         Nama Lengkap
                       </label>
-                      <input
+                      <Input
                         id="nama"
                         type="text"
                         value={form.nama}
@@ -130,7 +131,7 @@ function Contact() {
                       <label htmlFor="email" className="block font-grotesk text-micro uppercase tracking-[0.18em] text-charcoal/45 mb-1">
                         Email
                       </label>
-                      <input
+                      <Input
                         id="email"
                         type="email"
                         value={form.email}
