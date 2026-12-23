@@ -65,7 +65,7 @@ function Footer() {
               <a
                 href={`https://instagram.com/${osis.instagram.replace('@', '')}`}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="text-cream/60 transition-colors hover:text-osis"
                 aria-label="Instagram OSIS"
               >
@@ -74,7 +74,7 @@ function Footer() {
               <a
                 href="#"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="text-cream/60 transition-colors hover:text-osis"
                 aria-label="TikTok OSIS"
               >
@@ -83,7 +83,7 @@ function Footer() {
               <a
                 href="#"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="text-cream/60 transition-colors hover:text-osis"
                 aria-label="YouTube OSIS"
               >
@@ -168,7 +168,7 @@ function Footer() {
                 <a
                   href={`https://instagram.com/${osis.instagram.replace('@', '')}`}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="transition-colors hover:text-osis"
                 >
                   {osis.instagram}
